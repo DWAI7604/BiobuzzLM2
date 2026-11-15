@@ -16,7 +16,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.paths.interpolator.Interpolator;
 
-import org.firstinspires.ftc.teamcode.LM1Robot;
+import org.firstinspires.ftc.teamcode.Robot;
 
 @Autonomous(name = "Single Garden Auto", group = "Autonomous")
 public class SingleGarden extends LinearOpMode {
@@ -46,7 +46,7 @@ public class SingleGarden extends LinearOpMode {
     private final Pose hive1ParkSegment2End = poseFactory.of(14.75, 94.75, 120);
     private final Pose hive1ParkSegment4Start = poseFactory.of(14.75, 94.75, 97.6559);
     private final Pose hive1ParkSegment4End = poseFactory.of(14.75, 94.75, 0);
-    LM1Robot bot;
+    Robot bot;
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -70,7 +70,7 @@ public class SingleGarden extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        bot = new LM1Robot(hardwareMap,gamepad1,gamepad2,telemetry);
+        bot = new Robot(hardwareMap,gamepad1,gamepad2,telemetry);
         bot.commands();
         Scheduler.reset();
         f = bot.follower;

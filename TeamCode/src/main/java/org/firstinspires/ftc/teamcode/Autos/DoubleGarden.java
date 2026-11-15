@@ -12,15 +12,13 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.parallel;
-import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.paths.interpolator.Interpolator;
 
-import org.firstinspires.ftc.teamcode.LM1Robot;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.Robot;
 
 @Autonomous(name = "Double Garden Auto", group = "Autonomous")
 public class DoubleGarden extends LinearOpMode {
@@ -82,7 +80,7 @@ public class DoubleGarden extends LinearOpMode {
     private final Pose hive2BaseSegment1Start = poseFactory.of(9.75, 118.75, 10);
     private final Pose hive2BaseSegment1End = poseFactory.of(9.75, 118.75, 0);
     private final Pose hive2BaseSegment2Heading = poseFactory.of(9.75, 118.75, 0);
-    LM1Robot bot;
+    Robot bot;
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -131,7 +129,7 @@ public class DoubleGarden extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        bot = new LM1Robot(hardwareMap,gamepad1,gamepad2,telemetry);
+        bot = new Robot(hardwareMap,gamepad1,gamepad2,telemetry);
         bot.commands();
         Scheduler.reset();
         f = bot.follower;

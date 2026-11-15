@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -18,7 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.pedropathing.paths.interpolator.Interpolator;
 
-import org.firstinspires.ftc.teamcode.LM1Robot;
+import org.firstinspires.ftc.teamcode.Robot;
 
 @Autonomous(name = "Single Base Auto", group = "Autonomous")
 public class SingleBase extends LinearOpMode {
@@ -46,7 +45,7 @@ public class SingleBase extends LinearOpMode {
     private final Pose hive2WaitSegment1End = poseFactory.of(12.75, 132.75, 0);
     private final Pose hive2WaitSegment2Heading = poseFactory.of(12.75, 132.75, 0);
     private final Pose waitBase = poseFactory.of(12.75, 119.75, 0);
-    LM1Robot bot;
+    Robot bot;
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -77,7 +76,7 @@ public class SingleBase extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        bot = new LM1Robot(hardwareMap,gamepad1,gamepad2,telemetry);
+        bot = new Robot(hardwareMap,gamepad1,gamepad2,telemetry);
         bot.commands();
         Scheduler.reset();
         f = bot.follower;

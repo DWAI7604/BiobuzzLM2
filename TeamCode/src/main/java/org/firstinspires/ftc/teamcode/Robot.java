@@ -21,7 +21,7 @@ import static com.pedropathing.utils.Utils.lerp;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class LM1Robot {
+public class Robot {
     // Miscellaneous
     HardwareMap hardwareMap;
     Gamepad gamepad1;
@@ -47,7 +47,7 @@ public class LM1Robot {
     Timer depollinatorTimer;
     Timer takerTimer;
 
-    public LM1Robot(HardwareMap hwMap, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
+    public Robot(HardwareMap hwMap, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
         // Passed Objects
         hardwareMap = hwMap;
         gamepad1 = gp1;
