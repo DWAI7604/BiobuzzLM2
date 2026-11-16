@@ -49,7 +49,7 @@ public class Drivetrain{
     public double l = 7.75;
     public double w = 7.75;
     public Pose odometryResetPose = new Pose(24 + l,w,0);
-    public void odoMetryReset(){
+    public void odometryReset(){
         if (gp1.startWasPressed()){
             f.setPose(odometryResetPose);
             f.hold(odometryResetPose);
