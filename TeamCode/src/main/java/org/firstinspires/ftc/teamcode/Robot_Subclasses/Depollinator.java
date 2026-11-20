@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Robot_Subclasses;
 
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
@@ -21,7 +21,7 @@ import static com.pedropathing.utils.Utils.lerp;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class Robot {
+public class Depollinator {
     // Miscellaneous
     HardwareMap hardwareMap;
     Gamepad gamepad1;
@@ -31,23 +31,15 @@ public class Robot {
     public Follower follower;
 
     // Hardware
-    DcMotorEx flywheel1;
-    DcMotorEx flywheel2;
-    DcMotorEx taker;
-    DcMotorEx transfer;
-    Servo turret1;
-    Servo turret2;
-    Servo hood;
-    Servo blocker;
     Servo depollinator;
-    VoltageSensor voltageSensor;
+
 
     // Timers
     Timer runtime;
     Timer depollinatorTimer;
-    Timer takerTimer;
 
-    public Robot(HardwareMap hwMap, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
+
+    public Depollinator(HardwareMap hwMap, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
 
         // Passed Objects
         hardwareMap = hwMap;
@@ -56,15 +48,7 @@ public class Robot {
         telemetry = tlm;
 
         // Hardware Map
-        voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
-        flywheel1 = hardwareMap.get(DcMotorEx.class, "flywheel1");
-        flywheel2 = hardwareMap.get(DcMotorEx.class, "flywheel2");
-        taker = hardwareMap.get(DcMotorEx.class, "taker");
-        transfer = hardwareMap.get(DcMotorEx.class, "transfer");
-        turret1 = hardwareMap.get(Servo.class, "turret1");
-        turret2 = hardwareMap.get(Servo.class, "turret2");
-        hood = hardwareMap.get(Servo.class, "hood");
-        blocker = hardwareMap.get(Servo.class, "blocker");
+
         depollinator = hardwareMap.get(Servo.class, "depollinator");
 
         // Configurations
@@ -121,20 +105,6 @@ public class Robot {
     }
 
     // Blocker
-    double blockerPosition;
-    int blockerUpPosition = 1;
-    int blockerDownPosition = 0;
-    private void setBlockerPosition(double position) {
-        blockerPosition = position;
-        blocker.setPosition(position);
-    }
-    private void blockerUp() {setBlockerPosition(blockerUpPosition);}
-    private void blockerDown() {setBlockerPosition(blockerDownPosition);}
-    public void blockerControl() {
-        if (gamepad1.right_trigger_pressed) {blockerUp();}
-        else {blockerDown();}
-    }
-
     // Depollinator
     double depollinatorPosition;
     int depollinatorState = 0;
