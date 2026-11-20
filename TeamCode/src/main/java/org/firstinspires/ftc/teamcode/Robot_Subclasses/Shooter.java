@@ -41,5 +41,7 @@ public class Shooter {
         turret2 = hardwareMap.get(Servo.class, "turret2");
         hood = hardwareMap.get(Servo.class, "hood");
         blocker = hardwareMap.get(Servo.class, "blocker");
+
+
     }
 }
