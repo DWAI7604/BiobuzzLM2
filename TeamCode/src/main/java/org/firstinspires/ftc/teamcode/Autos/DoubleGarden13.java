@@ -20,7 +20,7 @@ import com.pedropathing.paths.interpolator.Interpolator;
 
 import org.firstinspires.ftc.teamcode.Robot;
 
-@Autonomous(name = "1:3 Double Garden Auto", group = "Autonomous")
+@Autonomous(name = "1:3 Double Garden", group = "Autonomous")
 public class DoubleGarden13 extends LinearOpMode {
 
     private Follower f;
@@ -28,7 +28,7 @@ public class DoubleGarden13 extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(41.25, 8.5, 90);
+    private final Pose start = poseFactory.of(41.25, 8.5, -90);
     private final Pose startGarden = poseFactory.of(6.75, 8.5, -90);
     private final Pose startGardenControl1 = poseFactory.of(6.75, 22.75, 0);
     private final Pose gardenPush = poseFactory.of(12.75, 88.75, -90);
@@ -84,7 +84,7 @@ public class DoubleGarden13 extends LinearOpMode {
                 bot.cmdShoot,
                 bot.cmdNulltake,
                 parallel(
-                        deadline(waitMs(6000),follow(f, hive2Flower2())),
+                        deadline(waitMs(6000),follow(f, flower2Flower1())),
                         sequential(waitMs(250), bot.cmdDepollinatorUp),
                         sequential(waitMs(1000), bot.cmdDepollinatorDown),
                         sequential(waitMs(1250), bot.cmdIntake)),

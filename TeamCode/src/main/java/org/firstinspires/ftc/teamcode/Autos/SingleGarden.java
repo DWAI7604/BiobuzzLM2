@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -8,7 +10,7 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -18,35 +20,36 @@ import com.pedropathing.paths.interpolator.Interpolator;
 
 import org.firstinspires.ftc.teamcode.Robot;
 
-@Autonomous(name = "Single Garden Auto", group = "Autonomous")
+@Autonomous(name = "Single Garden", group = "Autonomous")
 public class SingleGarden extends LinearOpMode {
 
     private Follower f;
+    Robot bot;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(55.75, 7.75, 180);
-    private final Pose startGarden = poseFactory.of(7.75, 9, -90);
-    private final Pose startGardenControl1 = poseFactory.of(56.0985, 13.3534, 0);
-    private final Pose startGardenControl2 = poseFactory.of(8.689, 38.2753, 0);
-    private final Pose startGardenSegment1Start = poseFactory.of(7.75, 9, 180);
-    private final Pose startGardenSegment1End = poseFactory.of(7.75, 9, 270);
-    private final Pose startGardenSegment2Heading = poseFactory.of(7.75, 9, -90);
-    private final Pose gardenHive1 = poseFactory.of(56.75, 11.75, -180);
-    private final Pose gardenHive1Control1 = poseFactory.of(27.4977, 26.9615, 0);
-    private final Pose gardenHive1Segment1Heading = poseFactory.of(56.75, 11.75, 270);
-    private final Pose gardenHive1Segment2Start = poseFactory.of(56.75, 11.75, -90);
-    private final Pose gardenHive1Segment2End = poseFactory.of(56.75, 11.75, 180);
-    private final Pose hive1Park = poseFactory.of(14.75, 94.75, 0);
-    private final Pose hive1ParkControl1 = poseFactory.of(14.75, 9.75, 0);
-    private final Pose hive1ParkControl2 = poseFactory.of(12.75, 66.75, 0);
-    private final Pose hive1ParkControl3 = poseFactory.of(14.75, 56.75, 0);
-    private final Pose hive1ParkSegment1Heading = poseFactory.of(14.75, 94.75, 180);
-    private final Pose hive1ParkSegment2Start = poseFactory.of(14.75, 94.75, 180);
-    private final Pose hive1ParkSegment2End = poseFactory.of(14.75, 94.75, 120);
-    private final Pose hive1ParkSegment4Start = poseFactory.of(14.75, 94.75, 97.6559);
-    private final Pose hive1ParkSegment4End = poseFactory.of(14.75, 94.75, 0);
-    Robot bot;
+    private final Pose start = poseFactory.of(41.25, 8.5, -90);
+    private final Pose startGarden = poseFactory.of(6.75, 8.5, -90);
+    private final Pose startGardenControl1 = poseFactory.of(6.75, 22.75, 0);
+    private final Pose gardenHive1 = poseFactory.of(32.75, 13.75, -90);
+    private final Pose gardenHive1Control1 = poseFactory.of(19.75, 13.75, 0);
+    private final Pose hive1Push = poseFactory.of(12.75, 88.75, -90);
+    private final Pose hive1PushControl1 = poseFactory.of(24.75, 69.75, 0);
+    private final Pose hive1PushControl2 = poseFactory.of(3.75, 57.75, 0);
+    private final Pose hive1PushControl3 = poseFactory.of(5.75, 58.75, 0);
+    private final Pose hive1PushSegment1Heading = poseFactory.of(12.75, 88.75, -90);
+    private final Pose hive1PushSegment2Start = poseFactory.of(12.75, 88.75, -90);
+    private final Pose hive1PushSegment2End = poseFactory.of(12.75, 88.75, -72);
+    private final Pose hive1PushSegment4Start = poseFactory.of(12.75, 88.75, -60.5853);
+    private final Pose hive1PushSegment4End = poseFactory.of(12.75, 88.75, -90);
+    private final Pose hive1PushSegment5Heading = poseFactory.of(12.75, 88.75, -90);
+    private final Pose pushBase = poseFactory.of(9.75, 94.75, 0);
+    private final Pose pushBaseControl1 = poseFactory.of(15.75, 76.75, 0);
+    private final Pose pushBaseControl2 = poseFactory.of(9.75, 73.75, 0);
+    private final Pose pushBaseSegment1Heading = poseFactory.of(9.75, 94.75, -90);
+    private final Pose pushBaseSegment2Start = poseFactory.of(9.75, 94.75, -90);
+    private final Pose pushBaseSegment2End = poseFactory.of(9.75, 94.75, 0);
+    private final Pose pushBaseSegment3Heading = poseFactory.of(9.75, 94.75, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -58,13 +61,13 @@ public class SingleGarden extends LinearOpMode {
                 bot.cmdIntake,
                 waitMs(100),
                 bot.cmdShoot,
-                deadline(waitMs(6000),follow(f, startGarden())),
-                follow(f, gardenHive1()),
-
-        bot.cmdShoot,
+                deadline(waitMs(3000),follow(f, startGarden())),
                 bot.cmdNulltake,
-                follow(f, hive1Park()),
-                bot.cmdStop
+                follow(f, gardenHive1()),
+                bot.cmdShoot,
+                bot.cmdStop,
+                deadline(waitMs(10000),follow(f, hive1Push())),
+                follow(f, pushBase())
         );
     }
 
@@ -102,14 +105,18 @@ public class SingleGarden extends LinearOpMode {
     }
 
     public Path startGarden() {
-        return Paths.curve(start, startGardenControl1, startGardenControl2, startGarden).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(startGardenSegment1Start, startGardenSegment1End)).until(1, Interpolator.constant(startGardenSegment2Heading)));
+        return Paths.curve(start, startGardenControl1, startGarden).constant(startGarden);
     }
 
     public Path gardenHive1() {
-        return Paths.curve(startGarden, gardenHive1Control1, gardenHive1).heading(Interpolator.piecewise().until(0.5, Interpolator.constant(gardenHive1Segment1Heading)).until(1, Interpolator.linear(gardenHive1Segment2Start, gardenHive1Segment2End)));
+        return Paths.curve(startGarden, gardenHive1Control1, gardenHive1).constant(gardenHive1);
     }
 
-    public Path hive1Park() {
-        return Paths.curve(gardenHive1, hive1ParkControl1, hive1ParkControl2, hive1ParkControl3, hive1Park).heading(Interpolator.piecewise().until(0.1277, Interpolator.constant(hive1ParkSegment1Heading)).until(0.3257, Interpolator.linear(hive1ParkSegment2Start, hive1ParkSegment2End)).until(0.6297, Interpolator.tangent).until(1, Interpolator.linear(hive1ParkSegment4Start, hive1ParkSegment4End)));
+    public Path hive1Push() {
+        return Paths.curve(gardenHive1, hive1PushControl1, hive1PushControl2, hive1PushControl3, hive1Push).heading(Interpolator.piecewise().until(0.0699, Interpolator.constant(hive1PushSegment1Heading)).until(0.2231, Interpolator.linear(hive1PushSegment2Start, hive1PushSegment2End)).until(0.4291, Interpolator.tangent.reverse()).until(0.7032, Interpolator.linear(hive1PushSegment4Start, hive1PushSegment4End)).until(1, Interpolator.constant(hive1PushSegment5Heading)));
+    }
+
+    public Path pushBase() {
+        return Paths.curve(hive1Push, pushBaseControl1, pushBaseControl2, pushBase).heading(Interpolator.piecewise().until(0.0794, Interpolator.constant(pushBaseSegment1Heading)).until(0.7694, Interpolator.linear(pushBaseSegment2Start, pushBaseSegment2End)).until(1, Interpolator.constant(pushBaseSegment3Heading)));
     }
 }

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -16,49 +17,51 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Park Auto", group = "Autonomous")
+@Autonomous(name = "Park", group = "Autonomous")
 public class Park extends LinearOpMode {
 
-    private Follower follower;
+    private Follower f;
+    Robot bot;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(8.75, 133.75,   0);
-    private final Pose startBase = poseFactory.of(12.75, 117.75, 0);
-    private Robot bot;
+    private final Pose start = poseFactory.of(14.75, 137.25, 0);
+    private final Pose startBase = poseFactory.of(12, 120, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                waitMs(25000),
-                follow(follower, startBase())
+                follow(f, startBase())
         );
     }
 
     @Override
     public void runOpMode() {
         bot = new Robot(hardwareMap,gamepad1,gamepad2,telemetry);
+        bot.commands();
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
+        f = bot.follower;
+        f.setPose(start);
+        f.update();
 
         waitForStart();
+        bot.start();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
-            follower.update();
+            bot.positionUpdate();
+            bot.updateAimpoint();
+            f.update();
             Scheduler.execute();
 
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
+            telemetry.addData("x", f.pose().x());
+            telemetry.addData("y", f.pose().y());
+            telemetry.addData("heading", f.pose().heading());
 
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
+            if (f.currentPath() != null) {
+                telemetry.addData("Current path distance remaining", f.distanceToEndpoint());
+                telemetry.addData("Path number", f.pathIndex());
             }
 
             telemetry.update();
