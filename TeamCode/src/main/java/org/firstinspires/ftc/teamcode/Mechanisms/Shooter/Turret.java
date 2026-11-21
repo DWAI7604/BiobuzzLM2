@@ -42,4 +42,8 @@ public class Turret {
     public double getRange() {
         return range;
     }
+
+    public void setRange(double r){
+        range = r;
+    }
 }
