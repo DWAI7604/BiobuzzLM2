@@ -1,13 +1,13 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Teleops;
 
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Robot_Subclasses.Depollinator;
-import org.firstinspires.ftc.teamcode.Robot_Subclasses.Drivetrain;
-import org.firstinspires.ftc.teamcode.Robot_Subclasses.Shooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.Depollinator;
+import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
 
 public class LM2Robot {
     private Gamepad gamepad1;

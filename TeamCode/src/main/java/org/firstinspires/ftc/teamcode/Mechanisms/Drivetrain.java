@@ -1,6 +1,4 @@
-package org.firstinspires.ftc.teamcode.Robot_Subclasses;
-
-import static org.firstinspires.ftc.teamcode.Robot_Subclasses.Utils.*;
+package org.firstinspires.ftc.teamcode.Mechanisms;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
@@ -10,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.LM2Robot;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Drivetrain{
     Follower f;

@@ -1,22 +1,11 @@
-package org.firstinspires.ftc.teamcode.Robot_Subclasses;
+package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import static com.pedropathing.ivy.groups.Groups.sequential;
-
-import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Command;
-import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Timer;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
-
-import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.utils.Utils.lerp;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;

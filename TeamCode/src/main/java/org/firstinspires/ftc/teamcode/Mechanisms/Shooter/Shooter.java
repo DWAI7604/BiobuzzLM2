@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.Robot_Subclasses;
+package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
-import static org.firstinspires.ftc.teamcode.Robot_Subclasses.Utils.getHiveDistance;
+import static org.firstinspires.ftc.teamcode.Utils.Utils.getHiveDistance;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -16,7 +16,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Shooter {

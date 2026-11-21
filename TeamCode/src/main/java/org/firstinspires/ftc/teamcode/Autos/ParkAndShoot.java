@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -18,8 +17,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
 
-@Autonomous(name = "Park", group = "Autonomous")
-public class Park extends LinearOpMode {
+@Autonomous(name = "Park + Shoot", group = "Autonomous")
+public class ParkAndShoot extends LinearOpMode {
 
     private Follower f;
     Robot bot;
@@ -32,6 +31,14 @@ public class Park extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                bot.cmdStart,
+                bot.cmdBlockerDown,
+                waitMs(250),
+                bot.cmdIdleShooter,
+                bot.cmdIntake,
+                waitMs(100),
+                bot.cmdShoot,
+                bot.cmdStop,
                 follow(f, startBase())
         );
     }
