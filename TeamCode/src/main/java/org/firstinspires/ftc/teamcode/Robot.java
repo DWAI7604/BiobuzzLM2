@@ -400,8 +400,8 @@ public class Robot {
     }
 
     // Drive
-    public double l = 7.75;
-    public double w = 7.75;
+    double l = 7.75;
+    double w = 7.75;
     double x;
     double y;
     double heading;

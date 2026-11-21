@@ -6,11 +6,13 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(name="LM2 Teleop")
 public class LM2TeleOp extends LinearOpMode {
+    //TODO Add declarations for bot objects
     @Override
     public void runOpMode() throws InterruptedException {
+        //Declare and Init bot objects
 
         waitForStart();
-
+        //Init servo positions and begin flywheel
         while (opModeIsActive()) {
 
         }

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Robot_Subclasses;
 
+import static org.firstinspires.ftc.teamcode.Robot_Subclasses.Utils.*;
+
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -8,6 +10,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.LM2Robot;
 
 public class Drivetrain{
     Follower f;
@@ -16,7 +19,7 @@ public class Drivetrain{
     Gamepad gp2;
     Telemetry t;
     //Drivetrain constructor
-    Drivetrain(Follower follower, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2, Telemetry telemetry){
+    public Drivetrain(Follower follower, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2, Telemetry telemetry){
         f = follower;
         h = hardwareMap;
         gp1 = gamepad1;
@@ -46,8 +49,8 @@ public class Drivetrain{
     }
 
     //Odometry reset
-    public double l = 7.75;
-    public double w = 7.75;
+    public static double l = 7.75;
+    public static double w = 7.75;
     public Pose odometryResetPose = new Pose(24 + l,w,0);
     public void odometryReset(){
         if (gp1.startWasPressed()){
@@ -56,6 +59,20 @@ public class Drivetrain{
         }
     }
 
+    public void tuneAimpointControl() {
+        if (gp2.dpadRightWasPressed()) {
+            Utils.ax -= 1;
+        }
+        if (gp2.dpadLeftWasPressed()) {
+            Utils.ax -= 1;
+        }
+        if (gp2.dpadUpWasPressed()) {
+            Utils.ay += 1;
+        }
+        if (gp2.dpadDownWasPressed()) {
+            Utils.ay -= 1;
+        }
+    }
     //Drive telemetry
     public void driveTelemetry() {
         t.addLine("Drive Controls: ");
@@ -69,48 +86,8 @@ public class Drivetrain{
         t.addLine("==========================================");
     }
 
-    // Auto Aiming
-    final double shooterOffset = 3.5; //inches
-    double hd;
-    double dx;
-    double dy;
-    double da;
-    double ax = 62
-            ;
-    double ay = 55;
+    // Auto Aiming//inches
 
-    private int getHive() {
-        return (y < 72) ? 0 : 1;
-    }
-    public void tuneAimpointControl() {
-        if (gp2.dpadRightWasPressed()) {
-            ax -= 1;
-        }
-        if (gp2.dpadLeftWasPressed()) {
-            ax -= 1;
-        }
-        if (gp2.dpadUpWasPressed()) {
-            ay += 1;
-        }
-        if (gp2.dpadDownWasPressed()) {
-            ay -= 1;
-        }
-    }
-    public void updateAimpoint() {
-        hd = Math.toDegrees(heading);
-        dx = ax - x - (Math.cos(Math.toRadians(hd)) * shooterOffset);
-        dy = (ay + ((92 - ay) * getHive())) - y - (Math.sin(Math.toRadians(hd)) * shooterOffset);
-        dy += Math.signum(dy) * Math.abs(dx/12); //shifts aimpoint as x grows farther from hive
-    }
-    private double getHiveAngle() { //returns angle in degrees
-        da = Math.toDegrees(Math.atan2(dy,dx));
-        if (hd - da < 180) {
-            return (hd - da);
-        } else {
-            return (-360 + (hd - da));
-        }
-    }
-    private double getHiveDistance() { //returns distance in metres
-        return (Math.hypot(dy, dx)) / 39.37;
-    }
+
+
 }
