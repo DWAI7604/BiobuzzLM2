@@ -18,7 +18,6 @@ public class Flywheel {
         STOPPED,
         DEENERGISED,
         OUTTAKE,
-        NO_PID,
         TRACKING
     }
     private FlywheelState state = FlywheelState.STOPPED;
