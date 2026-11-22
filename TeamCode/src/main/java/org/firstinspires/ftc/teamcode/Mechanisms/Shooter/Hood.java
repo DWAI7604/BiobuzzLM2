@@ -7,6 +7,7 @@ public class Hood {
     private final Servo hood;
     private double upper;
     private double lower;
+    private double idlePosition;
     public Hood(Servo h){
         hood = h;
         scale(0.2,0.625);
@@ -36,6 +37,10 @@ public class Hood {
             hood.setPosition(p);
             position = p;
         }
+    }
+
+    public void idle(){
+        setPosition(idlePosition);
     }
 
 

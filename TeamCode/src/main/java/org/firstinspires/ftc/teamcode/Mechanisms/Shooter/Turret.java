@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Turret {
-    private Servo turret1;
-    private Servo turret2;
+    private final Servo turret1;
+    private final Servo turret2;
     private double currPos;
     private double currAngle;
     private double range;

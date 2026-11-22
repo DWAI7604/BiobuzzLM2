@@ -9,8 +9,9 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Flywheel {
     private double TPS = -1;
-    private DcMotorEx flywheel1;
-    private DcMotorEx flywheel2;
+    private final DcMotorEx flywheel1;
+    private final DcMotorEx flywheel2;
+    private double idleTPS;
 
 
     public Flywheel(DcMotorEx f1, DcMotorEx f2){
@@ -41,4 +42,10 @@ public class Flywheel {
         return (flywheel1.getVelocity() + flywheel2.getVelocity()) / 2;
     }
 
+    private void idle(){
+        setTPS(idleTPS);
+    }
+    private void setIdleTPS(double t){
+        idleTPS = t;
+    }
 }

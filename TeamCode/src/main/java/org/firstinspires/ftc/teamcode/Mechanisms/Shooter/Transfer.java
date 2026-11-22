@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 public class Transfer {
-    private DcMotorEx transfer;
+    private final DcMotorEx transfer;
     private double idleTransferSpeed;
     private double activeTransferSpeed;
     private double transferSpeed;
@@ -16,7 +16,7 @@ public class Transfer {
         setDirection(1);
     }
 
-    public void setPower(double p){
+    private void setPower(double p){
         if (p != transferSpeed){
             transfer.setPower(p);
         }
