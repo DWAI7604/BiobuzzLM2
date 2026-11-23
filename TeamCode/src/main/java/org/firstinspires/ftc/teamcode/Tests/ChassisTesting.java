@@ -26,7 +26,7 @@ public class ChassisTesting {
     Servo servo;
     Transfer transfer;
     Taker taker;
-    Servo turret;
+    Turret turret;
 
     public Follower follower;
 
