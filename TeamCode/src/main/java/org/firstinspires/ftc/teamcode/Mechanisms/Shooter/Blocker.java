@@ -50,4 +50,6 @@ public class Blocker {
                 .setDone(() -> true)
                 .requiring(blocker);
     }
+
+    //TODO add blocker control/telemetry and make sure every mechanism takes in the gamepad so can control -_-
 }

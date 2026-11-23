@@ -49,6 +49,14 @@ public class Utils {
         }
     }
 
+    public static double calcVel(double x){
+        return (1052*x*x*x*x - 4823*x*x*x + 7978*x*x - 5447*x + 3286) * 1.017;
+    }
+
+    public static double calcAng(double x){
+        return -0.9156*x*x*x*x + 4.322*x*x*x - 7.229*x*x + 4.634*x + 0.01;
+    }
+
     //Returns the absolute distance from the bot to hive, as the hypotenuse of a triangle with legs dx and dy
     public static double getHiveDistance() { //returns distance in metres
         return (Math.hypot(dy, dx)) / 39.37;

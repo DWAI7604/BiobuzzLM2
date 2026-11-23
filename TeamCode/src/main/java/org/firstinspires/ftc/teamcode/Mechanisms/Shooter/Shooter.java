@@ -122,14 +122,8 @@ public class Shooter {
         cmdBlockerDown = blocker.cmdLower;
 
         // Shooter
-        cmdActivateShooter = Command.build()
-                .setStart(this::commandShooterActive)
-                .setDone(() -> true)
-                .requiring(turret1,turret2,transfer,flywheel1,flywheel2,hood);
-        cmdIdleShooter = Command.build()
-                .setStart(this::commandShooterIdle)
-                .setDone(() -> true)
-                .requiring(turret1,turret2,transfer,flywheel1,flywheel2,hood);
+        cmdActivateShooter = null;
+        cmdIdleShooter = null;
         cmdShoot = sequential(
                 cmdActivateShooter,
                 waitMs(500),
