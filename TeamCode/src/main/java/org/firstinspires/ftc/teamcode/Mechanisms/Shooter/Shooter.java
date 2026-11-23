@@ -105,8 +105,10 @@ public class Shooter {
 
     public void commands() {
         cmdStart = parallel(
-            hood.cmdIdleHood,
-                Turret.
+                hood.cmdIdleHood,
+                turret.cmdIdle,
+                transfer.cmdIdle,
+                blocker.cmdLower
         );
         cmdStop = Command.build()
                 .setStart(this::cmdStop)

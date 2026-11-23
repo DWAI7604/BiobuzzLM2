@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Turret {
@@ -10,6 +11,7 @@ public class Turret {
     private double range;
     private double upper;
     private double lower;
+    public Command cmdIdle;
 
     public Turret(Servo t1, Servo t2){
         //Var Inits
@@ -20,6 +22,9 @@ public class Turret {
         //Servo Inits
         turret1 = t1;
         turret2 = t2;
+
+        //Commands
+        commands();
     }
 
     public void setPosition(double p){
@@ -69,5 +74,16 @@ public class Turret {
 
     public void idle(){
         setPosition(0.5);
+    }
+
+    private void commands(){
+        cmdIdle = cmdAim(0);
+    }
+
+    public Command cmdAim(double a){
+        return Command.build()
+                .setStart(() -> aimTurret(a))
+                .setDone(() -> true)
+                .requiring(turret1,turret2);
     }
 }
