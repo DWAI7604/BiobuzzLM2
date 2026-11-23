@@ -11,6 +11,8 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorImpl;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -60,16 +62,13 @@ public class Shooter {
         blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
 
         // Configurations
-        flywheel1.setDirection(DcMotorEx.Direction.REVERSE);
-        flywheel2.setDirection(DcMotorEx.Direction.FORWARD);
-        flywheel1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheel2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheel.setDirections(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD);
+        flywheel.setRunMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
         //Servo Scales
-        turret1.scaleRange(0.025,0.975);
-        turret2.scaleRange(0.025,0.975);
+        turret.scale(0.025,0.975);
         hood.scale(0.2,0.625);
-        blocker.s
+        blocker.scale(0.21,0.4);
     }
 
     public void start() {
@@ -110,10 +109,12 @@ public class Shooter {
                 transfer.cmdIdle,
                 blocker.cmdLower
         );
-        cmdStop = Command.build()
-                .setStart(this::cmdStop)
-                .setDone(() -> true)
-                .requiring(flywheel1,flywheel2,hood,transfer,turret1,turret2);
+        cmdStop = parallel(
+                hood.cmdIdleHood,
+                turret.cmdIdle,
+                transfer.cmdStop,
+                blocker.cmdLower
+        )
 
 
         // Blocker
@@ -268,7 +269,7 @@ public class Shooter {
         telemetry.addLine("Shooter Controls: ");
         telemetry.addLine("Initiate Shooting - Hold Left Trigger");
         telemetry.addLine("Shoot - Hold Right Trigger");
-        telemetry.addData("Flywheel Velocity (tps)", flywheel1.getVelocity());
+        telemetry.addData("Flywheel Velocity (tps)", flywheel.);
         telemetry.addLine("==========================================");
     }
 

@@ -33,7 +33,6 @@ public class Drivetrain{
                 heading
         );
         ManualDrive.driveOrHold(follower, powers);
-        follower.update();
     }
 
     //Position & Heading tracking
@@ -73,6 +72,11 @@ public class Drivetrain{
         telemetry.addData("Y ", y);
         telemetry.addData("Heading", Math.toDegrees(heading));
         telemetry.addLine("==========================================");
+    }
+
+    public void loop(){
+        driveControl();
+        driveTelemetry();
     }
 
 

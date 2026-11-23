@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Depollinator {
     // Miscellaneous
-    HardwareMap hardwareMap;
     Gamepad gamepad1;
     Gamepad gamepad2;
     Telemetry telemetry;
@@ -28,20 +27,16 @@ public class Depollinator {
     Timer depollinatorTimer;
 
 
-    public Depollinator(HardwareMap hwMap, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
+    public Depollinator(Servo d, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
 
-        // Passed Objects
-        hardwareMap = hwMap;
+        // Passed Objects;
         gamepad1 = gp1;
         gamepad2 = gp2;
         telemetry = tlm;
 
         // Hardware Map
 
-        depollinator = hardwareMap.get(Servo.class, "depollinator");
-
-        // Configurations
-        follower = Constants.create(hardwareMap);
+        depollinator = d;
 
         // Servo Scales
         depollinator.scaleRange(0.232,0.57);
@@ -128,5 +123,10 @@ public class Depollinator {
         telemetry.addLine("Depollinator Controls: ");
         telemetry.addLine("Toggle Depollinator: Y");
         telemetry.addLine("==========================================");
+    }
+
+    public void loop(){
+        depollinatorControl();
+        depollinatorTelemetry();
     }
 }

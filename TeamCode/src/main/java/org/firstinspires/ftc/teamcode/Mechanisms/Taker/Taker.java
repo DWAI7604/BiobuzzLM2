@@ -6,25 +6,31 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 public class Taker {
     private final DcMotorEx taker;
     private final Gamepad gamepad1;
+    private final Telemetry telemetry;
     double takerPower;
     double targetTakerPower;
     double initialTakerPower;
     double initialTargetTakerPower;
     double startLerpTime;
     double endLerpTime;
+    private String[] takerStates;
     final double outtakeTime = 0.5; //seconds
 
 
 
-    public Taker(Gamepad gamepad1, DcMotorEx t){
+    public Taker(Gamepad gamepad1, DcMotorEx t, Telemetry te){
         //Init passed objects
         this.gamepad1 = gamepad1;
         taker = t;
+        telemetry = te;
 
         takerTimer = new Timer();
+        takerStates = new String[] {"Outtake","Nulltake","Intake"};
     }
     
     //Sets taker power if the passed power differs from the current power
@@ -36,13 +42,13 @@ public class Taker {
     }
 
     final double intakePower = 1;
-    private void intake() {setPower(intakePower);}
+    public void intake() {setPower(intakePower);}
 
     final double outtakePower = -1;
-    private void outtake() {setPower(outtakePower);}
+    public void outtake() {setPower(outtakePower);}
 
     final double nulltakePower = 0;
-    private void nulltake() {setPower(nulltakePower);}
+    public void nulltake() {setPower(nulltakePower);}
 
     private final Timer takerTimer;
     public void takerControl() {
@@ -83,4 +89,20 @@ public class Taker {
             }
         }
     }
+
+    public void takerTelemetry() {
+        telemetry.addLine("Intake Controls: ");
+        telemetry.addLine("Intake - Right Bumper");
+        telemetry.addLine("Outtake - Left Bumper");
+        telemetry.addLine("Nulltake - X");
+        telemetry.addData("Taker State", takerStates[(int)taker.getPower()+1]);
+        telemetry.addLine("==========================================");
+    }
+
+    public void loop(){
+        takerControl();
+        takerTelemetry();
+    }
+
+
 }

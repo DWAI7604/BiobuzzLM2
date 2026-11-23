@@ -27,4 +27,18 @@ public class Flywheel {
         flywheelRear = fr;
     }
 
+    public void setRunMode(DcMotor.RunMode mode){
+        flywheelFore.setMode(mode);
+        flywheelRear.setMode(mode);
+    }
+
+    public void setDirections(DcMotorEx.Direction d1, DcMotorEx.Direction d2){
+        flywheelRear.setDirection(d1);
+        flywheelFore.setDirection(d2);
+    }
+
+    public void setVelocity(double v){
+        
+    }
+
 }
