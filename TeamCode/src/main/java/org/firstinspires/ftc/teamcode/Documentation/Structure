@@ -1,0 +1,15 @@
+the broad structure of the code and how/why we did it
+i'll say there's generally 3 layers to it:
+-low level (motors and servos, handled in manipulation of hardware)
+-mid level (the control of those motors and servos, handled in handling mechanisms)
+-high level (this, the broad structuring and combination of the other levels)
+
+all of this is placeholder, we'll make it look pretty and sound professional once it's ideated
+
+we'll do an overview of how we have utils, mechanisms, and the final classes which put them together
+also talking about subclasses and such for the mechanisms
+
+we definitely should mention past and future structures
+ex: going from our original (abhorrent) structure of putting controls inside the teleop itself
+to having separate methods and a robot class
+then talking about our future plans of having separate classes and uber-modularity

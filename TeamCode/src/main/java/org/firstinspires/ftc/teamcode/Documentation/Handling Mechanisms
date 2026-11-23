@@ -1,0 +1,4 @@
+about how we combine maths and the manipulation of the hardware in order to do stuff we want
+talks about how a mechanism class is constructed and its purpose
+also covers specifics like how we separate maths and the manipulation of the components
+ex: modular method design and trying to set physical values as little as possible
