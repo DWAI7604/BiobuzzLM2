@@ -10,6 +10,8 @@ public class Flywheel {
 
     DcMotorEx flywheelFore;
     DcMotorEx flywheelRear;
+    double velocity;
+    double power;
 
     private double targetVelocity;
     private FlywheelController controller;
@@ -38,7 +40,20 @@ public class Flywheel {
     }
 
     public void setVelocity(double v){
-        
+        velocity = v;
+        flywheelFore.setVelocity(v);
+        flywheelRear.setVelocity(v);
+    }
+    public double getVelocity() {
+        return velocity;
+    }
+    public void setPower(double p){
+        power = p;
+        flywheelFore.setVelocity(p);
+        flywheelRear.setVelocity(p);
+    }
+    public double getPower() {
+        return power;
     }
 
 }

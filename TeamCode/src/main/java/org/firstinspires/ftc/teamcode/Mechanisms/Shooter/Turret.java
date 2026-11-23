@@ -15,7 +15,7 @@ public class Turret {
 
     public Turret(Servo t1, Servo t2){
         //Var Inits
-        range = 360;
+        range = 370;
         currPos = 0.5;
         currAngle = currPos*range;
 

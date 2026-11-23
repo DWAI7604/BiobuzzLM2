@@ -22,6 +22,10 @@ public class ChassisTestingTeleop extends LinearOpMode {
             ctest.driveTelemetry();
             ctest.odometryResetControl();
 
+            ctest.testServoPosition();
+            ctest.testTaker();
+            ctest.testTransfer();
+
             telemetry.update();
         }
     }

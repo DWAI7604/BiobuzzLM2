@@ -18,7 +18,7 @@ public class Transfer {
         setActiveSpeed(0.7);
     }
 
-    private void setPower(double p){
+    public void setPower(double p){
         if (p != transferSpeed){
             transfer.setPower(p);
             transferSpeed = p;

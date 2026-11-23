@@ -50,7 +50,7 @@ public class Shooter {
 
         //Shooter
         flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
-                                hardwareMap.get(DcMotorEx.class, "flywheelAft"));
+                                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
 
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
 
@@ -82,10 +82,10 @@ public class Shooter {
 
     public void cmdStop() {
 
-        setFlywheelVelocity(0);
+        flywheel.setPower(0);
         setHoodPosition(idleHoodPosition);
-        setTurretPosition(idleTurretPosition);
-        setTransferPower(0);
+        turret.setPosition(idleTurretPosition);
+        transfer.stop();
 
     }
 
@@ -114,7 +114,7 @@ public class Shooter {
                 turret.cmdIdle,
                 transfer.cmdStop,
                 blocker.cmdLower
-        )
+        );
 
 
         // Blocker
@@ -144,23 +144,12 @@ public class Shooter {
     double curFlywheelVelocity;
     int bbThreshold = 85;
     final double idleFlywheelVelocity = 2080;
-
-    private void setFlywheelVelocity(double velocity) {
-        flywheelVelocity = velocity;
-        flywheel1.setVelocity(velocity);
-        flywheel2.setVelocity(velocity);
-    }
-    private void setFlywheelPower(double power) {
-        flywheelPower = power;
-        flywheel1.setPower(power);
-        flywheel2.setPower(power);
-    }
     private void setTargetFlywheelVelocity() {
         double x = getHiveDistance();
-        setFlywheelVelocity((1052*x*x*x*x - 4823*x*x*x + 7978*x*x - 5447*x + 3286) * 1.017);
+        flywheel.setVelocity((1052*x*x*x*x - 4823*x*x*x + 7978*x*x - 5447*x + 3286) * 1.017);
     }
     private double getFlywheelVelocity() {
-        return (flywheel1.getVelocity() + flywheel2.getVelocity()) / 2;
+        return (flywheel.getVelocity() + flywheel.getVelocity()) / 2;
     }
     private double getFlywheelKf() {
         return voltageSensor.getVoltage() / 2706.0;
@@ -168,13 +157,13 @@ public class Shooter {
     private void flywheelBBFF() {
         curFlywheelVelocity = getFlywheelVelocity();
         if (curFlywheelVelocity < targetFlywheelVelocity - bbThreshold) {
-            if (flywheelPower != 1) {setFlywheelPower(1);}
+            if (flywheelPower != 1) {flywheel.setPower(1);}
         } else if (curFlywheelVelocity > targetFlywheelVelocity + bbThreshold) {
-            if (flywheelPower != 0) {setFlywheelPower(0);}
+            if (flywheelPower != 0) {flywheel.setPower(0);}
         } else {
             kP = (targetFlywheelVelocity - curFlywheelVelocity) * getFlywheelKf();
             kF = targetFlywheelVelocity * getFlywheelKf();
-            setFlywheelPower((kP + kF) / voltageSensor.getVoltage());
+            flywheel.setPower((kP + kF) / voltageSensor.getVoltage());
         }
     }
     public void flywheelTelemetry() {
@@ -201,33 +190,27 @@ public class Shooter {
     double turretPosition;
     final double idleTurretPosition = 0.5;
     final double turretFieldOfFire = 135; //deg in each direction
-
-    private void setTurretPosition(double position) {
-        turretPosition = position;
-        turret1.setPosition(position);
-        turret2.setPosition(position);
-    }
     private void aimTurret() {
-        setTurretPosition(0.5 - (Utils.getHiveAngle() / (turretFieldOfFire * 2)));
+        turret.setPosition(0.5 - (Utils.getHiveAngle() / (turret.getRange() * 2)));
     }
     boolean active = false;
     private void shooterIdle() {
         if (active) {
-            setFlywheelVelocity(idleFlywheelVelocity);
+            flywheel.setVelocity(idleFlywheelVelocity);
             setHoodPosition(idleHoodPosition);
-            setTurretPosition(idleTurretPosition);
-            setTransferPower(idleTransferPower);
+            turret.setPosition(idleTurretPosition);
+            transfer.idle();
             active = false;
         }
     }
     private void commandShooterIdle() {
-        setFlywheelVelocity(idleFlywheelVelocity);
+        flywheel.setVelocity(idleFlywheelVelocity);
         setHoodPosition(idleHoodPosition);
-        setTurretPosition(idleTurretPosition);
-        setTransferPower(idleTransferPower);
+        turret.idle();
+        transfer.setPower(idleTransferPower);
     }
     private void shooterActive() {
-        if (!active) {setTransferPower(activeTransferPower);}
+        if (!active) {transfer.setPower(activeTransferPower);}
         Utils.updateAimpoint();
         aimTurret();
         setTargetFlywheelVelocity();
@@ -235,7 +218,7 @@ public class Shooter {
         active = true;
     }
     private void commandShooterActive() {
-        setTransferPower(activeTransferPower);
+        transfer.setPower(activeTransferPower);
         Utils.updateAimpoint();
         aimTurret();
         setTargetFlywheelVelocity();
@@ -263,7 +246,7 @@ public class Shooter {
         telemetry.addLine("Shooter Controls: ");
         telemetry.addLine("Initiate Shooting - Hold Left Trigger");
         telemetry.addLine("Shoot - Hold Right Trigger");
-        telemetry.addData("Flywheel Velocity (tps)", flywheel.);
+        telemetry.addData("Flywheel Velocity (tps)", flywheel.getVelocity());
         telemetry.addLine("==========================================");
     }
 
@@ -271,24 +254,13 @@ public class Shooter {
     final double idleTransferPower = 0.3;
     final double activeTransferPower = 0.725;
 
-    private void setTransferPower(double power) {
-        transferPower = power;
-        transfer.setPower(power);
-    }
-
     // Blocker
     double blockerPosition;
     int blockerUpPosition = 1;
     int blockerDownPosition = 0;
-    private void setBlockerPosition(double position) {
-        blockerPosition = position;
-        blocker.setPosition(position);
-    }
-    private void blockerUp() {setBlockerPosition(blockerUpPosition);}
-    private void blockerDown() {setBlockerPosition(blockerDownPosition);}
     public void blockerControl() {
-        if (gamepad1.right_trigger_pressed) {blockerUp();}
-        else {blockerDown();}
+        if (gamepad1.right_trigger_pressed) {blocker.raise();}
+        else {blocker.lower();}
     }
 
     public void shooterControl(){

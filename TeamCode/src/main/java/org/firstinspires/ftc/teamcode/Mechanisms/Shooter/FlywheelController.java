@@ -78,7 +78,7 @@ public class FlywheelController {
                 }
                 break;
         }
-/*
+
         return switch (mode) {
             case SPINDOWN -> 0;
             case SPINUP -> SPINUP_KICK * Math.signum(error);
@@ -88,8 +88,7 @@ public class FlywheelController {
                         : targetVelocity * VELOCITY_FF;
                 yield GAIN/error + velocityFF + STATIC_FF * Math.signum(error);
             }
-        };*/
-        return 1.0;
+        };
     }
 
     public void reset() {
