@@ -86,7 +86,7 @@ public class FlywheelController {
             default -> {
                 double velocityFF = targetVelocity < SECONDARY_SWITCH ? targetVelocity * SECONDARY_VELOCITY_FF
                         : targetVelocity * VELOCITY_FF;
-                yield GAIN * error + velocityFF + STATIC_FF * Math.signum(error);
+                GAIN * error + velocityFF + STATIC_FF * Math.signum(error);
             }
         };
     }

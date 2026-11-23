@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import static org.firstinspires.ftc.teamcode.Utils.Utils.getHiveDistance;
@@ -28,13 +29,11 @@ public class Shooter {
     Telemetry telemetry;
 
     //Shooter
-    DcMotorEx flywheelFore;
-    DcMotorEx flywheelRear;
-    DcMotorEx transfer;
-    Servo turret1;
-    Servo turret2;
-    Servo hood;
-    Servo blocker;
+    Transfer transfer;
+    Hood hood;
+    Flywheel flywheel;
+    Turret turret;
+    Blocker blocker;
     VoltageSensor voltageSensor;
 
     // Timers
@@ -48,26 +47,29 @@ public class Shooter {
         telemetry = t;
 
         //Shooter
-        flywheelFore = hardwareMap.get(DcMotorEx.class, "flywheelFore");
-        flywheelRear = hardwareMap.get(DcMotorEx.class, "flywheelRear");
-        transfer = hardwareMap.get(DcMotorEx.class, "transfer");
-        turret1 = hardwareMap.get(Servo.class, "turret1");
-        turret2 = hardwareMap.get(Servo.class, "turret2");
-        hood = hardwareMap.get(Servo.class, "hood");
-        blocker = hardwareMap.get(Servo.class, "blocker");
+        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
+                                hardwareMap.get(DcMotorEx.class, "flywheelAft"));
+
+        transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
+
+        turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
+                            hardwareMap.get(Servo.class, "turret2"));
+
+        hood = new Hood(hardwareMap.get(Servo.class, "hood"));
+
+        blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
 
         // Configurations
-        follower = Constants.create(hardwareMap);
-        flywheelFore.setDirection(DcMotorEx.Direction.REVERSE);
-        flywheelRear.setDirection(DcMotorEx.Direction.FORWARD);
-        flywheelFore.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheelRear.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheel1.setDirection(DcMotorEx.Direction.REVERSE);
+        flywheel2.setDirection(DcMotorEx.Direction.FORWARD);
+        flywheel1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheel2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         //Servo Scales
         turret1.scaleRange(0.025,0.975);
         turret2.scaleRange(0.025,0.975);
-        hood.scaleRange(0.2,0.625);
-        blocker.scaleRange(0.21,0.4);
+        hood.scale(0.2,0.625);
+        blocker.s
     }
 
     public void start() {
@@ -99,43 +101,32 @@ public class Shooter {
     public Command cmdIdleShooter;
     public Command cmdShoot;
 
-    public Command cmdDepollinatorUp;
-    public Command cmdDepollinatorDown;
 
-    public Command cmdIntake;
-    public Command cmdNulltake;
-    public Command cmdOuttake;
 
     public void commands() {
-        cmdStart = Command.build()
-                .setStart(this::start)
-                .setDone(() -> true)
-                .requiring(flywheelFore,flywheelRear,hood,transfer,turret1,turret2);
+        cmdStart = parallel(
+            hood.cmdIdleHood,
+                Turret.
+        );
         cmdStop = Command.build()
                 .setStart(this::cmdStop)
                 .setDone(() -> true)
-                .requiring(flywheelFore,flywheelRear,hood,transfer,turret1,turret2);
+                .requiring(flywheel1,flywheel2,hood,transfer,turret1,turret2);
 
 
         // Blocker
-        cmdBlockerUp = Command.build()
-                .setStart(this::blockerUp)
-                .setDone(() -> true)
-                .requiring(blocker);
-        cmdBlockerDown = Command.build()
-                .setStart(this::blockerDown)
-                .setDone(() -> true)
-                .requiring(blocker);
+        cmdBlockerUp = blocker.cmdRaise;
+        cmdBlockerDown = blocker.cmdLower;
 
         // Shooter
         cmdActivateShooter = Command.build()
                 .setStart(this::commandShooterActive)
                 .setDone(() -> true)
-                .requiring(turret1,turret2,transfer,flywheelFore,flywheelRear,hood);
+                .requiring(turret1,turret2,transfer,flywheel1,flywheel2,hood);
         cmdIdleShooter = Command.build()
                 .setStart(this::commandShooterIdle)
                 .setDone(() -> true)
-                .requiring(turret1,turret2,transfer,flywheelFore,flywheelRear,hood);
+                .requiring(turret1,turret2,transfer,flywheel1,flywheel2,hood);
         cmdShoot = sequential(
                 cmdActivateShooter,
                 waitMs(500),
@@ -159,20 +150,20 @@ public class Shooter {
 
     private void setFlywheelVelocity(double velocity) {
         flywheelVelocity = velocity;
-        flywheelFore.setVelocity(velocity);
-        flywheelRear.setVelocity(velocity);
+        flywheel1.setVelocity(velocity);
+        flywheel2.setVelocity(velocity);
     }
     private void setFlywheelPower(double power) {
         flywheelPower = power;
-        flywheelFore.setPower(power);
-        flywheelRear.setPower(power);
+        flywheel1.setPower(power);
+        flywheel2.setPower(power);
     }
     private void setTargetFlywheelVelocity() {
         double x = getHiveDistance();
         setFlywheelVelocity((1052*x*x*x*x - 4823*x*x*x + 7978*x*x - 5447*x + 3286) * 1.017);
     }
     private double getFlywheelVelocity() {
-        return (flywheelFore.getVelocity() + flywheelRear.getVelocity()) / 2;
+        return (flywheel1.getVelocity() + flywheel2.getVelocity()) / 2;
     }
     private double getFlywheelKf() {
         return voltageSensor.getVoltage() / 2706.0;
@@ -275,7 +266,7 @@ public class Shooter {
         telemetry.addLine("Shooter Controls: ");
         telemetry.addLine("Initiate Shooting - Hold Left Trigger");
         telemetry.addLine("Shoot - Hold Right Trigger");
-        telemetry.addData("Flywheel Velocity (tps)", flywheelFore.getVelocity());
+        telemetry.addData("Flywheel Velocity (tps)", flywheel1.getVelocity());
         telemetry.addLine("==========================================");
     }
 

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
 public class Hood {
@@ -8,11 +9,22 @@ public class Hood {
     private double upper;
     private double lower;
     private double idlePosition;
+    public Command cmdIdleHood;
+
     public Hood(Servo h){
+        //Passed Servo
         hood = h;
+
+        //Initialize the position and Scale
         scale(0.2,0.625);
         position = 0.5;
         setPosition(position);
+
+        //Commands
+        cmdIdleHood = Command.build()
+                .setStart(this::idle)
+                .setDone(() -> true)
+                .requiring(hood);
     }
 
     public void scale(double l, double u){
@@ -39,8 +51,16 @@ public class Hood {
         }
     }
 
+
     public void idle(){
         setPosition(idlePosition);
+    }
+
+    public Command cmdSetHood(double p){
+        return Command.build()
+                .setStart(() -> setPosition(p))
+                .setDone(() -> true)
+                .requiring(hood);
     }
 
 

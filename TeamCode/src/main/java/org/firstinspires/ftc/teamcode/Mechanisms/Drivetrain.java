@@ -26,7 +26,6 @@ public class Drivetrain{
     }
     public void driveControl() {
         positionUpdate();
-        Utils.syncPose(x,y,heading);
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
@@ -45,6 +44,7 @@ public class Drivetrain{
         x = follower.pose().x();
         y = follower.pose().y();
         heading = follower.pose().heading();
+        Utils.syncPose(x,y,heading);
     }
 
     //Odometry reset

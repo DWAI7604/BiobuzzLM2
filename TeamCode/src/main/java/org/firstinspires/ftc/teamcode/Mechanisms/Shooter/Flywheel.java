@@ -22,9 +22,9 @@ public class Flywheel {
     }
     private FlywheelState state = FlywheelState.STOPPED;
 
-    public Flywheel(HardwareMap hardwareMap) {
-        flywheelFore = hardwareMap.get(DcMotorEx.class, "flywheelFore");
-        flywheelRear = hardwareMap.get(DcMotorEx.class, "flywheelRear");
+    public Flywheel(DcMotorEx ff, DcMotorEx fr) {
+        flywheelFore = ff;
+        flywheelRear = fr;
     }
 
 }
