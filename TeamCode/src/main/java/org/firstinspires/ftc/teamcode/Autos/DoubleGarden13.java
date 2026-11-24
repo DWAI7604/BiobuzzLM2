@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Autos;
+/*package org.firstinspires.ftc.teamcode.Autos;
 
 import com.pedropathing.api.Paths;
 
@@ -158,3 +158,4 @@ public class DoubleGarden13 extends LinearOpMode {
         return Paths.curve(flower1Hive2, hive2BaseControl1, hive2Base).heading(Interpolator.piecewise().until(0.707, Interpolator.linear(hive2BaseSegment1Start, hive2BaseSegment1End)).until(1, Interpolator.constant(hive2BaseSegment2Heading)));
     }
 }
+*/

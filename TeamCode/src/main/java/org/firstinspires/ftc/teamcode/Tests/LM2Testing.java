@@ -5,7 +5,6 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -16,7 +15,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class LM2Testing {
@@ -51,11 +50,11 @@ public class LM2Testing {
         turret = new Turret (hardwareMap.get(Servo.class, "turretRight"),
                 hardwareMap.get(Servo.class, "turretLeft"));
         taker = new Taker(gp1,hardwareMap.get(DcMotorEx.class, "taker"),tlm);
-        flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
-                hardwareMap.get(Motor.class, "flywheelRear"));
+        /*flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
+                hardwareMap.get(Motor.class, "flywheelRear"));*/
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
 
-        flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
+        //flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
 
         blocker.scaleRange(0.6,0.95);
 
@@ -127,14 +126,14 @@ public class LM2Testing {
         } else if (gamepad1.dpadLeftWasPressed() && turretPosition != 1) {
             turretPosition += 0.05;
         } else if (gamepad1.xWasPressed()) {
-            turretPosition = 0;
+            turretPosition = 0.001;
         } else if (gamepad1.bWasPressed()) {
             turretPosition = 1;
         } else if (gamepad1.aWasPressed()) {
             turretPosition = 0.5;
         }
 
-        turret.setPosition(position);
+        turret.setPosition(turretPosition);
 
         telemetry.addData("Turret Position: ", turretPosition);
     }
@@ -176,7 +175,7 @@ public class LM2Testing {
         }
 
         hood.setPosition(position);
-        flywheel.setPosition(Motor.Type.VELOCITY, velocity);
+        flywheel.setPosition(HwMotor.Type.VELOCITY, velocity);
 
         telemetry.addData("Flywheel Velocity: ", velocity);
         telemetry.addData("Hood Position: ", position);

@@ -3,18 +3,16 @@ package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.HardwareDevice;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 
-public class Flywheel extends Motor {
+public class Flywheel extends HwMotor {
 
     Flywheel flywheel;
-    Motor flywheelFore;
-    Motor flywheelRear;
+    HwMotor flywheelFore;
+    HwMotor flywheelRear;
     Telemetry telemetry;
 
     private double targetVelocity;
@@ -29,14 +27,14 @@ public class Flywheel extends Motor {
     }
     private FlywheelState state = FlywheelState.STOPPED;
 
-    public Flywheel(Motor ff, Motor fr) {
+    public Flywheel(HwMotor ff, HwMotor fr) {
         ff = flywheelFore;
         fr = flywheelRear;
     }
 
     public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
-        flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
-                hardwareMap.get(Motor.class, "flywheelRear"));
+        flywheel = new Flywheel(hardwareMap.get(HwMotor.class, "flywheelFore"),
+                hardwareMap.get(HwMotor.class, "flywheelRear"));
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);

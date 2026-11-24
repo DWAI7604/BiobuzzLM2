@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Autos;
+/*package org.firstinspires.ftc.teamcode.Autos;
 
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
@@ -73,3 +73,4 @@ public class ParkAndPush extends LinearOpMode {
         return Paths.line(start, startBase).constant(startBase);
     }
 }
+*/

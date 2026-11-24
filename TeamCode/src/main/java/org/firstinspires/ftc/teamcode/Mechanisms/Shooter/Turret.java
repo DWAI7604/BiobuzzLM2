@@ -1,52 +1,61 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
+
 public class Turret {
-    private final Servo turret1;
-    private final Servo turret2;
-    private double currPos;
-    private double currAngle;
+    HwServo turretRight;
+    HwServo turretLeft;
+    Turret turret;
+    private double lastPosition;
+    private double lastAngle;
     private double range;
     private double upper;
     private double lower;
     public Command cmdIdle;
 
-    public Turret(Servo t1, Servo t2){
+    public Turret(Servo tr, Servo tl){
         //Var Inits
-        range = 370;
-        currPos = 0.5;
-        currAngle = currPos*range;
+        range = 540;
+        lastPosition = 0.5;
+        lastAngle = lastPosition * range;
 
         //Servo Inits
-        turret1 = t1;
-        turret2 = t2;
+        turretRight = new HwServo(tr);
+        turretLeft = new HwServo(tl);
 
         //Commands
         commands();
     }
 
+    public Turret(HardwareMap hardwareMap) {
+        turret = new Turret(hardwareMap.get(Servo.class, "turretRight"),
+                hardwareMap.get(Servo.class, "turretLeft"));
+    }
+
     public void setPosition(double p){
-        if (p != currPos) {
-            turret1.setPosition(p);
-            turret2.setPosition(p);
+        if (p != lastPosition) {
+            turretRight.setPosition(p);
+            turretLeft.setPosition(p);
         }
-        currPos = p;
+        lastPosition = p;
     }
 
     //angles the turret using a passed value from -1/2 range to 1/2 range
     public void aimTurret(double angle){
         setPosition(angle/range +  0.5);
-        currAngle = angle;
+        lastAngle = angle;
     }
 
     public double getPos(){
-        return currPos;
+        return lastPosition;
     }
 
     public double getAngle(){
-        return currAngle;
+        return lastAngle;
     }
 
     public double getRange() {
@@ -57,9 +66,9 @@ public class Turret {
         range = r;
     }
 
-    public void scale(double l, double u){
-        turret1.scaleRange(l,u);
-        turret2.scaleRange(l,u);
+    public void setRange(double l, double u){
+        turretRight.setRange(l,u);
+        turretLeft.setRange(l,u);
     }
 
     public void setUpper(double u){
@@ -86,6 +95,6 @@ public class Turret {
         return Command.build()
                 .setStart(() -> aimTurret(a))
                 .setDone(() -> true)
-                .requiring(turret1,turret2);
+                .requiring(turret);
     }
 }

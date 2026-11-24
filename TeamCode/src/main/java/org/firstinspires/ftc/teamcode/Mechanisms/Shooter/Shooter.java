@@ -9,9 +9,7 @@ import static org.firstinspires.ftc.teamcode.Utils.Utils.getHiveDistance;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorImpl;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -19,9 +17,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Shooter {
     //Misc
@@ -50,8 +47,8 @@ public class Shooter {
         telemetry = t;
 
         //Shooter
-        flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
-                                hardwareMap.get(Motor.class, "flywheelRear"));
+        flywheel = new Flywheel(hardwareMap.get(HwMotor.class, "flywheelFore"),
+                                hardwareMap.get(HwMotor.class, "flywheelRear"));
 
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
 
@@ -67,7 +64,7 @@ public class Shooter {
         flywheel.setEncoderMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
         //Servo Scales
-        turret.scale(0.025,0.975);
+        turret.setRange(0.025,0.975);
         hood.scale(0.2,0.625);
         blocker.scale(0.21,0.4);
     }
