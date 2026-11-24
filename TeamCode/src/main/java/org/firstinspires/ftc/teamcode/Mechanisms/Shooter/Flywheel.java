@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareDevice;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
 
@@ -14,8 +15,7 @@ public class Flywheel extends Motor {
     Flywheel flywheel;
     Motor flywheelFore;
     Motor flywheelRear;
-    double velocity;
-    double power;
+    Telemetry telemetry;
 
     private double targetVelocity;
     private FlywheelController controller;
@@ -34,13 +34,15 @@ public class Flywheel extends Motor {
         fr = flywheelRear;
     }
 
-    public Flywheel(HardwareMap hardwareMap) {
+    public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
         flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
                 hardwareMap.get(Motor.class, "flywheelRear"));
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.reset();
+
+        telemetry = tlm;
     }
 
     double[] coefficients = {1.0,2.0,3.0}; //placeholders
@@ -56,7 +58,7 @@ public class Flywheel extends Motor {
             case STOPPED -> flywheel.stop();
             case DEENERGISED -> flywheel.deenergise();
             case OUTTAKE -> flywheel.setPosition(Type.VELOCITY, OUTTAKE_VELOCITY);
-            case TRACKING -> flywheel.setPosition(Type.POWER, controller.update(flywheel.getVelocity(), updateTargetVelocity(distance)));
+            case TRACKING -> flywheel.setPosition(Type.POWER, controller.update(flywheel.getVelocity(), flywheel.velocityToPower(updateTargetVelocity(distance))));
         }
     }
 
@@ -65,6 +67,7 @@ public class Flywheel extends Motor {
         flywheelRear.setDirection(d1);
         flywheelFore.setDirection(d2);
     }
+
     public void setVelocity(double v) {flywheel.setPosition(Type.VELOCITY, v);}
     public void setPower(double p) {flywheel.setPosition(Type.POWER, p);}
     public void setState(FlywheelState s) {state = s;}
@@ -78,5 +81,14 @@ public class Flywheel extends Motor {
     public FlywheelController getController() {return controller;}
     public boolean atState(FlywheelState state) {return state == this.state;}
     public boolean isStatic() {return state == FlywheelState.STOPPED || state == FlywheelState.DEENERGISED;}
+
+    public void addTelemetry() {
+        telemetry.addLine("--------------- Flywheel ---------------");
+        telemetry.addData("Filtered Velocity: ", getFilteredVelocity());
+        telemetry.addData("Target Velocity ", targetVelocity);
+        telemetry.addData("State: ", state);
+        telemetry.addData("Error: ", controller.getError());
+        telemetry.addData("Mode: ", controller.getMode());
+    }
 
 }
