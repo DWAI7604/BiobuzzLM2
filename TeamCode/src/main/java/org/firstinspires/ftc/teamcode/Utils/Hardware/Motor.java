@@ -1,14 +1,175 @@
+/*In the class this is used, make sure to initialise the following:
+ * Encoder Mode
+ * Zero Power Behaviour
+ *
+ * These are not methods within this class, but native to DcMotor
+ * Setting Direction is not within this class either
+ * (it would be pointless since it's already abstracted as much as possible here)
+ */
+
 package org.firstinspires.ftc.teamcode.Utils.Hardware;
 
-
-
+import com.pedropathing.controllers.filters.KalmanFilter;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 public class Motor {
+    public enum EncoderMode {
+        RUN_WITH_CONTROL,
+        RUN_WITHOUT_CONTROL,
+    }
+    public enum MotorMode {
+        SPINUP,
+        REGEN,
+        HOLD,
+        SPINDOWN
+    }
+    public enum Type {
+        POWER,
+        VELOCITY
+    }
+
+// Piecewise BangBang-Proportional control for general motor use
+    // Control
+    public static double GAIN = 0.0012;
+    public static double DEENERGISE_POWER = 0.01;
+
+    // Spinup
+    public static double SPINUP_KICK = 1.0;
+    public static double SPINUP_THRESHOLD = 0.75;
+    public static double SPINUP_HYSTERESIS = 0.7;
+
+    // Regen
+    public static double REGEN_KICK = 0.4;
+    public static double REGEN_THRESHOLD = 0.92;
+    public static double REGEN_HYSTERESIS = 0.95;
+    public static double REGEN_GAIN = 0.0003;
+
+    // Kalman
+    KalmanFilter filter;
+    public static double STATE_STANDARD_DEVIATION = 2;
+    public static double MEASUREMENT_STANDARD_DEVIATION = 0.2;
+
+    private double targetVelocity = 0.0;
+    private double error = 0.0;
+    private MotorMode motorMode = MotorMode.SPINUP;
+    private EncoderMode encoderMode = EncoderMode.RUN_WITHOUT_CONTROL;
+
     private DcMotorEx motor;
-    private DcMotorEx.RunMode runMode;
-    private double power;
-    private double TPS;
 
+    private double lastPower = 0;
 
+    public Motor(DcMotorEx motor) {
+        this.motor = motor;
+    }
+
+    public Motor() {
+        filter = new KalmanFilter(STATE_STANDARD_DEVIATION, MEASUREMENT_STANDARD_DEVIATION);
+        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    }
+
+    private double updateVelocity(double measuredVelocity, double commandedVelocity) {
+        filter.update(measuredVelocity);
+        double filteredVelocity = filter.state();
+        targetVelocity = commandedVelocity;
+
+        error = targetVelocity - filteredVelocity;
+
+        switch (motorMode) {
+            case SPINUP:
+                if (filteredVelocity > SPINUP_HYSTERESIS * targetVelocity) {
+                    motorMode = (filteredVelocity < REGEN_THRESHOLD * targetVelocity) ? Motor.MotorMode.REGEN : Motor.MotorMode.HOLD;
+                }
+                break;
+            case REGEN:
+                if (filteredVelocity > REGEN_HYSTERESIS * targetVelocity) {
+                    motorMode = Motor.MotorMode.HOLD;
+                } else if (filteredVelocity < SPINUP_THRESHOLD * targetVelocity) {
+                    motorMode = Motor.MotorMode.SPINUP;
+                }
+                break;
+            case HOLD:
+                if (filteredVelocity < SPINUP_THRESHOLD * targetVelocity) {
+                    motorMode = Motor.MotorMode.SPINUP;
+                } else if (filteredVelocity < REGEN_THRESHOLD * targetVelocity) {
+                    motorMode = Motor.MotorMode.REGEN;
+                } else if (filteredVelocity > (2 - REGEN_HYSTERESIS) * targetVelocity) {
+                    motorMode = Motor.MotorMode.SPINDOWN;
+                }
+                break;
+            case SPINDOWN:
+                if (filteredVelocity > (2 - REGEN_THRESHOLD) * targetVelocity) {
+                    motorMode = Motor.MotorMode.HOLD;
+                }
+                break;
+        }
+        return switch (motorMode) {
+            case SPINDOWN -> 0;
+            case SPINUP -> SPINUP_KICK * Math.signum(error);
+            case REGEN -> (REGEN_KICK + REGEN_GAIN * error) * Math.signum(error);
+            default -> GAIN * error;
+        };
+    }
+
+    public static double MAX_VELOCITY = 2500; //measured qualitatively
+    public double powerToVelocity(double p) {
+        return p * MAX_VELOCITY;
+    }
+    public double velocityToPower(double v) {
+        return v / MAX_VELOCITY;
+    }
+
+    public void setPosition(Type type, double x) {
+        switch (type) {
+            case POWER:
+                if (x != lastPower) {
+                    switch (encoderMode) {
+                        case RUN_WITH_CONTROL:
+                            motor.setPower(updateVelocity(motor.getVelocity(), powerToVelocity(x)));
+                            break;
+                        default:
+                            motor.setPower(x);
+                            break;
+                    }
+                }
+                lastPower = x;
+                break;
+            case VELOCITY:
+                if (powerToVelocity(x) != lastPower) {
+                    switch (encoderMode) {
+                        case RUN_WITH_CONTROL:
+                            motor.setPower(updateVelocity(motor.getVelocity(), x));
+                            break;
+                        default:
+                            motor.setPower(velocityToPower(x));
+                            break;
+                    }
+                    lastPower = velocityToPower(x);
+                }
+        }
+    }
+
+    public void deenergise() {
+        setPosition(Type.POWER, DEENERGISE_POWER);
+    }
+    public void stop() {
+        setPosition(Type.POWER, 0);
+    }
+
+    // Sets
+    public void setEncoderMode(EncoderMode mode) {encoderMode = mode;}
+    public void setGain(double g) {GAIN = g;}
+    public void setSpinupThreshold(double t) {SPINUP_THRESHOLD = t;}
+    public void setSpinupHysteresis(double h) {SPINUP_HYSTERESIS = h;}
+    
+    // Gets
+    public double getTargetVelocity() {return targetVelocity;}
+    public double getError() {return error;}
+    public double getMaxVelocity() {return MAX_VELOCITY;}
+
+    public void reset() {
+        filter.reset();
+        error = 0.0;
+        motorMode = MotorMode.SPINUP;
+    }
 }

@@ -6,8 +6,12 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareDevice;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-public class Flywheel {
+import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
 
+public class Flywheel extends Motor {
+
+    Flywheel flywheel;
     DcMotorEx flywheelFore;
     DcMotorEx flywheelRear;
     double velocity;
@@ -25,8 +29,15 @@ public class Flywheel {
     private FlywheelState state = FlywheelState.STOPPED;
 
     public Flywheel(DcMotorEx ff, DcMotorEx fr) {
-        flywheelFore = ff;
-        flywheelRear = fr;
+        ff = flywheelFore;
+        fr = flywheelRear;
+    }
+
+    public Flywheel(HardwareMap hardwareMap) {
+        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
+                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
+        flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
+        flywheel.set
     }
 
     public void setRunMode(DcMotor.RunMode mode){
@@ -38,22 +49,4 @@ public class Flywheel {
         flywheelRear.setDirection(d1);
         flywheelFore.setDirection(d2);
     }
-
-    public void setVelocity(double v){
-        velocity = v;
-        flywheelFore.setVelocity(v);
-        flywheelRear.setVelocity(v);
-    }
-    public double getVelocity() {
-        return velocity;
-    }
-    public void setPower(double p){
-        power = p;
-        flywheelFore.setVelocity(p);
-        flywheelRear.setVelocity(p);
-    }
-    public double getPower() {
-        return power;
-    }
-
 }

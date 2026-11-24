@@ -22,9 +22,11 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
+
 public class Robot {
     // Miscellaneous
-    HardwareMap hardwareMap;
+    private final HardwareMap hardwareMap;
     Gamepad gamepad1;
     Gamepad gamepad2;
     Telemetry telemetry;
@@ -32,8 +34,6 @@ public class Robot {
     public Follower follower;
 
     // Hardware
-    DcMotorEx flywheelFore;
-    DcMotorEx flywheelRear;
     DcMotorEx taker;
     DcMotorEx transfer;
     Servo turret1;
