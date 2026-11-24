@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+/*package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
@@ -210,7 +210,7 @@ public class Shooter {
         flywheel.setVelocity(idleFlywheelVelocity);
         setHoodPosition(idleHoodPosition);
         turret.idle();
-        transfer.setPower(idleTransferPower);
+        transfer.(idleTransferPower);
     }
     private void shooterActive() {
         if (!active) {transfer.setPower(activeTransferPower);}
@@ -271,3 +271,4 @@ public class Shooter {
         turretControl();
     }
 }
+*/

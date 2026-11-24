@@ -27,8 +27,10 @@ public class LM2Testing {
     Telemetry telemetry;
 
     HwServo blocker;
-    Transfer transfer;
-    Taker taker;
+    HwMotor transfer;
+    Transfer transferController;
+    HwMotor taker;
+    Taker takerController;
     Turret turret;
     Flywheel flywheel;
     HwServo hood;
@@ -47,10 +49,12 @@ public class LM2Testing {
         // Configurations
         follower = Constants.create(hardwareMap);
         blocker = new HwServo(hardwareMap.get(Servo.class, "blocker"));
-        transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
+        transfer = new HwMotor(hardwareMap.get(DcMotorEx.class, "transfer"));
+        transferController = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
         turret = new Turret (hardwareMap.get(Servo.class, "turretRight"),
                 hardwareMap.get(Servo.class, "turretLeft"));
-        taker = new Taker(gp1,hardwareMap.get(DcMotorEx.class, "taker"),tlm);
+        taker = new HwMotor(hardwareMap.get(DcMotorEx.class, "taker"));
+        takerController = new Taker(gp1,hardwareMap.get(DcMotorEx.class, "taker"),tlm);
         /*flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
                 hardwareMap.get(Motor.class, "flywheelRear"));*/
         hood = new HwServo(hardwareMap.get(Servo.class, "hood"));
@@ -62,6 +66,8 @@ public class LM2Testing {
 
         velocity = 2000.0;
         hoodPosition = 0.5;
+
+        transfer.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
     }
 
     // Drive
@@ -110,38 +116,36 @@ public class LM2Testing {
     double turretPosition = 0.5;
     public void testBlockerPosition() {
         if (gamepad1.dpadUpWasPressed()) {
-            blocker.setPosition(blocker.getPosition() + 0.05);
+            blocker.increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
-            blocker.setPosition(blocker.getPosition() - 0.05);
+            blocker.increment(-1);
         }
 
         telemetry.addData("Servo Position: ", blocker.getPosition());
     }
 
     public void testTurretPosition() {
-        if (gamepad1.dpadRightWasPressed() && turretPosition != 0) {
-            turretPosition -= 0.05;
-        } else if (gamepad1.dpadLeftWasPressed() && turretPosition != 1) {
-            turretPosition += 0.05;
+        if (gamepad1.dpadRightWasPressed()) {
+            turret.increment(-1);
+        } else if (gamepad1.dpadLeftWasPressed()) {
+            turret.increment(1);
         } else if (gamepad1.xWasPressed()) {
-            turretPosition = 0.001;
+            turret.setPosition(0.001);
         } else if (gamepad1.bWasPressed()) {
-            turretPosition = 1;
+            turret.setPosition(1);
         } else if (gamepad1.aWasPressed()) {
-            turretPosition = 0.5;
+            turret.setPosition(0.5);
         }
 
-        turret.setPosition(turretPosition);
-
-        telemetry.addData("Turret Position: ", turretPosition);
+        telemetry.addData("Turret Position: ", turret.getPosition());
     }
 
     //transfer
     public void testTransfer() {
         if (gamepad1.right_trigger_pressed) {
-            transfer.idle();
+            transferController.idle();
         } else if (gamepad1.left_trigger_pressed) {
-            transfer.active();
+            transferController.active();
         } else {
             transfer.stop();
         }
@@ -149,11 +153,11 @@ public class LM2Testing {
 
     public void testTaker() {
         if (gamepad1.rightBumperWasPressed()) {
-            taker.intake();
+            takerController.intake();
         } else if (gamepad1.leftBumperWasPressed()) {
-            taker.outtake();
+            takerController.outtake();
         } else if (gamepad1.yWasPressed()) {
-            taker.nulltake();
+            takerController.nulltake();
         }
     }
 

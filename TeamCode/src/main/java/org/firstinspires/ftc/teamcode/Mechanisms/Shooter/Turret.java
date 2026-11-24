@@ -50,7 +50,7 @@ public class Turret {
         lastAngle = angle;
     }
 
-    public double getPos(){
+    public double getPosition(){
         return lastPosition;
     }
 
@@ -64,6 +64,10 @@ public class Turret {
 
     public void setRange(double r){
         range = r;
+    }
+    public void increment(int i) {
+        turretRight.increment(i);
+        turretLeft.increment(i);
     }
 
     public void setRange(double l, double u){

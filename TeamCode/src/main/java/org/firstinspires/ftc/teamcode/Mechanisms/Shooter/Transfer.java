@@ -17,23 +17,15 @@ public class Transfer {
         setIdleSpeed(0.4);
         setActiveSpeed(1);
     }
-
-    public void setPower(double p){
-        if (p != transferSpeed){
-            transfer.setPower(p);
-            transferSpeed = p;
-        }
-    }
     public void idle(){
-        setPower(idleTransferSpeed);
+        transfer.setPower(idleTransferSpeed);
     }
-
     public void active(){
-        setPower(activeTransferSpeed);
+        transfer.setPower(activeTransferSpeed);
     }
 
     public void stop() {
-        setPower(0);
+        transfer.setPower(0);
     }
 
 
