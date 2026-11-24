@@ -22,10 +22,10 @@ public class LM2TestingTeleop extends LinearOpMode {
             ctest.driveTelemetry();
             ctest.odometryResetControl();*/
 
-            //ctest.testBlockerPosition();
-            ctest.testTurretPosition();
-            //ctest.testTaker();
-            //ctest.testTransfer();
+            ctest.testBlockerPosition();
+            //ctest.testTurretPosition();
+            ctest.testTaker();
+            ctest.testTransfer();
             //ctest.testShooter();
 
             telemetry.update();

@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Shooter {
@@ -30,10 +31,12 @@ public class Shooter {
 
     //Shooter
     Transfer transfer;
-    Hood hood;
+    HwServo hood;
+    Hood hoodController;
     Flywheel flywheel;
     Turret turret;
-    Blocker blocker;
+    HwServo blocker;
+    Blocker blockerController;
     VoltageSensor voltageSensor;
 
     // Timers
@@ -55,9 +58,11 @@ public class Shooter {
         turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
                             hardwareMap.get(Servo.class, "turret2"));
 
-        hood = new Hood(hardwareMap.get(Servo.class, "hood"));
+        hood = new HwServo(hardwareMap.get(Servo.class, "hood"));
+        hoodController = new Hood(hood);
 
-        blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
+        blocker = new HwServo(hardwareMap.get(Servo.class, "blocker"));
+        blockerController = new Blocker(blocker);
 
         // Configurations
         flywheel.setDirections(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD);
@@ -65,8 +70,8 @@ public class Shooter {
 
         //Servo Scales
         turret.setRange(0.025,0.975);
-        hood.scale(0.2,0.625);
-        blocker.scale(0.21,0.4);
+        hood.setRange(0.2,0.625);
+        blocker.setRange(0.21,0.4);
     }
 
     public void start() {
@@ -102,22 +107,22 @@ public class Shooter {
 
     public void commands() {
         cmdStart = parallel(
-                hood.cmdIdleHood,
+                hoodController.cmdIdleHood,
                 turret.cmdIdle,
                 transfer.cmdIdle,
-                blocker.cmdLower
+                blockerController.cmdRaise
         );
         cmdStop = parallel(
-                hood.cmdIdleHood,
+                hoodController.cmdIdleHood,
                 turret.cmdIdle,
                 transfer.cmdStop,
-                blocker.cmdLower
+                blockerController.cmdRaise
         );
 
 
         // Blocker
-        cmdBlockerUp = blocker.cmdRaise;
-        cmdBlockerDown = blocker.cmdLower;
+        cmdBlockerUp = blockerController.cmdRaise;
+        cmdBlockerDown = blockerController.cmdLower;
 
         // Shooter
         cmdActivateShooter = null;
@@ -257,8 +262,8 @@ public class Shooter {
     int blockerUpPosition = 1;
     int blockerDownPosition = 0;
     public void blockerControl() {
-        if (gamepad1.right_trigger_pressed) {blocker.raise();}
-        else {blocker.lower();}
+        if (gamepad1.right_trigger_pressed) {blockerController.raise();}
+        else {blockerController.lower();}
     }
 
     public void shooterControl(){

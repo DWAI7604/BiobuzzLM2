@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class LM2Testing {
@@ -25,12 +26,12 @@ public class LM2Testing {
     Gamepad gamepad2;
     Telemetry telemetry;
 
-    Servo blocker;
+    HwServo blocker;
     Transfer transfer;
     Taker taker;
     Turret turret;
     Flywheel flywheel;
-    Hood hood;
+    HwServo hood;
 
     double velocity;
     double hoodPosition;
@@ -45,18 +46,19 @@ public class LM2Testing {
         telemetry = tlm;
         // Configurations
         follower = Constants.create(hardwareMap);
-        blocker = hardwareMap.get(Servo.class, "blocker");
+        blocker = new HwServo(hardwareMap.get(Servo.class, "blocker"));
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
         turret = new Turret (hardwareMap.get(Servo.class, "turretRight"),
                 hardwareMap.get(Servo.class, "turretLeft"));
         taker = new Taker(gp1,hardwareMap.get(DcMotorEx.class, "taker"),tlm);
         /*flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
                 hardwareMap.get(Motor.class, "flywheelRear"));*/
-        hood = new Hood(hardwareMap.get(Servo.class, "hood"));
+        hood = new HwServo(hardwareMap.get(Servo.class, "hood"));
 
         //flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
 
-        blocker.scaleRange(0.6,0.95);
+        blocker.setRange(0.0,1.0);
+        blocker.setPosition(0.5);
 
         velocity = 2000.0;
         hoodPosition = 0.5;
@@ -104,20 +106,16 @@ public class LM2Testing {
         telemetry.addLine("==========================================");
     }
 
-    //servo
-    double position = 0.5;
+    //blocker
     double turretPosition = 0.5;
     public void testBlockerPosition() {
         if (gamepad1.dpadUpWasPressed()) {
-            position += 0.05;
+            blocker.setPosition(blocker.getPosition() + 0.05);
         } else if (gamepad1.dpadDownWasPressed()) {
-            position -= 0.05;
-        }
-        if (blocker.getPosition() != position) {
-            blocker.setPosition(position);
+            blocker.setPosition(blocker.getPosition() - 0.05);
         }
 
-        telemetry.addData("Servo Position: ", position);
+        telemetry.addData("Servo Position: ", blocker.getPosition());
     }
 
     public void testTurretPosition() {
@@ -169,15 +167,14 @@ public class LM2Testing {
         }
 
         if (gamepad1.rightTriggerWasPressed()) {
-            position += 0.05;
+            hood.setPosition(hood.getPosition() + 0.05);
         } else if (gamepad1.leftTriggerWasPressed()) {
-            position -= 0.05;
+            hood.setPosition(hood.getPosition() - 0.05);
         }
 
-        hood.setPosition(position);
         flywheel.setPosition(HwMotor.Type.VELOCITY, velocity);
 
         telemetry.addData("Flywheel Velocity: ", velocity);
-        telemetry.addData("Hood Position: ", position);
+        telemetry.addData("Hood Position: ", hood.getPosition());
     }
 }

@@ -3,43 +3,26 @@ package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
+
 public class Blocker {
-    private double position;
-    private final double raisedPosition;
-    private final double loweredPosition;
-    private final Servo blocker;
+    private final double RAISED_POSITION = 1.0;
+    private final double LOWERED_POSITION = 0.001;
+    private final HwServo blocker;
     public Command cmdLower;
     public Command cmdRaise;
 
-    public Blocker(Servo b){
+    public Blocker(HwServo b){
         blocker = b;
-        raisedPosition = 1;
-        loweredPosition = 0;
-        scale(0.3,0.5);
         lower();
     }
 
-    public void lower(){
-        setPosition(loweredPosition);
-
-    }
-
+    public void lower(){blocker.setPosition(LOWERED_POSITION);}
     public void raise(){
-        setPosition(raisedPosition);
+        blocker.setPosition(RAISED_POSITION);
     }
 
-    public void scale(double l, double u){
-        blocker.scaleRange(l,u);
-    }
-
-    private void setPosition(double p) {
-        if (p != position){
-            position = p;
-            blocker.setPosition(p);
-        }
-    }
-
-    private void commands(){
+    public void commands(){
         cmdLower = Command.build()
                 .setStart(this::lower)
                 .setDone(() -> true)
