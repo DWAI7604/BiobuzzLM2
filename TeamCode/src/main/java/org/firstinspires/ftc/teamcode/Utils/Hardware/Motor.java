@@ -1,20 +1,19 @@
 /*In the class this is used, make sure to initialise the following:
  * Encoder Mode
  * Zero Power Behaviour
- *
- * These are not methods within this class, but native to DcMotor
- * Setting Direction is not within this class either
- * (it would be pointless since it's already abstracted as much as possible here)
  */
 
 package org.firstinspires.ftc.teamcode.Utils.Hardware;
 
+import android.graphics.Path;
+
 import com.pedropathing.controllers.filters.KalmanFilter;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 public class Motor {
-    public enum EncoderMode {
+    public enum ControlMode {
         RUN_WITH_CONTROL,
         RUN_WITHOUT_CONTROL,
     }
@@ -53,7 +52,7 @@ public class Motor {
     private double targetVelocity = 0.0;
     private double error = 0.0;
     private MotorMode motorMode = MotorMode.SPINUP;
-    private EncoderMode encoderMode = EncoderMode.RUN_WITHOUT_CONTROL;
+    private ControlMode controlMode = ControlMode.RUN_WITHOUT_CONTROL;
 
     private DcMotorEx motor;
 
@@ -123,7 +122,7 @@ public class Motor {
         switch (type) {
             case POWER:
                 if (x != lastPower) {
-                    switch (encoderMode) {
+                    switch (controlMode) {
                         case RUN_WITH_CONTROL:
                             motor.setPower(updateVelocity(motor.getVelocity(), powerToVelocity(x)));
                             break;
@@ -136,7 +135,7 @@ public class Motor {
                 break;
             case VELOCITY:
                 if (powerToVelocity(x) != lastPower) {
-                    switch (encoderMode) {
+                    switch (controlMode) {
                         case RUN_WITH_CONTROL:
                             motor.setPower(updateVelocity(motor.getVelocity(), x));
                             break;
@@ -157,7 +156,10 @@ public class Motor {
     }
 
     // Sets
-    public void setEncoderMode(EncoderMode mode) {encoderMode = mode;}
+    public void setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior behaviour) {motor.setZeroPowerBehavior(behaviour);}
+    public void setEncoderMode(DcMotor.RunMode mode) {motor.setMode(mode);}
+    public void setControlMode(ControlMode mode) {controlMode = mode;}
+    public void setDirection(DcMotorSimple.Direction direction) {motor.setDirection(direction);}
     public void setGain(double g) {GAIN = g;}
     public void setSpinupThreshold(double t) {SPINUP_THRESHOLD = t;}
     public void setSpinupHysteresis(double h) {SPINUP_HYSTERESIS = h;}
@@ -166,6 +168,7 @@ public class Motor {
     public double getTargetVelocity() {return targetVelocity;}
     public double getError() {return error;}
     public double getMaxVelocity() {return MAX_VELOCITY;}
+    public double getVelocity() {return motor.getVelocity();}
 
     public void reset() {
         filter.reset();

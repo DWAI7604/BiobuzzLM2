@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class LM2Testing {
@@ -50,8 +51,8 @@ public class LM2Testing {
         turret = new Turret (hardwareMap.get(Servo.class, "turretRight"),
                 hardwareMap.get(Servo.class, "turretLeft"));
         taker = new Taker(gp1,hardwareMap.get(DcMotorEx.class, "taker"),tlm);
-        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
-                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
+        flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
+                hardwareMap.get(Motor.class, "flywheelRear"));
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
 
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
@@ -175,7 +176,7 @@ public class LM2Testing {
         }
 
         hood.setPosition(position);
-        flywheel.setVelocity(velocity);
+        flywheel.setPosition(Motor.Type.VELOCITY, velocity);
 
         telemetry.addData("Flywheel Velocity: ", velocity);
         telemetry.addData("Hood Position: ", position);

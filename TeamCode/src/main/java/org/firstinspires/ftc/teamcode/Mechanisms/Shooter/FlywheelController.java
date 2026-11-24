@@ -83,7 +83,7 @@ public class FlywheelController {
             case SPINDOWN -> 0;
             case SPINUP -> SPINUP_KICK * Math.signum(error);
             case REGEN -> (REGEN_KICK + REGEN_GAIN * error) * Math.signum(error); //change this to use FF in the future if viable
-            default -> {
+            case HOLD -> {
                 double velocityFF = targetVelocity < SECONDARY_SWITCH ? targetVelocity * SECONDARY_VELOCITY_FF
                         : targetVelocity * VELOCITY_FF;
                 yield GAIN * error + velocityFF + STATIC_FF * Math.signum(error);
@@ -108,4 +108,5 @@ public class FlywheelController {
     public double getError() {
         return error;
     }
+    public double getFilteredVelocity() {return filter.state();}
 }

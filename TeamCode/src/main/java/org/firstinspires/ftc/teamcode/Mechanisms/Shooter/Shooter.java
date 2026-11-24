@@ -19,6 +19,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -49,8 +50,8 @@ public class Shooter {
         telemetry = t;
 
         //Shooter
-        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
-                                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
+        flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
+                                hardwareMap.get(Motor.class, "flywheelRear"));
 
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
 
@@ -63,7 +64,7 @@ public class Shooter {
 
         // Configurations
         flywheel.setDirections(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD);
-        flywheel.setRunMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        flywheel.setEncoderMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
         //Servo Scales
         turret.scale(0.025,0.975);
@@ -82,7 +83,7 @@ public class Shooter {
 
     public void cmdStop() {
 
-        flywheel.setPower(0);
+        flywheel.stop();
         setHoodPosition(idleHoodPosition);
         turret.setPosition(idleTurretPosition);
         transfer.stop();

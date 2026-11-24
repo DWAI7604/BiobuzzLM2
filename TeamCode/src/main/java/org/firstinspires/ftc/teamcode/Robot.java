@@ -205,57 +205,8 @@ public class Robot {
     double curFlywheelVelocity;
     int bbThreshold = 85;
     final double idleFlywheelVelocity = 2080;
-
-    private void setFlywheelVelocity(double velocity) {
-        flywheelVelocity = velocity;
-        flywheelFore.setVelocity(velocity);
-        flywheelRear.setVelocity(velocity);
-    }
-    private void setFlywheelPower(double power) {
-        flywheelPower = power;
-        flywheelFore.setPower(power);
-        flywheelRear.setPower(power);
-    }
-    private void setTargetFlywheelVelocity() {
-        double x = getHiveDistance();
-        setFlywheelVelocity((1052*x*x*x*x - 4823*x*x*x + 7978*x*x - 5447*x + 3286) * 1.017);
-    }
-    private double getFlywheelVelocity() {
-        return (flywheelFore.getVelocity() + flywheelRear.getVelocity()) / 2;
-    }
     private double getFlywheelKf() {
         return voltageSensor.getVoltage() / 2706.0;
-    }
-    private void flywheelBBFF() {
-        curFlywheelVelocity = getFlywheelVelocity();
-        if (curFlywheelVelocity < targetFlywheelVelocity - bbThreshold) {
-            if (flywheelPower != 1) {setFlywheelPower(1);}
-        } else if (curFlywheelVelocity > targetFlywheelVelocity + bbThreshold) {
-            if (flywheelPower != 0) {setFlywheelPower(0);}
-        } else {
-            kP = (targetFlywheelVelocity - curFlywheelVelocity) * getFlywheelKf();
-            kF = targetFlywheelVelocity * getFlywheelKf();
-            setFlywheelPower((kP + kF) / voltageSensor.getVoltage());
-        }
-    }
-    public void flywheelTelemetry() {
-        curFlywheelVelocity = getFlywheelVelocity();
-        telemetry.addData("Flywheel Velocity", curFlywheelVelocity);
-        telemetry.addData("Target Flywheel Velocity", flywheelVelocity);
-        telemetry.addData("Flywheel Velocity Error", (flywheelVelocity - curFlywheelVelocity));
-    }
-
-    // Hood
-    double hoodPosition;
-    final double idleHoodPosition = 0.75;
-
-    private void setHoodPosition(double position) {
-        hoodPosition = position;
-        hood.setPosition(position);
-    }
-    private void setTargetHoodPosition(){
-        double x = getHiveDistance();
-        setHoodPosition(-0.9156*x*x*x*x + 4.322*x*x*x - 7.229*x*x + 4.634*x + 0.01);
     }
 
     // Turret
