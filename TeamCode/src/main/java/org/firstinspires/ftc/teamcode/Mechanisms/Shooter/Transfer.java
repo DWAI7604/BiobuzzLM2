@@ -14,8 +14,8 @@ public class Transfer {
 
     public Transfer(DcMotorEx t){
         transfer = t;
-        setIdleSpeed(0.3);
-        setActiveSpeed(0.7);
+        setIdleSpeed(0.4);
+        setActiveSpeed(1);
     }
 
     public void setPower(double p){

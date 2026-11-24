@@ -14,8 +14,8 @@ public class Blocker {
     public Blocker(Servo b){
         blocker = b;
         raisedPosition = 1;
-        loweredPosition = 1;
-        scale(0.21,0.4);
+        loweredPosition = 0;
+        scale(0.3,0.5);
         lower();
     }
 

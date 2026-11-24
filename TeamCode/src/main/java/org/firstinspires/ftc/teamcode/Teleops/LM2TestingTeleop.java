@@ -5,26 +5,28 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Tests.ChassisTesting;
+import org.firstinspires.ftc.teamcode.Tests.LM2Testing;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
 
-@TeleOp(name="Chassis Testing Teleop")
-public class ChassisTestingTeleop extends LinearOpMode {
+@TeleOp(name="LM2 Testing Teleop")
+public class LM2TestingTeleop extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
-        ChassisTesting ctest = new ChassisTesting(hardwareMap,gamepad1,gamepad2,telemetry);
+        LM2Testing ctest = new LM2Testing(hardwareMap,gamepad1,gamepad2,telemetry);
         ctest.follower.setPose(OpModeStorage.autonomousEndPose);
         waitForStart();
         while (opModeIsActive())
         {
             // Drive
-            ctest.driveControl();
+            /*ctest.driveControl();
             ctest.driveTelemetry();
-            ctest.odometryResetControl();
+            ctest.odometryResetControl();*/
 
-            ctest.testServoPosition();
-            ctest.testTaker();
-            ctest.testTransfer();
+            //ctest.testBlockerPosition();
+            //ctest.testTurretPosition();
+            //ctest.testTaker();
+            //ctest.testTransfer();
+            ctest.testShooter();
 
             telemetry.update();
         }

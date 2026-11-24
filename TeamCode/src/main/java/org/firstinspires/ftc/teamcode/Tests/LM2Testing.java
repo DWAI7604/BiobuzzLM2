@@ -4,33 +4,40 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-public class ChassisTesting {
+public class LM2Testing {
     // Miscellaneous
     HardwareMap hardwareMap;
     Gamepad gamepad1;
     Gamepad gamepad2;
     Telemetry telemetry;
 
-    Servo servo;
+    Servo blocker;
     Transfer transfer;
     Taker taker;
     Turret turret;
+    Flywheel flywheel;
+    Hood hood;
+
+    double velocity;
+    double hoodPosition;
 
     public Follower follower;
 
-    public ChassisTesting(HardwareMap hwMap, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
+    public LM2Testing(HardwareMap hwMap, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
         // Passed Objects
         hardwareMap = hwMap;
         gamepad1 = gp1;
@@ -38,13 +45,21 @@ public class ChassisTesting {
         telemetry = tlm;
         // Configurations
         follower = Constants.create(hardwareMap);
-        servo = hardwareMap.get(Servo.class, "servo");
+        blocker = hardwareMap.get(Servo.class, "blocker");
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
         turret = new Turret (hardwareMap.get(Servo.class, "turretRight"),
                 hardwareMap.get(Servo.class, "turretLeft"));
         taker = new Taker(gp1,hardwareMap.get(DcMotorEx.class, "taker"),tlm);
+        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
+                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
+        hood = new Hood(hardwareMap.get(Servo.class, "hood"));
 
-        servo.scaleRange(0,1);
+        flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
+
+        blocker.scaleRange(0.6,0.95);
+
+        velocity = 2000.0;
+        hoodPosition = 0.5;
     }
 
     // Drive
@@ -92,17 +107,35 @@ public class ChassisTesting {
     //servo
     double position = 0.5;
     double turretPosition = 0.5;
-    public void testServoPosition() {
+    public void testBlockerPosition() {
         if (gamepad1.dpadUpWasPressed()) {
             position += 0.05;
         } else if (gamepad1.dpadDownWasPressed()) {
             position -= 0.05;
         }
-        servo.setPosition(position);
+        if (blocker.getPosition() != position) {
+            blocker.setPosition(position);
+        }
+
+        telemetry.addData("Servo Position: ", position);
     }
 
     public void testTurretPosition() {
+        if (gamepad1.dpadRightWasPressed() && turretPosition != 0) {
+            turretPosition -= 0.05;
+        } else if (gamepad1.dpadLeftWasPressed() && turretPosition != 1) {
+            turretPosition += 0.05;
+        } else if (gamepad1.xWasPressed()) {
+            turretPosition = 0;
+        } else if (gamepad1.bWasPressed()) {
+            turretPosition = 1;
+        } else if (gamepad1.aWasPressed()) {
+            turretPosition = 0.5;
+        }
 
+        turret.setPosition(position);
+
+        telemetry.addData("Turret Position: ", turretPosition);
     }
 
     //transfer
@@ -124,5 +157,27 @@ public class ChassisTesting {
         } else if (gamepad1.yWasPressed()) {
             taker.nulltake();
         }
+    }
+
+    //shooter
+
+    public void testShooter() {
+        if (gamepad1.rightBumperWasPressed()) {
+            velocity += 10;
+        } else if (gamepad1.leftBumperWasPressed()) {
+            velocity -= 10;
+        }
+
+        if (gamepad1.rightTriggerWasPressed()) {
+            position += 0.05;
+        } else if (gamepad1.leftTriggerWasPressed()) {
+            position -= 0.05;
+        }
+
+        hood.setPosition(position);
+        flywheel.setVelocity(velocity);
+
+        telemetry.addData("Flywheel Velocity: ", velocity);
+        telemetry.addData("Hood Position: ", position);
     }
 }

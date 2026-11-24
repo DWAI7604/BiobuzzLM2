@@ -16,7 +16,7 @@ public class Hood {
         hood = h;
 
         //Initialize the position and Scale
-        scale(0.2,0.625);
+        scale(0,1);
         position = 0.5;
         setPosition(position);
 

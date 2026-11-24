@@ -28,8 +28,10 @@ public class Turret {
     }
 
     public void setPosition(double p){
-        turret1.setPosition(p);
-        turret2.setPosition(p);
+        if (p != currPos) {
+            turret1.setPosition(p);
+            turret2.setPosition(p);
+        }
         currPos = p;
     }
 
