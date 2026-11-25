@@ -4,6 +4,8 @@ package org.firstinspires.ftc.teamcode.Teleops; // This should
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Tests.LM2Testing;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
@@ -24,9 +26,11 @@ public class LM2TestingTeleop extends LinearOpMode {
 
             //ctest.testBlockerPosition();
             ctest.testTurretPosition();
+            //ctest.leftStickTurret();
             //ctest.testTaker();
             //ctest.testTransfer();
             //ctest.testShooter();
+            //ctest.testDepollinator();
 
             telemetry.update();
         }

@@ -14,12 +14,10 @@ public class HwServo {
     public void setPosition(double p) {
         if (lastPosition != p && p >= 0 && p <= 1) {
             servo.setPosition(p);
+            lastPosition = p;
         }
-        lastPosition = p;
     }
     public void increment(int i) {setPosition(getPosition() + (i * INCREMENT));}
     public void setIncrement(double i) {INCREMENT = i;}
-    public double getPosition() {
-        return lastPosition;
-    }
+    public double getPosition() {return lastPosition;}
 }

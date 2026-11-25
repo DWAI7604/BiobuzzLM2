@@ -12,16 +12,15 @@ public class Turret {
     Turret turret;
     private double lastPosition;
     private double lastAngle;
-    private double range;
+
     private double upper;
     private double lower;
     public Command cmdIdle;
 
     public Turret(Servo tr, Servo tl){
         //Var Inits
-        range = 540;
         lastPosition = 0.5;
-        lastAngle = lastPosition * range;
+        lastAngle = lastPosition * (RANGE - MIN_ANGLE);
 
         //Servo Inits
         turretRight = new HwServo(tr);
@@ -31,39 +30,40 @@ public class Turret {
         commands();
     }
 
-    public Turret(HardwareMap hardwareMap) {
-        turret = new Turret(hardwareMap.get(Servo.class, "turretRight"),
-                hardwareMap.get(Servo.class, "turretLeft"));
-    }
-
     public void setPosition(double p){
         if (p != lastPosition) {
             turretRight.setPosition(p);
             turretLeft.setPosition(p);
+            lastPosition = p;
         }
-        lastPosition = p;
     }
 
-    //angles the turret using a passed value from -1/2 range to 1/2 range
+    private static double MIN_ANGLE = 182;
+    private static double MAX_ANGLE = 222;
+    private static double RANGE = Math.abs(MIN_ANGLE) + Math.abs(MAX_ANGLE);
+
+    public double getPositionToAngle(double p) {
+        return (p - 0.5) * RANGE;
+    }
+
+    //angles the turret using a passed value from -1/2 RANGE to 1/2 RANGE
     public void aimTurret(double angle){
-        setPosition(angle/range +  0.5);
+        setPosition(angle/RANGE +  0.5);
         lastAngle = angle;
     }
 
     public double getPosition(){
-        return lastPosition;
+        return turretLeft.getPosition();
     }
 
     public double getAngle(){
         return lastAngle;
     }
 
-    public double getRange() {
-        return range;
-    }
+    public double getRange() {return RANGE;}
 
     public void setRange(double r){
-        range = r;
+        RANGE = r;
     }
     public void increment(int i) {
         turretRight.increment(i);
@@ -100,5 +100,11 @@ public class Turret {
                 .setStart(() -> aimTurret(a))
                 .setDone(() -> true)
                 .requiring(turret);
+    }
+
+    //Middle Pos is 0.455
+    public void setAngle(double a){
+        double posi = 0.455 - Math.min((a/MIN_ANGLE)*0.455,0) + Math.max((a/MAX_ANGLE)*0.545,0);
+        setPosition(posi);
     }
 }
