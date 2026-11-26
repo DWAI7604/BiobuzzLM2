@@ -73,7 +73,7 @@ public class Utils {
 
     //Returns the absolute distance from the bot to hive, as the hypotenuse of a triangle with legs dx and dy
     public static double getHiveDistance() { //returns distance in metres
-        return Math.hypot(dy, dx);
+        return Math.hypot(dy, dx) / 39.37;
     }
 
     public static void tuneHivePoint(Gamepad gamepad2){

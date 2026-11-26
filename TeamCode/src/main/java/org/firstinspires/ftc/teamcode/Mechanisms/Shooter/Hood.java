@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 public class Hood {
     private static double MAX;
     private static double MIN;
-    private static double IDLE_POSITION = 0.75;
+    private final static double IDLE_POSITION = 0.75;
     private final HwServo hood;
     public Command cmdIdleHood;
 
@@ -16,7 +16,7 @@ public class Hood {
         //Passed Servo
         hood = new HwServo(h);
 
-        //Initialize the position and Scale
+        //Initialise the position and Scale
         hood.setRange(MIN, MAX);
 
         //Commands
