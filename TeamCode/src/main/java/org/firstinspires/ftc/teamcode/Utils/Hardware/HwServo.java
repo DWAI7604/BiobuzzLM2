@@ -12,7 +12,7 @@ public class HwServo {
     public void setRange(double min, double max) {servo.scaleRange(min, max);}
     public void setDirection(Servo.Direction d) {servo.setDirection(d);}
     public void setPosition(double p) {
-        if (lastPosition != p && p >= 0 && p <= 1) {
+        if (lastPosition != p && (p >= 0 && p <= 1)) {
             servo.setPosition(p);
             lastPosition = p;
         }

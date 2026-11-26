@@ -30,14 +30,13 @@ public class Turret {
         commands();
     }
 
-    public void setPosition(double p){
-        if (p != lastPosition) {
-            turretRight.setPosition(p);
-            turretLeft.setPosition(p);
-            lastPosition = p;
-        }
+    public void setPosition(double p) {
+        turretRight.setPosition(p);
+        turretLeft.setPosition(p);
+        lastPosition = p;
     }
 
+    private static double MID_POSITION = 0.455;
     private static double MIN_ANGLE = 182;
     private static double MAX_ANGLE = 222;
     private static double RANGE = Math.abs(MIN_ANGLE) + Math.abs(MAX_ANGLE);
@@ -104,7 +103,8 @@ public class Turret {
 
     //Middle Pos is 0.455
     public void setAngle(double a){
-        double posi = 0.455 - Math.min((a/MIN_ANGLE)*0.455,0) + Math.max((a/MAX_ANGLE)*0.545,0);
-        setPosition(posi);
+        double position = MID_POSITION + Math.min((a/MIN_ANGLE) * MID_POSITION, 0)
+                - Math.max((a/MAX_ANGLE) * MID_POSITION, 0);
+        setPosition(position);
     }
 }

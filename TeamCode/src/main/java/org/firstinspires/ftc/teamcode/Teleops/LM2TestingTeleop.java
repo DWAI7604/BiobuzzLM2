@@ -14,23 +14,23 @@ import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
 public class LM2TestingTeleop extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
-        LM2Testing ctest = new LM2Testing(hardwareMap,gamepad1,gamepad2,telemetry);
-        ctest.follower.setPose(OpModeStorage.autonomousEndPose);
+        LM2Testing test = new LM2Testing(hardwareMap,gamepad1,gamepad2,telemetry);
+        test.follower.setPose(OpModeStorage.autonomousEndPose);
         waitForStart();
         while (opModeIsActive())
         {
             // Drive
-            /*ctest.driveControl();
-            ctest.driveTelemetry();
-            ctest.odometryResetControl();*/
+            /*test.driveControl();
+            test.driveTelemetry();
+            test.odometryResetControl();*/
 
-            //ctest.testBlockerPosition();
-            ctest.testTurretPosition();
-            //ctest.leftStickTurret();
-            //ctest.testTaker();
-            //ctest.testTransfer();
-            //ctest.testShooter();
-            //ctest.testDepollinator();
+            //test.blockerPosition();
+            test.turretPosition();
+            //test.leftStickTurret();
+            //test.taker();
+            //test.transfer();
+            //test.shooter();
+            //test.depollinator();
 
             telemetry.update();
         }

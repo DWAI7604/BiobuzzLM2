@@ -63,11 +63,11 @@ public class LM2Testing {
 
         //flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
 
-        depollinator.setRange(0.0,1.0);
-        depollinator.setPosition(0.5);
+        depollinator.setRange(0.48,0.88);
+        //depollinator.setPosition(0.5);
 
         blocker.setRange(0.0,1.0);
-        blocker.setPosition(0.5);
+        //blocker.setPosition(0.5);
 
         velocity = 2000.0;
         hoodPosition = 0.5;
@@ -123,7 +123,7 @@ public class LM2Testing {
 
     //blocker
     double turretPosition = 0.5;
-    public void testBlockerPosition() {
+    public void blockerPosition() {
         if (gamepad1.dpadUpWasPressed()) {
             blocker.increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
@@ -134,7 +134,7 @@ public class LM2Testing {
         telemetry.addData("Blocker Position: ", blocker.getPosition());
     }
 
-    public void testTurretPosition() {
+    public void turretPosition() {
         if (gamepad1.dpadRightWasPressed()) {
             turret.increment(-1);
         } else if (gamepad1.dpadLeftWasPressed()) {
@@ -153,7 +153,7 @@ public class LM2Testing {
     }
 
     //transfer
-    public void testTransfer() {
+    public void transfer() {
         if (gamepad1.right_trigger_pressed) {
             transferController.idle();
         } else if (gamepad1.left_trigger_pressed) {
@@ -168,7 +168,7 @@ public class LM2Testing {
         telemetry.addData("Error: ", transfer.getError());
     }
 
-    public void testTaker() {
+    public void taker() {
         if (gamepad1.rightBumperWasPressed()) {
             takerController.intake();
         } else if (gamepad1.leftBumperWasPressed()) {
@@ -185,7 +185,7 @@ public class LM2Testing {
 
     //shooter
 
-    public void testShooter() {
+    public void shooter() {
         if (gamepad1.rightBumperWasPressed()) {
             velocity += 10;
         } else if (gamepad1.leftBumperWasPressed()) {
@@ -205,7 +205,7 @@ public class LM2Testing {
         //telemetry.addData("Hood Position: ", hood.getPosition());
     }
 
-    public void testDepollinator() {
+    public void depollinator() {
         if (gamepad1.dpadUpWasPressed()) {
             depollinator.increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
@@ -214,6 +214,10 @@ public class LM2Testing {
             depollinator.increment(10);
         } else if (gamepad1.dpadRightWasPressed()) {
             depollinator.increment(-10);
+        } else if (gamepad1.xWasPressed()) { //up
+            depollinator.setPosition(0);
+        } else if (gamepad1.bWasPressed()) { //down
+            depollinator.setPosition(1);
         }
 
         telemetry.addLine("--------------- Depollinator ---------------");
@@ -221,12 +225,17 @@ public class LM2Testing {
     }
 
     public void leftStickTurret(){
-        double rx = gamepad1.right_stick_x;
-        double ry = -gamepad1.right_stick_y;
+        double rx = -gamepad1.right_stick_x;
+        double ry = gamepad1.right_stick_y;
         double angle = Math.toDegrees(Math.atan2(rx, ry));
         if (angle >= 180){
             angle = -360 + angle;
         };
         turret.setAngle(angle);
+
+        telemetry.addLine("--------------- Turret ---------------");
+        telemetry.addData("Turret Position: ", turret.getPosition());
+        telemetry.addData("Turret Angle", turret.getPositionToAngle(turret.getPosition()));
+        telemetry.addData("Joystick Angle", angle);
     }
 }
