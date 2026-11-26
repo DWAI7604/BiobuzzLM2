@@ -37,6 +37,7 @@ public class LM2Testing {
     Flywheel flywheel;
     HwServo hood;
     HwServo depollinator;
+    Servo light;
 
     double velocity;
     double hoodPosition;
@@ -62,6 +63,7 @@ public class LM2Testing {
                 hardwareMap.get(Motor.class, "flywheelRear"));*/
         hood = new HwServo(hardwareMap.get(Servo.class, "hood"));
         depollinator = new HwServo(hardwareMap.get(Servo.class, "depollinator"));
+        light = hardwareMap.get(Servo.class, "light");
 
         //flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
 
@@ -130,9 +132,9 @@ public class LM2Testing {
             blocker.increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
             blocker.increment(-1);
-        } else if (gamepad1.xWasPressed()) {
+        } else if (gamepad1.xWasPressed()) { //down
             blocker.setPosition(0);
-        } else if (gamepad1.bWasPressed()) {
+        } else if (gamepad1.bWasPressed()) { //up
             blocker.setPosition(1);
         }
 
@@ -243,5 +245,14 @@ public class LM2Testing {
         telemetry.addData("Turret Position: ", turret.getPosition());
         telemetry.addData("Turret Angle", turret.getPositionToAngle(turret.getPosition()));
         telemetry.addData("Joystick Angle", angle);
+    }
+
+    public void light() {
+        double rx = gamepad1.right_stick_x;
+        double ry = gamepad1.right_stick_y;
+        double angle = Math.toDegrees(Math.atan2(rx, ry));
+
+        double colour = Math.abs(angle) / 180;
+        light.setPosition(colour);
     }
 }

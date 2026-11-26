@@ -31,6 +31,7 @@ public class LM2TestingTeleop extends LinearOpMode {
             //test.transfer();
             //test.shooter();
             //test.depollinator();
+            test.light();
 
             telemetry.update();
         }
