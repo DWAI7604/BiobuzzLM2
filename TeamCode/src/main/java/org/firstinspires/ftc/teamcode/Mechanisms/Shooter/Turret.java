@@ -45,10 +45,6 @@ public class Turret {
     }
 
     //angles the turret using a passed value from -1/2 RANGE to 1/2 RANGE
-    public void aimTurret(double angle){
-        setPosition(angle/RANGE +  0.5);
-        lastAngle = angle;
-    }
 
     public double getPosition(){
         return turretLeft.getPosition();
@@ -95,7 +91,7 @@ public class Turret {
 
     public Command cmdAim(double a){
         return Command.build()
-                .setStart(() -> aimTurret(a))
+                .setStart(() -> setAngle(a))
                 .setDone(() -> true)
                 .requiring(turret);
     }

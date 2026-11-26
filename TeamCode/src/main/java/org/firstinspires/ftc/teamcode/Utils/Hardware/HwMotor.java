@@ -187,6 +187,7 @@ public class HwMotor {
     public double getMaxVelocity() {return MAX_VELOCITY;}
     public double getVelocity() {return motor.getVelocity();}
     public double getFilteredVelocity() {return filter.state();}
+    public DcMotorEx getMotor() {return motor;}
 
     public void reset() {
         filter.reset();

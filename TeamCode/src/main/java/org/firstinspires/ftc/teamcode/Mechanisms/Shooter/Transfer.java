@@ -3,58 +3,62 @@ package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+
 public class Transfer {
-    private final DcMotorEx transfer;
-    private double idleTransferSpeed;
-    private double activeTransferSpeed;
-    private double transferSpeed;
+    public enum Mode {
+        IDLE,
+        ACTIVE,
+        STOPPED,
+        FLUSH
+    }
+    HwMotor transfer;
+    private static double IDLE_POWER = 0.5;
+    private static double ACTIVE_POWER = 1.0;
+    private static double FLUSH_POWER = -1.0;
     public Command cmdStop;
     public Command cmdIdle;
     public Command cmdActive;
+    Mode mode = Mode.STOPPED;
 
     public Transfer(DcMotorEx t){
-        transfer = t;
-        setIdleSpeed(0.4);
-        setActiveSpeed(1);
+        transfer = new HwMotor(t);
     }
-    public void idle(){
-        transfer.setPower(idleTransferSpeed);
-    }
-    public void active(){
-        transfer.setPower(activeTransferSpeed);
-    }
-
-    public void stop() {
-        transfer.setPower(0);
+    public void setMode(Mode m) {
+        mode = m;
+        switch (m) {
+            case IDLE -> transfer.setPosition(HwMotor.Type.POWER, IDLE_POWER);
+            case ACTIVE -> transfer.setPosition(HwMotor.Type.POWER, ACTIVE_POWER);
+            case STOPPED -> transfer.stop();
+            case FLUSH -> transfer.setPosition(HwMotor.Type.POWER, FLUSH_POWER);
+        }
     }
 
+    Runnable idle = () -> transfer.setPosition(HwMotor.Type.POWER,IDLE_POWER);
+    Runnable active = () -> transfer.setPosition(HwMotor.Type.POWER,ACTIVE_POWER);
+    Runnable stop = () -> transfer.deenergise();
+
+    public void setIdlePower(double p) {IDLE_POWER = p;}
+    public void setActivePower(double p) {ACTIVE_POWER = p;}
 
     public double getPower(){
-        return transfer.getPower();
+        return transfer.velocityToPower(transfer.getFilteredVelocity());
     }
-
-
-    public void setIdleSpeed(double s){
-        idleTransferSpeed = s;
-    }
-
-    public void setActiveSpeed(double s){
-        activeTransferSpeed = s;
-    }
+    public Mode getMode() {return mode;}
 
     public void commands(){
         cmdIdle = Command.build()
-                .setStart(this::idle)
+                .setExecute(idle)
                 .setDone(() -> true)
                 .requiring(transfer);
 
         cmdActive = Command.build()
-                .setStart(this::active)
+                .setStart(active)
                 .setDone(() -> true)
                 .requiring(transfer);
 
         cmdStop = Command.build()
-                .setStart(this::stop)
+                .setStart(stop)
                 .setDone(() -> true)
                 .requiring(transfer);
     }
