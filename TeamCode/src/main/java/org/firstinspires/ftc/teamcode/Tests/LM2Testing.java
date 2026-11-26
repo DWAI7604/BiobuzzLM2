@@ -5,6 +5,8 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.LED;
+import com.qualcomm.robotcore.hardware.Light;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -66,7 +68,7 @@ public class LM2Testing {
         depollinator.setRange(0.48,0.88);
         //depollinator.setPosition(0.5);
 
-        blocker.setRange(0.0,1.0);
+        blocker.setRange(0.34,0.52);
         //blocker.setPosition(0.5);
 
         velocity = 2000.0;
@@ -128,6 +130,10 @@ public class LM2Testing {
             blocker.increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
             blocker.increment(-1);
+        } else if (gamepad1.xWasPressed()) {
+            blocker.setPosition(0);
+        } else if (gamepad1.bWasPressed()) {
+            blocker.setPosition(1);
         }
 
         telemetry.addLine("--------------- Blocker ---------------");
@@ -225,7 +231,7 @@ public class LM2Testing {
     }
 
     public void leftStickTurret(){
-        double rx = -gamepad1.right_stick_x;
+        double rx = gamepad1.right_stick_x;
         double ry = gamepad1.right_stick_y;
         double angle = Math.toDegrees(Math.atan2(rx, ry));
         if (angle >= 180){

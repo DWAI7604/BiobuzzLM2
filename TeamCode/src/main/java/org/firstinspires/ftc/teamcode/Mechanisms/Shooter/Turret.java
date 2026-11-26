@@ -36,8 +36,7 @@ public class Turret {
         lastPosition = p;
     }
 
-    private static double MID_POSITION = 0.455;
-    private static double MIN_ANGLE = 182;
+    private static double MIN_ANGLE = -182;
     private static double MAX_ANGLE = 222;
     private static double RANGE = Math.abs(MIN_ANGLE) + Math.abs(MAX_ANGLE);
 
@@ -103,8 +102,7 @@ public class Turret {
 
     //Middle Pos is 0.455
     public void setAngle(double a){
-        double position = MID_POSITION + Math.min((a/MIN_ANGLE) * MID_POSITION, 0)
-                - Math.max((a/MAX_ANGLE) * MID_POSITION, 0);
+        double position = (a - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE);
         setPosition(position);
     }
 }
