@@ -189,9 +189,9 @@ public class LM2Testing {
 
     public void shooter() {
         if (gamepad1.rightBumperWasPressed()) {
-            velocity += 10;
+            //flywheel.setPosition(HwMotor.Type.VELOCITY, flywheel.getTargetVelocity() + 10);
         } else if (gamepad1.leftBumperWasPressed()) {
-            velocity -= 10;
+            //flywheel.setPosition(HwMotor.Type.VELOCITY, flywheel.getTargetVelocity() - 10);
         }
 
         if (gamepad1.rightTriggerWasPressed()) {
@@ -200,9 +200,8 @@ public class LM2Testing {
             hood.setPosition(hood.getPosition() - 0.05);
         }
 
-        //flywheel.setPosition(HwMotor.Type.VELOCITY, velocity);
-
-        telemetry.addLine("--------------- Flywheel ---------------");
+        telemetry.addLine("--------------- Shooter ---------------");
+        telemetry.addData("Hood Position: ", hood.getPosition());
         //telemetry.addData("Flywheel Velocity: ", flywheel.getVelocity());
         //telemetry.addData("Hood Position: ", hood.getPosition());
     }
