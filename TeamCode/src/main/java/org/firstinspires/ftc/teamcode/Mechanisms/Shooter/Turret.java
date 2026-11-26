@@ -13,8 +13,8 @@ public class Turret {
     private double lastPosition;
     private double lastAngle;
 
-    private double upper;
-    private double lower;
+    private static double MIN = 0.09;
+    private static double MAX = 1.0;
     public Command cmdIdle;
 
     public Turret(Servo tr, Servo tl){
@@ -28,6 +28,8 @@ public class Turret {
 
         //Commands
         commands();
+
+        turret.setRange(MIN, MAX);
     }
 
     public void setPosition(double p) {
@@ -67,18 +69,6 @@ public class Turret {
     public void setRange(double l, double u){
         turretRight.setRange(l,u);
         turretLeft.setRange(l,u);
-    }
-
-    public void setUpper(double u){
-        upper = u;
-    }
-
-    public void setLower(double l){
-        lower = l;
-    }
-
-    public double[] getScale(){
-        return new double[] {lower,upper};
     }
 
     public void idle(){

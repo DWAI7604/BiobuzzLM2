@@ -157,9 +157,9 @@ public class LM2Testing {
     //transfer
     public void transfer() {
         if (gamepad1.right_trigger_pressed) {
-            transferController.idle();
+            transferController.setMode(Transfer.Mode.IDLE);
         } else if (gamepad1.left_trigger_pressed) {
-            transferController.active();
+            transferController.setMode(Transfer.Mode.ACTIVE);
         } else {
             transfer.stop();
         }

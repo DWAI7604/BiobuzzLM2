@@ -27,6 +27,7 @@ public class Taker {
     public Taker(DcMotorEx t) {
         taker = new HwMotor(t);
         taker.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
+        taker.reset();
         timer = new Timer();
     }
 

@@ -6,20 +6,18 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Hood {
-    private double position;
+    private static double MAX;
+    private static double MIN;
+    private static double IDLE_POSITION = 0.75;
     private final HwServo hood;
-    private double upper;
-    private double lower;
-    private double idlePosition;
     public Command cmdIdleHood;
 
-    public Hood(HwServo h){
+    public Hood(Servo h){
         //Passed Servo
-        hood = h;
+        hood = new HwServo(h);
 
         //Initialize the position and Scale
-        hood.setRange(0,1);
-        hood.setPosition(0.5);
+        hood.setRange(MIN, MAX);
 
         //Commands
         cmdIdleHood = Command.build()
@@ -31,9 +29,10 @@ public class Hood {
     public void setPosition(double position) {
         hood.setPosition(position);
     }
+    public HwServo getServo() {return hood;}
 
     public void idle(){
-        hood.setPosition(idlePosition);
+        hood.setPosition(IDLE_POSITION);
     }
 
     public Command cmdSetHood(double p){

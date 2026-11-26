@@ -6,15 +6,17 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Blocker {
-    private final double RAISED_POSITION = 1.0;
-    private final double LOWERED_POSITION = 0.001;
+    private static double MIN = 0.34;
+    private static double MAX = 0.52;
+    private static double RAISED_POSITION = 1.0;
+    private static double LOWERED_POSITION = 0.0;
     private final HwServo blocker;
     public Command cmdLower;
     public Command cmdRaise;
 
-    public Blocker(HwServo b){
-        blocker = b;
-        lower();
+    public Blocker(Servo b){
+        blocker = new HwServo(b);
+        blocker.setRange(MIN, MAX);
     }
 
     public void lower(){blocker.setPosition(LOWERED_POSITION);}
@@ -33,6 +35,4 @@ public class Blocker {
                 .setDone(() -> true)
                 .requiring(blocker);
     }
-
-    //TODO add blocker control/telemetry and make sure every mechanism takes in the gamepad so can control -_-
 }

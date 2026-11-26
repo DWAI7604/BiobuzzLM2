@@ -18,23 +18,25 @@ public class Flywheel extends HwMotor {
     private double targetVelocity;
     private FlywheelController controller;
     private static double OUTTAKE_VELOCITY = 1000.0;
+    private static double IDLE_VELOCITY = 2080;
 
-    public enum FlywheelState {
+    public enum Mode {
         STOPPED,
         DEENERGISED,
         OUTTAKE,
-        TRACKING
+        TRACKING,
+        IDLE
     }
-    private FlywheelState state = FlywheelState.STOPPED;
+    private Mode mode = Mode.STOPPED;
 
-    public Flywheel(HwMotor ff, HwMotor fr) {
-        ff = flywheelFore;
-        fr = flywheelRear;
+    public Flywheel(DcMotorEx ff, DcMotorEx fr) {
+        flywheelFore = new HwMotor(ff);
+        flywheelRear = new HwMotor(fr);
     }
 
     public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
-        flywheel = new Flywheel(hardwareMap.get(HwMotor.class, "flywheelFore"),
-                hardwareMap.get(HwMotor.class, "flywheelRear"));
+        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
+                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -43,21 +45,19 @@ public class Flywheel extends HwMotor {
         telemetry = tlm;
     }
 
-    double[] coefficients = {1.0,2.0,3.0}; //placeholders
-    int degree = coefficients.length; //degree of polynomial fit
-    public double updateTargetVelocity(double distance) {
-        for (int i = 0; i < degree; i++) {
-            targetVelocity += coefficients[i] * Math.pow(distance,(i + 1));
-        }
-        return targetVelocity;
-    }
-    public void update(double distance) {
-        switch (state) {
+    public void setMode(Mode m) {
+        mode = m;
+        switch (mode) {
             case STOPPED -> flywheel.stop();
             case DEENERGISED -> flywheel.deenergise();
-            case OUTTAKE -> flywheel.setPosition(Type.VELOCITY, OUTTAKE_VELOCITY);
-            case TRACKING -> flywheel.setPosition(Type.POWER, controller.update(flywheel.getVelocity(), flywheel.velocityToPower(updateTargetVelocity(distance))));
+            case OUTTAKE -> flywheel.setVelocity(OUTTAKE_VELOCITY);
+            case IDLE -> flywheel.setVelocity(IDLE_VELOCITY);
         }
+    }
+
+    public void setMode(Mode m, double v) {
+        mode = m;
+        if (mode == Mode.TRACKING) flywheel.setPosition(Type.POWER, controller.update(flywheel.getVelocity(), v));
     }
 
     // Sets
@@ -68,7 +68,6 @@ public class Flywheel extends HwMotor {
 
     public void setVelocity(double v) {flywheel.setPosition(Type.VELOCITY, v);}
     public void setPower(double p) {flywheel.setPosition(Type.POWER, p);}
-    public void setState(FlywheelState s) {state = s;}
 
     //Gets
     public double getTargetVelocity() {return targetVelocity;}
@@ -77,14 +76,14 @@ public class Flywheel extends HwMotor {
     }
     public double getFilteredVelocity() {return controller.getFilteredVelocity();}
     public FlywheelController getController() {return controller;}
-    public boolean atState(FlywheelState state) {return state == this.state;}
-    public boolean isStatic() {return state == FlywheelState.STOPPED || state == FlywheelState.DEENERGISED;}
+    public boolean atState(Mode state) {return state == this.mode;}
+    public boolean isStatic() {return mode == Mode.STOPPED || mode == Mode.DEENERGISED;}
 
     public void addTelemetry() {
         telemetry.addLine("--------------- Flywheel ---------------");
         telemetry.addData("Filtered Velocity: ", getFilteredVelocity());
         telemetry.addData("Target Velocity ", targetVelocity);
-        telemetry.addData("State: ", state);
+        telemetry.addData("Mode: ", mode);
         telemetry.addData("Error: ", controller.getError());
         telemetry.addData("Mode: ", controller.getMode());
     }
