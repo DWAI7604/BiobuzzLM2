@@ -31,8 +31,6 @@ public class Shooter {
 
     Mode mode = Mode.STOPPED;
 
-    double turretTarget;
-
     public Shooter(Follower f, HardwareMap h) {
         follower = f;
         hardwareMap = h;

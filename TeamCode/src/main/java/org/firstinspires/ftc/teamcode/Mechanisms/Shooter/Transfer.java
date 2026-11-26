@@ -43,9 +43,7 @@ public class Transfer {
     public void setIdlePower(double p) {IDLE_POWER = p;}
     public void setActivePower(double p) {ACTIVE_POWER = p;}
 
-    public double getPower(){
-        return transfer.velocityToPower(transfer.getFilteredVelocity());
-    }
+    public HwMotor getMotor(){return transfer;}
     public Mode getMode() {return mode;}
 
     public void commands(){

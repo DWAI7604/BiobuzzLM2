@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
@@ -11,16 +10,13 @@ public class Turret {
     HwServo turretLeft;
     Turret turret;
     private double lastPosition;
-    private double lastAngle;
 
-    private static double MIN = 0.09;
-    private static double MAX = 1.0;
+    private final static double MIN = 0.09;
+    private final static double MAX = 1.0;
     public Command cmdIdle;
 
     public Turret(Servo tr, Servo tl){
         //Var Inits
-        lastPosition = 0.5;
-        lastAngle = lastPosition * (RANGE - MIN_ANGLE);
 
         //Servo Inits
         turretRight = new HwServo(tr);
@@ -38,29 +34,15 @@ public class Turret {
         lastPosition = p;
     }
 
-    private static double MIN_ANGLE = -182;
-    private static double MAX_ANGLE = 222;
-    private static double RANGE = Math.abs(MIN_ANGLE) + Math.abs(MAX_ANGLE);
+    private final static double MIN_ANGLE = -182;
+    private final static double MAX_ANGLE = 222;
+    private final double RANGE = Math.abs(MIN_ANGLE) + Math.abs(MAX_ANGLE);
 
-    public double getPositionToAngle(double p) {
-        return (p - 0.5) * RANGE;
-    }
-
-    //angles the turret using a passed value from -1/2 RANGE to 1/2 RANGE
-
+    public double getPositionToAngle(double p) {return (p - 0.5) * RANGE;}
     public double getPosition(){
-        return turretLeft.getPosition();
+        return lastPosition;
     }
 
-    public double getAngle(){
-        return lastAngle;
-    }
-
-    public double getRange() {return RANGE;}
-
-    public void setRange(double r){
-        RANGE = r;
-    }
     public void increment(int i) {
         turretRight.increment(i);
         turretLeft.increment(i);
