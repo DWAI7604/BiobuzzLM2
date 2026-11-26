@@ -4,6 +4,8 @@ package org.firstinspires.ftc.teamcode.Teleops; // This should
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Tests.LM2Testing;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
@@ -12,21 +14,24 @@ import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
 public class LM2TestingTeleop extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
-        LM2Testing ctest = new LM2Testing(hardwareMap,gamepad1,gamepad2,telemetry);
-        ctest.follower.setPose(OpModeStorage.autonomousEndPose);
+        LM2Testing test = new LM2Testing(hardwareMap,gamepad1,gamepad2,telemetry);
+        test.follower.setPose(OpModeStorage.autonomousEndPose);
         waitForStart();
         while (opModeIsActive())
         {
             // Drive
-            /*ctest.driveControl();
-            ctest.driveTelemetry();
-            ctest.odometryResetControl();*/
+            /*test.driveControl();
+            test.driveTelemetry();
+            test.odometryResetControl();*/
 
-            //ctest.testBlockerPosition();
-            //ctest.testTurretPosition();
-            //ctest.testTaker();
-            //ctest.testTransfer();
-            ctest.testShooter();
+            test.blockerPosition();
+            //test.turretPosition();
+            //test.leftStickTurret();
+            //test.taker();
+            //test.transfer();
+            //test.shooter();
+            //test.depollinator();
+            test.light();
 
             telemetry.update();
         }

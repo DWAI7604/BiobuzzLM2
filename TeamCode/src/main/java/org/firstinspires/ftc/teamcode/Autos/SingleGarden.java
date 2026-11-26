@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Autos;
+/*package org.firstinspires.ftc.teamcode.Autos;
 
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
@@ -120,3 +120,4 @@ public class SingleGarden extends LinearOpMode {
         return Paths.curve(hive1Push, pushBaseControl1, pushBaseControl2, pushBase).heading(Interpolator.piecewise().until(0.0794, Interpolator.constant(pushBaseSegment1Heading)).until(0.7694, Interpolator.linear(pushBaseSegment2Start, pushBaseSegment2End)).until(1, Interpolator.constant(pushBaseSegment3Heading)));
     }
 }
+*/

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Autos;
+/*package org.firstinspires.ftc.teamcode.Autos;
 
 import com.pedropathing.api.Paths;
 
@@ -80,3 +80,4 @@ public class ParkAndShoot extends LinearOpMode {
         return Paths.line(start, startBase).constant(startBase);
     }
 }
+*/

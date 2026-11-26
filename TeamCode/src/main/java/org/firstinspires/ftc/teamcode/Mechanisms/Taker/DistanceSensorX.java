@@ -63,7 +63,6 @@ public class DistanceSensorX {
     public void telemetry() {
         telemetry.addData("Distance (cm)", getDistance());
         telemetry.addLine("==========================================");
-        telemetry.update();
     }
 
     public void loop(){

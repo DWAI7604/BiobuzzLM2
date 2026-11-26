@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+/*package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
@@ -9,9 +9,7 @@ import static org.firstinspires.ftc.teamcode.Utils.Utils.getHiveDistance;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorImpl;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -19,9 +17,9 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.Motor;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Shooter {
     //Misc
@@ -33,10 +31,12 @@ public class Shooter {
 
     //Shooter
     Transfer transfer;
-    Hood hood;
+    HwServo hood;
+    Hood hoodController;
     Flywheel flywheel;
     Turret turret;
-    Blocker blocker;
+    HwServo blocker;
+    Blocker blockerController;
     VoltageSensor voltageSensor;
 
     // Timers
@@ -50,26 +50,28 @@ public class Shooter {
         telemetry = t;
 
         //Shooter
-        flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
-                                hardwareMap.get(Motor.class, "flywheelRear"));
+        flywheel = new Flywheel(hardwareMap.get(HwMotor.class, "flywheelFore"),
+                                hardwareMap.get(HwMotor.class, "flywheelRear"));
 
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
 
         turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
                             hardwareMap.get(Servo.class, "turret2"));
 
-        hood = new Hood(hardwareMap.get(Servo.class, "hood"));
+        hood = new HwServo(hardwareMap.get(Servo.class, "hood"));
+        hoodController = new Hood(hood);
 
-        blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
+        blocker = new HwServo(hardwareMap.get(Servo.class, "blocker"));
+        blockerController = new Blocker(blocker);
 
         // Configurations
         flywheel.setDirections(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD);
         flywheel.setEncoderMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
         //Servo Scales
-        turret.scale(0.025,0.975);
-        hood.scale(0.2,0.625);
-        blocker.scale(0.21,0.4);
+        turret.setRange(0.025,0.975);
+        hood.setRange(0.2,0.625);
+        blocker.setRange(0.21,0.4);
     }
 
     public void start() {
@@ -105,22 +107,22 @@ public class Shooter {
 
     public void commands() {
         cmdStart = parallel(
-                hood.cmdIdleHood,
+                hoodController.cmdIdleHood,
                 turret.cmdIdle,
                 transfer.cmdIdle,
-                blocker.cmdLower
+                blockerController.cmdRaise
         );
         cmdStop = parallel(
-                hood.cmdIdleHood,
+                hoodController.cmdIdleHood,
                 turret.cmdIdle,
                 transfer.cmdStop,
-                blocker.cmdLower
+                blockerController.cmdRaise
         );
 
 
         // Blocker
-        cmdBlockerUp = blocker.cmdRaise;
-        cmdBlockerDown = blocker.cmdLower;
+        cmdBlockerUp = blockerController.cmdRaise;
+        cmdBlockerDown = blockerController.cmdLower;
 
         // Shooter
         cmdActivateShooter = null;
@@ -208,7 +210,7 @@ public class Shooter {
         flywheel.setVelocity(idleFlywheelVelocity);
         setHoodPosition(idleHoodPosition);
         turret.idle();
-        transfer.setPower(idleTransferPower);
+        transfer.(idleTransferPower);
     }
     private void shooterActive() {
         if (!active) {transfer.setPower(activeTransferPower);}
@@ -260,8 +262,8 @@ public class Shooter {
     int blockerUpPosition = 1;
     int blockerDownPosition = 0;
     public void blockerControl() {
-        if (gamepad1.right_trigger_pressed) {blocker.raise();}
-        else {blocker.lower();}
+        if (gamepad1.right_trigger_pressed) {blockerController.raise();}
+        else {blockerController.lower();}
     }
 
     public void shooterControl(){
@@ -269,3 +271,4 @@ public class Shooter {
         turretControl();
     }
 }
+*/

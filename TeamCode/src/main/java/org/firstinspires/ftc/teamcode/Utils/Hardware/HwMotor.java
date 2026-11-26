@@ -5,14 +5,12 @@
 
 package org.firstinspires.ftc.teamcode.Utils.Hardware;
 
-import android.graphics.Path;
-
 import com.pedropathing.controllers.filters.KalmanFilter;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-public class Motor {
+public class HwMotor {
     public enum ControlMode {
         RUN_WITH_CONTROL,
         RUN_WITHOUT_CONTROL,
@@ -58,11 +56,11 @@ public class Motor {
 
     private double lastPower = 0;
 
-    public Motor(DcMotorEx motor) {
-        this.motor = motor;
+    public HwMotor(DcMotorEx m) {
+        motor = m;
     }
 
-    public Motor() {
+    public HwMotor() {
         filter = new KalmanFilter(STATE_STANDARD_DEVIATION, MEASUREMENT_STANDARD_DEVIATION);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
@@ -77,28 +75,28 @@ public class Motor {
         switch (motorMode) {
             case SPINUP:
                 if (filteredVelocity > SPINUP_HYSTERESIS * targetVelocity) {
-                    motorMode = (filteredVelocity < REGEN_THRESHOLD * targetVelocity) ? Motor.MotorMode.REGEN : Motor.MotorMode.HOLD;
+                    motorMode = (filteredVelocity < REGEN_THRESHOLD * targetVelocity) ? HwMotor.MotorMode.REGEN : HwMotor.MotorMode.HOLD;
                 }
                 break;
             case REGEN:
                 if (filteredVelocity > REGEN_HYSTERESIS * targetVelocity) {
-                    motorMode = Motor.MotorMode.HOLD;
+                    motorMode = HwMotor.MotorMode.HOLD;
                 } else if (filteredVelocity < SPINUP_THRESHOLD * targetVelocity) {
-                    motorMode = Motor.MotorMode.SPINUP;
+                    motorMode = HwMotor.MotorMode.SPINUP;
                 }
                 break;
             case HOLD:
                 if (filteredVelocity < SPINUP_THRESHOLD * targetVelocity) {
-                    motorMode = Motor.MotorMode.SPINUP;
+                    motorMode = HwMotor.MotorMode.SPINUP;
                 } else if (filteredVelocity < REGEN_THRESHOLD * targetVelocity) {
-                    motorMode = Motor.MotorMode.REGEN;
+                    motorMode = HwMotor.MotorMode.REGEN;
                 } else if (filteredVelocity > (2 - REGEN_HYSTERESIS) * targetVelocity) {
-                    motorMode = Motor.MotorMode.SPINDOWN;
+                    motorMode = HwMotor.MotorMode.SPINDOWN;
                 }
                 break;
             case SPINDOWN:
                 if (filteredVelocity > (2 - REGEN_THRESHOLD) * targetVelocity) {
-                    motorMode = Motor.MotorMode.HOLD;
+                    motorMode = HwMotor.MotorMode.HOLD;
                 }
                 break;
         }
