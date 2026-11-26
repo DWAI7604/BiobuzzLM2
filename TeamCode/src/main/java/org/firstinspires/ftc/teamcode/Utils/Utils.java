@@ -6,7 +6,7 @@ public class Utils {
     private static double x;
     private static double y;
     private static double heading;
-    private final static double shooterOffset = 3.5; //inches
+    private final static double shooterOffset = 0; //inches
     static double hd;
     static double dx;
     static double dy;
@@ -48,18 +48,32 @@ public class Utils {
             return (-360 + (hd - da));
         }
     }
+    public static double getFlywheelTarget() {
+        double[] fCoefficients = {1.0,2.0,3.0}; //placeholders
+        int fDegree = fCoefficients.length; //degree of polynomial fit
 
-    public static double calcVel(double x){
-        return (1052*x*x*x*x - 4823*x*x*x + 7978*x*x - 5447*x + 3286) * 1.017;
+        double targetVelocity = 0.0;
+        for (int i = 0; i < fDegree; i++) {
+            targetVelocity += fCoefficients[i] * Math.pow(getHiveDistance(),(i + 1));
+        }
+        return targetVelocity;
     }
 
-    public static double calcAng(double x){
-        return -0.9156*x*x*x*x + 4.322*x*x*x - 7.229*x*x + 4.634*x + 0.01;
+
+    public static double getHoodTarget() {
+        double[] hCoefficients = {1.0,2.0,3.0};
+        int hDegree = hCoefficients.length;
+
+        double targetPosition = 0.0;
+        for (int i = 0; i < hDegree; i++) {
+            targetPosition += hCoefficients[i] * Math.pow(getHiveDistance(),(i + 1));
+        }
+        return targetPosition;
     }
 
     //Returns the absolute distance from the bot to hive, as the hypotenuse of a triangle with legs dx and dy
     public static double getHiveDistance() { //returns distance in metres
-        return (Math.hypot(dy, dx)) / 39.37;
+        return Math.hypot(dy, dx);
     }
 
     public static void tuneHivePoint(Gamepad gamepad2){

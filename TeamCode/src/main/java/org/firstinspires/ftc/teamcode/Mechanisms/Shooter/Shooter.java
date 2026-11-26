@@ -62,34 +62,15 @@ public class Shooter {
                 break;
             case ACTIVE, SHOOTING:
                 Utils.syncPose(follower.pose().x(), follower.pose().y(), follower.pose().heading());
-                flywheel.setMode(Flywheel.Mode.TRACKING, getFlywheelTarget());
+                Utils.updateAimpoint();
+                flywheel.setMode(Flywheel.Mode.TRACKING, Utils.getFlywheelTarget());
                 transfer.setMode(Transfer.Mode.ACTIVE);
-                hood.setPosition(getHoodTarget());
-                turret.setAngle(turretTarget);
+                hood.setPosition(Utils.getHoodTarget());
+                turret.setAngle(Utils.getHiveAngle());
                 break;
         }
         if (mode == Mode.SHOOTING) blocker.raise();
         else blocker.lower();
-    }
-
-    // calculations
-    double[] fCoefficients = {1.0,2.0,3.0}; //placeholders
-    int fDegree = fCoefficients.length; //degree of polynomial fit
-    public double getFlywheelTarget() {
-        double targetVelocity = 0.0;
-        for (int i = 0; i < fDegree; i++) {
-            targetVelocity += fCoefficients[i] * Math.pow(Utils.getHiveDistance(),(i + 1));
-        }
-        return targetVelocity;
-    }
-    double[] hCoefficients = {1.0,2.0,3.0};
-    int hDegree = fCoefficients.length;
-    public double getHoodTarget() {
-        double targetPosition = 0.0;
-        for (int i = 0; i < hDegree; i++) {
-            targetPosition += hCoefficients[i] * Math.pow(Utils.getHiveDistance(),(i + 1));
-        }
-        return targetPosition;
     }
 
     Runnable stop = () -> setMode(Mode.STOPPED);
