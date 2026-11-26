@@ -5,15 +5,12 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.LED;
-import com.qualcomm.robotcore.hardware.Light;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
@@ -31,8 +28,7 @@ public class LM2Testing {
     HwServo blocker;
     HwMotor transfer;
     Transfer transferController;
-    HwMotor taker;
-    Taker takerController;
+    Taker taker;
     Turret turret;
     Flywheel flywheel;
     HwServo hood;
@@ -57,8 +53,7 @@ public class LM2Testing {
         transferController = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
         turret = new Turret (hardwareMap.get(Servo.class, "turretRight"),
                 hardwareMap.get(Servo.class, "turretLeft"));
-        taker = new HwMotor(hardwareMap.get(DcMotorEx.class, "taker"));
-        takerController = new Taker(gp1,hardwareMap.get(DcMotorEx.class, "taker"),tlm);
+        taker = new Taker(hardwareMap.get(DcMotorEx.class, "taker"));
         /*flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
                 hardwareMap.get(Motor.class, "flywheelRear"));*/
         hood = new HwServo(hardwareMap.get(Servo.class, "hood"));
@@ -77,7 +72,6 @@ public class LM2Testing {
         hoodPosition = 0.5;
 
         transfer.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
-        taker.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
 
         turret.setRange(0.09,1.0);
         turret.setPosition(0.455);
@@ -178,17 +172,17 @@ public class LM2Testing {
 
     public void taker() {
         if (gamepad1.rightBumperWasPressed()) {
-            takerController.intake();
+            taker.take(Taker.Mode.IN);
         } else if (gamepad1.leftBumperWasPressed()) {
-            takerController.outtake();
+            taker.take(Taker.Mode.OUT);
         } else if (gamepad1.yWasPressed()) {
-            takerController.nulltake();
+            taker.take(Taker.Mode.NULL);
         }
 
         telemetry.addLine("--------------- Taker ---------------");
-        telemetry.addData("Taker Velocity: ", taker.getVelocity());
-        telemetry.addData("Taker Power:", taker.velocityToPower(taker.getVelocity()));
-        telemetry.addData("Error: ", taker.getError());
+        telemetry.addData("Taker Velocity: ", taker.getTaker().getVelocity());
+        telemetry.addData("Taker Power:", taker.getTaker().velocityToPower(taker.getTaker().getVelocity()));
+        telemetry.addData("Error: ", taker.getTaker().getError());
     }
 
     //shooter

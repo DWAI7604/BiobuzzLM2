@@ -5,7 +5,10 @@
 
 package org.firstinspires.ftc.teamcode.Utils.Hardware;
 
+import static com.pedropathing.utils.Utils.lerp;
+
 import com.pedropathing.controllers.filters.KalmanFilter;
+import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -53,6 +56,8 @@ public class HwMotor {
     private ControlMode controlMode = ControlMode.RUN_WITHOUT_CONTROL;
 
     private DcMotorEx motor;
+    private Timer timer;
+    boolean LERPING;
 
     private double lastPower = 0;
 
@@ -63,6 +68,9 @@ public class HwMotor {
     public HwMotor() {
         filter = new KalmanFilter(STATE_STANDARD_DEVIATION, MEASUREMENT_STANDARD_DEVIATION);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        timer = new Timer();
+        timer.reset();
+        LERPING = false;
     }
 
     private double updateVelocity(double measuredVelocity, double commandedVelocity) {
@@ -146,6 +154,17 @@ public class HwMotor {
         }
     }
 
+    public void lerpPower(double startPower, double endPower, double seconds) {
+        if (!LERPING) timer.reset();
+
+        LERPING = timer.seconds() <= seconds;
+
+        if (LERPING) {
+            setPosition(HwMotor.Type.POWER,
+                    lerp(startPower, endPower, timer.seconds() / seconds));
+        }
+    }
+
     public void deenergise() {
         setPosition(Type.POWER, DEENERGISE_POWER);
     }
@@ -167,6 +186,7 @@ public class HwMotor {
     public double getError() {return error;}
     public double getMaxVelocity() {return MAX_VELOCITY;}
     public double getVelocity() {return motor.getVelocity();}
+    public double getFilteredVelocity() {return filter.state();}
 
     public void reset() {
         filter.reset();

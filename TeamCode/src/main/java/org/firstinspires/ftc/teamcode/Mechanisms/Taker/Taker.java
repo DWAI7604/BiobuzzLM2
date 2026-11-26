@@ -1,101 +1,70 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
 
-import static com.pedropathing.utils.Utils.lerp;
-
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Taker {
-    private final HwMotor taker;
-    private final Gamepad gamepad1;
-    private final Telemetry telemetry;
-    double takerPower;
-    double targetTakerPower;
-    double initialTakerPower;
-    double initialTargetTakerPower;
-    double startLerpTime;
-    double endLerpTime;
-    private String[] takerStates;
-    final double outtakeTime = 0.5; //seconds
+    public enum Mode {
+        IN,
+        OUT,
+        NULL
+    }
 
+    public static double INTAKE_POWER = 1.0;
+    public static double OUTTAKE_POWER = -1.0;
+    public static double NULLTAKE_POWER = 0.001;
+    public static double MAX_LERP_DURATION = 1.5; //seconds
 
+    HwMotor taker;
+    Mode mode = Mode.NULL;
+    Timer timer;
 
-    public Taker(Gamepad gamepad1, DcMotorEx t, Telemetry te){
-        //Init passed objects
-        this.gamepad1 = gamepad1;
+    double startPower;
+    double lerpTime;
+
+    public Taker(DcMotorEx t) {
         taker = new HwMotor(t);
-        telemetry = te;
-
-        takerTimer = new Timer();
-        takerStates = new String[] {"Outtake","Nulltake","Intake"};
+        taker.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
+        timer = new Timer();
     }
 
-    final double intakePower = 1;
-    public void intake() {taker.setPosition(HwMotor.Type.POWER,intakePower);}
+    private void update(Mode m) {
+        startPower = taker.velocityToPower(taker.getFilteredVelocity());
+        timer.reset();
+        lerpTime = m == Mode.IN ? getLerpTime(INTAKE_POWER)
+                : (m == Mode.OUT ? getLerpTime(OUTTAKE_POWER)
+                   : getLerpTime(NULLTAKE_POWER));
+        mode = m;
+    }
 
-    final double outtakePower = -1;
-    public void outtake() {taker.setPosition(HwMotor.Type.POWER,outtakePower);}
+    public double getLerpTime(double endPower) {
+        double difference = Math.abs(startPower - endPower);
+        return difference / MAX_LERP_DURATION * 2;
+    }
 
-    final double nulltakePower = 0;
-    public void nulltake() {taker.deenergise();}
-
-    private final Timer takerTimer;
-    public void takerControl() {
-        if (gamepad1.xWasPressed()) { //turns off taker
-            targetTakerPower = nulltakePower; //saves as this value for reference
-            nulltake();
+    public void take(Mode m) {
+        if (mode != m) {
+            update(m);
         }
-        if (gamepad1.rightBumperWasPressed()) {
-            targetTakerPower = intakePower;
-
-            if (takerPower >= nulltakePower) {intake();} // if power is 0-1, immediately set the power to 1
-            else { //if it's below 0 (outtaking), in order to not change rpm too fast
-                initialTakerPower = takerPower; //saves current power as initial power to lerp from
-                takerTimer.reset(); //resets timer so that it can be referenced from 0
-            }
-        }
-        if (gamepad1.bWasPressed()) {
-            if (targetTakerPower != outtakePower) {initialTargetTakerPower = targetTakerPower;} //stops from overriding initial target power if button is pressed multiple times
-            initialTakerPower = takerPower; //saves so it is not overwritten
-            targetTakerPower = outtakePower;
-            takerTimer.reset();
-        }
-        if (targetTakerPower == intakePower && takerPower < intakePower) { //only if it is not already intakePower, to not be redundant
-            taker.setPosition(HwMotor.Type.POWER,lerp(initialTakerPower, targetTakerPower, takerTimer.seconds() * 1.5)); //lerps power up to 1 from the initial power
-        }
-        if (targetTakerPower == outtakePower) { //lerps power down to outtake, then lerps back up to initial power
-            startLerpTime = Math.abs(takerPower - targetTakerPower) / 2; //duration of the lerp, the 2 is arbitrary to lower the time it takes
-            endLerpTime = Math.abs(targetTakerPower - initialTakerPower) / 2; //same, but for the return to the initial power
-            if (takerTimer.seconds() < startLerpTime) { //while executing the initial lerp
-                taker.setPosition(HwMotor.Type.POWER,lerp(initialTakerPower, targetTakerPower, takerTimer.seconds() / startLerpTime)); //scales the seconds from the timer by the lerp time to make it go 0-1
-            }
-            if (takerTimer.seconds() > startLerpTime + outtakeTime && takerTimer.seconds() < startLerpTime + outtakeTime + endLerpTime) { //if it has been outtaking for long enough and is not done lerping back
-                taker.setPosition(HwMotor.Type.POWER,lerp(targetTakerPower, initialTargetTakerPower, (takerTimer.seconds() - startLerpTime - outtakeTime) / endLerpTime)); //subtracts elapsed time from the timer to still scale from 0-1
-            }
-            if (takerTimer.seconds() > startLerpTime + outtakeTime + endLerpTime) { //if it is done lerping
-                targetTakerPower = initialTargetTakerPower; //passes power control back, afterwards ends the loop
-                taker.setPosition(HwMotor.Type.POWER,targetTakerPower); //finalises the initial position
-            }
+        switch (m) {
+            case OUT:
+                if (timer.seconds() < lerpTime)
+                    taker.lerpPower(startPower, OUTTAKE_POWER, lerpTime);
+                else if (timer.seconds() > lerpTime)
+                    taker.lerpPower(OUTTAKE_POWER, startPower, lerpTime);
+                break;
+            case IN:
+                if (timer.seconds() < lerpTime)
+                    taker.lerpPower(startPower, INTAKE_POWER, lerpTime);
+                break;
+            case NULL:
+                if (timer.seconds() < lerpTime)
+                    taker.lerpPower(startPower, NULLTAKE_POWER, lerpTime);
         }
     }
 
-    public void takerTelemetry() {
-        telemetry.addLine("Intake Controls: ");
-        telemetry.addLine("Intake - Right Bumper");
-        telemetry.addLine("Outtake - Left Bumper");
-        telemetry.addLine("Nulltake - X");
-        telemetry.addLine("==========================================");
-    }
-
-    public void loop(){
-        takerControl();
-        takerTelemetry();
-    }
-
-
+    public Mode getMode() {return mode;}
+    public HwMotor getTaker() {return taker;}
 }
