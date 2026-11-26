@@ -54,6 +54,7 @@ public class Shooter {
                 transfer.setMode(Transfer.Mode.STOPPED);
                 transfer.update();
                 break;
+
             case IDLE:
                 flywheel.setMode(Flywheel.Mode.IDLE);
                 flywheel.update();
@@ -62,6 +63,7 @@ public class Shooter {
                 hood.idle();
                 turret.idle();
                 break;
+
             case ACTIVE, SHOOTING:
                 Utils.syncPose(follower.pose().x(), follower.pose().y(), follower.pose().heading());
                 Utils.updateAimpoint();
