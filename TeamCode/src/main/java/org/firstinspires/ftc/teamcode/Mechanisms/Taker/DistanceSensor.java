@@ -1,13 +1,12 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
 
 import com.pedropathing.utils.Timer;
-import com.qualcomm.robotcore.hardware.DistanceSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-public class DistanceSensorX {
-    private final DistanceSensor distanceSensor;
+public class DistanceSensor {
+    private final com.qualcomm.robotcore.hardware.DistanceSensor distanceSensor;
     private final Telemetry telemetry;
     private final Timer distanceSensorTimer;
     private final Timer missTimer;
@@ -15,7 +14,7 @@ public class DistanceSensorX {
     private final double TIME_FOR_BALL = 0.5; // seconds to detect a ball
     private final double TIME_FOR_MISS = 0.2; // seconds to reset after not seeing a ball
 
-    public DistanceSensorX(DistanceSensor ds, Telemetry te){
+    public DistanceSensor(com.qualcomm.robotcore.hardware.DistanceSensor ds, Telemetry te){
         //Init passed objects
         distanceSensor = ds;
         telemetry = te;
