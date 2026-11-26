@@ -9,7 +9,7 @@ public class Turret {
     HwServo turretRight;
     HwServo turretLeft;
     Turret turret;
-    private double lastPosition;
+    private double lastPosition = 0.0;
 
     private final static double MIN = 0.09;
     private final static double MAX = 1.0;
@@ -48,9 +48,9 @@ public class Turret {
         turretLeft.increment(i);
     }
 
-    public void setRange(double l, double u){
-        turretRight.setRange(l,u);
-        turretLeft.setRange(l,u);
+    public void setRange(double min, double max){
+        turretRight.setRange(min, max);
+        turretLeft.setRange(min, max);
     }
 
     public void idle(){

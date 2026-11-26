@@ -43,10 +43,10 @@ public class FlywheelController {
         filter = new KalmanFilter(STATE_STANDARD_DEVIATION, MEASUREMENT_STANDARD_DEVIATION);
     }
 
-    public double update(double measuredVelocity, double commandedVelocity) {
-        filter.update(measuredVelocity);
+    public double update(double mv, double tv) {
+        filter.update(mv);
         double filteredVelocity = filter.state();
-        targetVelocity = commandedVelocity;
+        targetVelocity = tv;
 
         error = targetVelocity - filteredVelocity;
 

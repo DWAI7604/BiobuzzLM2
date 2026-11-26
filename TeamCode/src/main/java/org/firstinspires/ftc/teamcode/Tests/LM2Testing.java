@@ -11,8 +11,10 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
+import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
@@ -31,8 +33,8 @@ public class LM2Testing {
     Taker taker;
     Turret turret;
     Flywheel flywheel;
-    HwServo hood;
-    HwServo depollinator;
+    Hood hood;
+    Depollinator depollinator;
     Servo light;
 
     double velocity;
