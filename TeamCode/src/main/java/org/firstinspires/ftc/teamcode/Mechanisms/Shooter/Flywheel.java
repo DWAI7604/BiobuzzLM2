@@ -15,10 +15,9 @@ public class Flywheel extends HwMotor {
     HwMotor flywheelRear;
     Telemetry telemetry;
 
-    private double targetVelocity;
     private FlywheelController controller;
-    private static double OUTTAKE_VELOCITY = 1000.0;
-    private static double IDLE_VELOCITY = 2080;
+    private final static double OUTTAKE_VELOCITY = 1000.0;
+    private final static double IDLE_VELOCITY = 2080;
 
     public enum Mode {
         STOPPED,
@@ -41,6 +40,7 @@ public class Flywheel extends HwMotor {
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.reset();
+        controller = new FlywheelController();
 
         telemetry = tlm;
     }
@@ -70,19 +70,19 @@ public class Flywheel extends HwMotor {
     public void setPower(double p) {flywheel.setPosition(Type.POWER, p);}
 
     //Gets
-    public double getTargetVelocity() {return targetVelocity;}
+    public double getTargetVelocity() {return controller.getTargetVelocity();}
     public double getVelocity() {
         return (flywheelFore.getVelocity() + flywheelRear.getVelocity()) / 2;
     }
     public double getFilteredVelocity() {return controller.getFilteredVelocity();}
     public FlywheelController getController() {return controller;}
-    public boolean atState(Mode state) {return state == this.mode;}
+    public boolean atMode(Mode m) {return m == mode;}
     public boolean isStatic() {return mode == Mode.STOPPED || mode == Mode.DEENERGISED;}
 
     public void addTelemetry() {
         telemetry.addLine("--------------- Flywheel ---------------");
         telemetry.addData("Filtered Velocity: ", getFilteredVelocity());
-        telemetry.addData("Target Velocity ", targetVelocity);
+        telemetry.addData("Target Velocity ", controller.getTargetVelocity());
         telemetry.addData("Mode: ", mode);
         telemetry.addData("Error: ", controller.getError());
         telemetry.addData("Mode: ", controller.getMode());
