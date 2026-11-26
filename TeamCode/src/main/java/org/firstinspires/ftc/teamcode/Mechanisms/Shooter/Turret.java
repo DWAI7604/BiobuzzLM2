@@ -16,13 +16,9 @@ public class Turret {
     public Command cmdIdle;
 
     public Turret(Servo tr, Servo tl){
-        //Var Inits
-
-        //Servo Inits
         turretRight = new HwServo(tr);
         turretLeft = new HwServo(tl);
 
-        //Commands
         commands();
 
         turret.setRange(MIN, MAX);

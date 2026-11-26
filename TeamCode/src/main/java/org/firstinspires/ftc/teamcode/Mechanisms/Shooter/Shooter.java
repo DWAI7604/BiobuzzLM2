@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Shooter {
@@ -20,7 +21,7 @@ public class Shooter {
     }
 
     Follower follower;
-    HardwareMap hardwareMap;
+    Telemetry telemetry;
 
     Transfer transfer;
     Hood hood;
@@ -31,9 +32,9 @@ public class Shooter {
 
     Mode mode = Mode.STOPPED;
 
-    public Shooter(Follower f, HardwareMap h) {
-        follower = f;
-        hardwareMap = h;
+    public Shooter(Follower fwr, HardwareMap hardwareMap, Telemetry tlm) {
+        follower = fwr;
+        telemetry = tlm;
 
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
@@ -45,24 +46,30 @@ public class Shooter {
         voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
     }
 
-    public void setMode(Mode m) {
-        mode = m;
+    public void update() {
         switch (mode) {
             case STOPPED:
                 flywheel.setMode(Flywheel.Mode.STOPPED);
+                flywheel.update();
                 transfer.setMode(Transfer.Mode.STOPPED);
+                transfer.update();
                 break;
             case IDLE:
                 flywheel.setMode(Flywheel.Mode.IDLE);
+                flywheel.update();
                 transfer.setMode(Transfer.Mode.IDLE);
+                transfer.update();
                 hood.idle();
                 turret.idle();
                 break;
             case ACTIVE, SHOOTING:
                 Utils.syncPose(follower.pose().x(), follower.pose().y(), follower.pose().heading());
                 Utils.updateAimpoint();
-                flywheel.setMode(Flywheel.Mode.TRACKING, Utils.getFlywheelTarget());
+                flywheel.setTargetVelocity(Utils.getFlywheelTarget());
+                flywheel.setMode(Flywheel.Mode.TRACKING);
+                flywheel.update();
                 transfer.setMode(Transfer.Mode.ACTIVE);
+                transfer.update();
                 hood.setPosition(Utils.getHoodTarget());
                 turret.setAngle(Utils.getHiveAngle());
                 break;
@@ -71,7 +78,9 @@ public class Shooter {
             case SHOOTING -> blocker.raise();
             default -> blocker.lower();
         }
+
     }
+    public void setMode(Mode m) {mode = m;}
 
     Runnable stop = () -> setMode(Mode.STOPPED);
     Runnable idle = () -> setMode(Mode.IDLE);

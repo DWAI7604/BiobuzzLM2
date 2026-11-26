@@ -4,12 +4,14 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Depollinator {
     public enum Mode {
         RAISE,
-        LOWER
+        LOWER,
+        CONTROL
     }
     private final static double RAISE_POSITION = 1;
     private final static double LOWER_POSITION = 0.04;
@@ -27,19 +29,25 @@ public class Depollinator {
         jiggleTimer = new Timer();
     }
 
-    public void setMode(Mode m) {
-        mode = m;
+    public void update() {
         switch (mode) {
-            case LOWER -> jiggle();
+            case LOWER -> depollinator.setPosition(LOWER_POSITION);
+            case CONTROL -> depollinator.setPosition(depollinator.getPosition());
             default -> depollinator.setPosition(RAISE_POSITION);
         }
+        jiggle();
     }
 
-    private void jiggle() {
-        depollinator.setPosition(LOWER_POSITION
+    public void jiggle() {
+        if (depollinator.getServo().getPosition() <= LOWER_POSITION + JIGGLE_OFFSET)
+            depollinator.setPosition(LOWER_POSITION
                 + jiggleTimer.seconds() % JIGGLE_TIME > JIGGLE_TIME / 2
                 ? JIGGLE_OFFSET : -JIGGLE_OFFSET);
     }
+
+    public void setMode(Mode m) {mode = m;}
+    public Mode getMode() {return mode;}
+    public HwServo getServo() {return depollinator;}
 
     public Command cmdRaise;
     public Command cmdLower;
@@ -49,10 +57,12 @@ public class Depollinator {
     public void commands() {
         cmdRaise = Command.build()
                 .setStart(raise)
+                .setExecute(this::update)
                 .setDone(() -> true)
                 .requiring(depollinator);
         cmdLower = Command.build()
                 .setStart(lower)
+                .setExecute(this::update)
                 .setDone(() -> true)
                 .requiring(depollinator);
     }

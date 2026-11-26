@@ -18,6 +18,7 @@ public class Flywheel extends HwMotor {
     private FlywheelController controller;
     private final static double OUTTAKE_VELOCITY = 1000.0;
     private final static double IDLE_VELOCITY = 2080;
+    double targetVelocity;
 
     public enum Mode {
         STOPPED,
@@ -34,31 +35,30 @@ public class Flywheel extends HwMotor {
     }
 
     public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
+        telemetry = tlm;
+
         flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
                 hardwareMap.get(DcMotorEx.class, "flywheelRear"));
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.reset();
-        controller = new FlywheelController();
 
-        telemetry = tlm;
+        controller = new FlywheelController();
     }
 
-    public void setMode(Mode m) {
-        mode = m;
+    public void update() {
         switch (mode) {
             case STOPPED -> flywheel.stop();
             case DEENERGISED -> flywheel.deenergise();
-            case OUTTAKE -> flywheel.setVelocity(OUTTAKE_VELOCITY);
-            case IDLE -> flywheel.setVelocity(IDLE_VELOCITY);
+            case OUTTAKE -> setVelocity(OUTTAKE_VELOCITY);
+            case IDLE -> setVelocity(IDLE_VELOCITY);
+            case TRACKING -> setVelocity(targetVelocity);
         }
     }
+    public void setTargetVelocity(double tv) {targetVelocity = tv;}
 
-    public void setMode(Mode m, double v) {
-        mode = m;
-        if (mode == Mode.TRACKING) flywheel.setPosition(Type.POWER, controller.update(flywheel.getVelocity(), v));
-    }
+    public void setMode(Mode m) {mode = m;}
 
     // Sets
     public void setDirections(DcMotorEx.Direction d1, DcMotorEx.Direction d2){
@@ -66,8 +66,7 @@ public class Flywheel extends HwMotor {
         flywheelFore.setDirection(d2);
     }
 
-    public void setVelocity(double v) {flywheel.setPosition(Type.VELOCITY, v);}
-    public void setPower(double p) {flywheel.setPosition(Type.POWER, p);}
+    public void setVelocity(double v) {flywheel.setPosition(Type.POWER, controller.update(flywheel.getVelocity(), v));}
 
     //Gets
     public double getTargetVelocity() {return controller.getTargetVelocity();}

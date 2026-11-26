@@ -24,6 +24,8 @@ public class Blocker {
         blocker.setPosition(RAISED_POSITION);
     }
 
+    public HwServo getServo() {return blocker;}
+
     public void commands(){
         cmdLower = Command.build()
                 .setStart(this::lower)
