@@ -33,21 +33,20 @@ public class Taker {
     private void update(Mode m) {
         startPower = taker.velocityToPower(taker.getFilteredVelocity());
         timer.reset();
-        lerpTime = m == Mode.IN ? getLerpTime(INTAKE_POWER)
-                : (m == Mode.OUT ? getLerpTime(OUTTAKE_POWER)
-                   : getLerpTime(NULLTAKE_POWER));
+        lerpTime = m == Mode.IN ? getLerpTimeTo(INTAKE_POWER)
+                : (m == Mode.OUT ? getLerpTimeTo(OUTTAKE_POWER)
+                   : getLerpTimeTo(NULLTAKE_POWER));
         mode = m;
     }
 
-    public double getLerpTime(double endPower) {
+    public double getLerpTimeTo(double endPower) {
         double difference = Math.abs(startPower - endPower);
         return difference / MAX_LERP_DURATION * 2;
     }
 
     public void take(Mode m) {
-        if (mode != m) {
-            update(m);
-        }
+        if (mode != m) update(m);
+
         switch (m) {
             case OUT:
                 if (timer.seconds() < lerpTime)
