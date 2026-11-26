@@ -69,8 +69,10 @@ public class Shooter {
                 turret.setAngle(Utils.getHiveAngle());
                 break;
         }
-        if (mode == Mode.SHOOTING) blocker.raise();
-        else blocker.lower();
+        switch (mode) {
+            case SHOOTING -> blocker.raise();
+            default -> blocker.lower();
+        }
     }
 
     Runnable stop = () -> setMode(Mode.STOPPED);
