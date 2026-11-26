@@ -28,6 +28,9 @@ public class Hood {
                 .requiring(hood);
     }
 
+    public void setPosition(double position) {
+        hood.setPosition(position);
+    }
 
     public void idle(){
         hood.setPosition(idlePosition);
@@ -35,7 +38,7 @@ public class Hood {
 
     public Command cmdSetHood(double p){
         return Command.build()
-                .setStart(this::idle)
+                .setStart(() -> setPosition(p))
                 .setDone(() -> true)
                 .requiring(hood);
     }

@@ -1,4 +1,4 @@
-/*package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
@@ -138,43 +138,6 @@ public class Shooter {
 
     }
 
-    // Flywheel
-    double flywheelVelocity;
-    double targetFlywheelVelocity;
-    double kP;
-    double kF;
-    double flywheelPower;
-    double curFlywheelVelocity;
-    int bbThreshold = 85;
-    final double idleFlywheelVelocity = 2080;
-    private void setTargetFlywheelVelocity() {
-        double x = getHiveDistance();
-        flywheel.setVelocity((1052*x*x*x*x - 4823*x*x*x + 7978*x*x - 5447*x + 3286) * 1.017);
-    }
-    private double getFlywheelVelocity() {
-        return (flywheel.getVelocity() + flywheel.getVelocity()) / 2;
-    }
-    private double getFlywheelKf() {
-        return voltageSensor.getVoltage() / 2706.0;
-    }
-    private void flywheelBBFF() {
-        curFlywheelVelocity = getFlywheelVelocity();
-        if (curFlywheelVelocity < targetFlywheelVelocity - bbThreshold) {
-            if (flywheelPower != 1) {flywheel.setPower(1);}
-        } else if (curFlywheelVelocity > targetFlywheelVelocity + bbThreshold) {
-            if (flywheelPower != 0) {flywheel.setPower(0);}
-        } else {
-            kP = (targetFlywheelVelocity - curFlywheelVelocity) * getFlywheelKf();
-            kF = targetFlywheelVelocity * getFlywheelKf();
-            flywheel.setPower((kP + kF) / voltageSensor.getVoltage());
-        }
-    }
-    public void flywheelTelemetry() {
-        curFlywheelVelocity = getFlywheelVelocity();
-        telemetry.addData("Flywheel Velocity", curFlywheelVelocity);
-        telemetry.addData("Target Flywheel Velocity", flywheelVelocity);
-        telemetry.addData("Flywheel Velocity Error", (flywheelVelocity - curFlywheelVelocity));
-    }
 
     // Hood
     double hoodPosition;
@@ -199,7 +162,7 @@ public class Shooter {
     boolean active = false;
     private void shooterIdle() {
         if (active) {
-            flywheel.setVelocity(idleFlywheelVelocity);
+            flywheel.setVelocity(2000);
             setHoodPosition(idleHoodPosition);
             turret.setPosition(idleTurretPosition);
             transfer.idle();
@@ -207,24 +170,24 @@ public class Shooter {
         }
     }
     private void commandShooterIdle() {
-        flywheel.setVelocity(idleFlywheelVelocity);
+        flywheel.setVelocity(2000);
         setHoodPosition(idleHoodPosition);
         turret.idle();
-        transfer.(idleTransferPower);
+        transfer.idle();
     }
     private void shooterActive() {
-        if (!active) {transfer.setPower(activeTransferPower);}
+        if (!active) {transfer.active();}
         Utils.updateAimpoint();
         aimTurret();
-        setTargetFlywheelVelocity();
+        flywheel.update(Utils.getHiveDistance());
         setTargetHoodPosition();
         active = true;
     }
     private void commandShooterActive() {
-        transfer.setPower(activeTransferPower);
+        transfer.active();
         Utils.updateAimpoint();
         aimTurret();
-        setTargetFlywheelVelocity();
+        flywheel.update(Utils.getHiveDistance());
         setTargetHoodPosition();
     }
     boolean moving;
@@ -253,9 +216,6 @@ public class Shooter {
         telemetry.addLine("==========================================");
     }
 
-    double transferPower;
-    final double idleTransferPower = 0.3;
-    final double activeTransferPower = 0.725;
 
     // Blocker
     double blockerPosition;
@@ -271,4 +231,3 @@ public class Shooter {
         turretControl();
     }
 }
-*/
