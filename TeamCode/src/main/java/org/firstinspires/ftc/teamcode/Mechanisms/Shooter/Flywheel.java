@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 
-public class Flywheel extends HwMotor {
+public class Flywheel{
 
     Flywheel flywheel;
     HwMotor flywheelFore;
@@ -29,7 +29,7 @@ public class Flywheel extends HwMotor {
     }
     private Mode mode = Mode.STOPPED;
 
-    public Flywheel(DcMotorEx ff, DcMotorEx fr) {
+    private Flywheel(DcMotorEx ff, DcMotorEx fr) {
         flywheelFore = new HwMotor(ff);
         flywheelRear = new HwMotor(fr);
     }
@@ -60,13 +60,39 @@ public class Flywheel extends HwMotor {
 
     public void setMode(Mode m) {mode = m;}
 
+    public void deenergise(){
+        flywheelRear.deenergise();
+        flywheelFore.deenergise();
+    }
+
+    public void reset(){
+        flywheelRear.reset();
+        flywheelFore.reset();
+    }
+
+    public void setEncoderMode(DcMotor.RunMode m){
+        flywheelRear.setEncoderMode(m);
+        flywheelFore.setEncoderMode(m);
+    }
+    public void setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior b){
+        flywheelFore.setZeroPowerBehaviour(b);
+        flywheelRear.setZeroPowerBehaviour(b);
+    }
+
+    public void stop(){
+        flywheelFore.stop();
+        flywheelRear.stop();
+    }
     // Sets
     public void setDirections(DcMotorEx.Direction d1, DcMotorEx.Direction d2){
         flywheelRear.setDirection(d1);
         flywheelFore.setDirection(d2);
     }
 
-    public void setVelocity(double v) {flywheel.setPosition(Type.POWER, controller.update(flywheel.getVelocity(), v));}
+    public void setVelocity(double v) {
+        flywheelFore.setPosition(HwMotor.Type.POWER, controller.update(flywheel.getVelocity(), v));
+        flywheelRear.setPosition(HwMotor.Type.POWER, controller.update(flywheel.getVelocity(), v));
+    }
 
     //Gets
     public double getTargetVelocity() {return controller.getTargetVelocity();}
