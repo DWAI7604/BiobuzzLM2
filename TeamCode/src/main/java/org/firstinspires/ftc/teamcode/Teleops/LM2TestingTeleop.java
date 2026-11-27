@@ -24,14 +24,14 @@ public class LM2TestingTeleop extends LinearOpMode {
             test.driveTelemetry();
             test.odometryResetControl();*/
 
-            test.blockerPosition();
+            //test.handleBlocker();
             //test.turretPosition();
             //test.leftStickTurret();
             //test.taker();
-            //test.transfer();
+            test.transfer();
             //test.shooter();
             //test.depollinator();
-            test.light();
+            //test.light();
 
             telemetry.update();
         }
