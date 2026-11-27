@@ -33,6 +33,7 @@ public class HwMotor {
     // Control
     public static double GAIN = 3.0;
     public static double DEENERGISE_POWER = 0.01;
+    public static double MAX_VELOCITY = 2550; //measured qualitatively
 
     // Spinup
     public static double SPINUP_KICK = 1.0;
@@ -60,6 +61,7 @@ public class HwMotor {
     boolean LERPING;
 
     private double lastPower = 0;
+    private double filteredVelocity = 0.0;
 
     public HwMotor(DcMotorEx m) {
         motor = m;
@@ -73,9 +75,12 @@ public class HwMotor {
         LERPING = false;
     }
 
-    private double updateVelocity(double mv, double tv) {
-        filter.update(mv);
-        double filteredVelocity = filter.state();
+    public void updateFilter() {
+        filter.update(motor.getVelocity());
+        filteredVelocity = filter.state();
+    }
+
+    private double updateVelocity(double tv) {
         targetVelocity = tv;
 
         error = targetVelocity - filteredVelocity;
@@ -116,7 +121,7 @@ public class HwMotor {
         };
     }
 
-    public static double MAX_VELOCITY = 2500; //measured qualitatively
+
     public double powerToVelocity(double p) {
         return p * MAX_VELOCITY;
     }
@@ -130,20 +135,20 @@ public class HwMotor {
                 if (x != lastPower) {
                     switch (controlMode) {
                         case RUN_WITH_CONTROL:
-                            motor.setPower(updateVelocity(motor.getVelocity(), powerToVelocity(x)));
+                            motor.setPower(updateVelocity(powerToVelocity(x)));
                             break;
                         default:
                             motor.setPower(x);
                             break;
                     }
+                    lastPower = x;
                 }
-                lastPower = x;
                 break;
             case VELOCITY:
                 if (powerToVelocity(x) != lastPower) {
                     switch (controlMode) {
                         case RUN_WITH_CONTROL:
-                            motor.setPower(updateVelocity(motor.getVelocity(), x));
+                            motor.setPower(updateVelocity(x));
                             break;
                         default:
                             motor.setPower(velocityToPower(x));

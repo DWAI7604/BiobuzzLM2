@@ -25,13 +25,15 @@ public class Transfer {
         transfer = new HwMotor(t);
         transfer.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
     }
+
     public void update() {
         switch (mode) {
             case IDLE -> transfer.setPosition(HwMotor.Type.POWER, IDLE_POWER);
             case ACTIVE -> transfer.setPosition(HwMotor.Type.POWER, ACTIVE_POWER);
-            case STOPPED -> transfer.stop();
+            case STOPPED -> transfer.deenergise();
             case FLUSH -> transfer.setPosition(HwMotor.Type.POWER, FLUSH_POWER);
         }
+        transfer.updateFilter();
     }
     public void setMode(Mode m) {mode = m;}
 

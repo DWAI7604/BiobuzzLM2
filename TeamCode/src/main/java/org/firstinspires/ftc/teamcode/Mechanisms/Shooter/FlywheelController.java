@@ -36,6 +36,7 @@ public class FlywheelController {
 
     KalmanFilter filter;
     private double targetVelocity = 0.0;
+    private double filteredVelocity = 0.0;
     private double error = 0.0;
     private Mode mode = Mode.SPINUP;
 
@@ -43,11 +44,12 @@ public class FlywheelController {
         filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
     }
 
-    public double update(double mv, double tv) {
+    public void updateFilter(double mv) {
         filter.update(mv);
-        double filteredVelocity = filter.state();
+        filteredVelocity = filter.state();
+    }
+    public double updateVelocity(double tv) {
         targetVelocity = tv;
-
         error = targetVelocity - filteredVelocity;
 
         switch (mode) {

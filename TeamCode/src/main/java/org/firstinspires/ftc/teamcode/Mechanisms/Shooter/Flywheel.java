@@ -55,6 +55,7 @@ public class Flywheel{
             case IDLE -> setVelocity(IDLE_VELOCITY);
             case TRACKING -> setVelocity(targetVelocity);
         }
+        controller.updateFilter(flywheel.getVelocity());
     }
     public void setTargetVelocity(double tv) {targetVelocity = tv;}
 
@@ -90,8 +91,8 @@ public class Flywheel{
     }
 
     public void setVelocity(double v) {
-        flywheelFore.setPosition(HwMotor.Type.POWER, controller.update(flywheel.getVelocity(), v));
-        flywheelRear.setPosition(HwMotor.Type.POWER, controller.update(flywheel.getVelocity(), v));
+        flywheelFore.setPosition(HwMotor.Type.POWER, controller.updateVelocity(v));
+        flywheelRear.setPosition(HwMotor.Type.POWER, controller.updateVelocity(v));
     }
 
     //Gets
