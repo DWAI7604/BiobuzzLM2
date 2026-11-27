@@ -64,6 +64,13 @@ public class HwMotor {
     public HwMotor(DcMotorEx m) {
         motor = m;
 
+        filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
+        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        timer = new Timer();
+        timer.reset();
+
+        LERPING = false;
     }
 
     private HwMotor() {
