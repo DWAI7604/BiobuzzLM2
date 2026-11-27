@@ -77,6 +77,7 @@ public class Flywheel extends HwMotor {
     public FlywheelController getController() {return controller;}
     public boolean atMode(Mode m) {return m == mode;}
     public boolean isStatic() {return mode == Mode.STOPPED || mode == Mode.DEENERGISED;}
+    public DcMotorEx[] getMotors(){return new DcMotorEx[] {flywheelFore.getMotor(),flywheelRear.getMotor()};}
 
     public void addTelemetry() {
         telemetry.addLine("--------------- Flywheel ---------------");

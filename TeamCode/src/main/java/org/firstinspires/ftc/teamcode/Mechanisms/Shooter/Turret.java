@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
@@ -64,6 +65,7 @@ public class Turret {
                 .requiring(turret);
     }
 
+    public Servo[] getServos(){return new Servo[] {turretLeft.getServo(),turretRight.getServo()};}
     //Middle Pos is 0.455
     public void setAngle(double a){
         double position = (a - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE);
