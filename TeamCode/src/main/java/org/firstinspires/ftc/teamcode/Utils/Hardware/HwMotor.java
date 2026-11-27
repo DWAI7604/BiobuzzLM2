@@ -31,7 +31,7 @@ public class HwMotor {
 
 // Piecewise BangBang-Proportional control for general motor use
     // Control
-    public static double GAIN = 0.0012;
+    public static double GAIN = 3.0;
     public static double DEENERGISE_POWER = 0.01;
 
     // Spinup
@@ -43,12 +43,12 @@ public class HwMotor {
     public static double REGEN_KICK = 0.4;
     public static double REGEN_THRESHOLD = 0.92;
     public static double REGEN_HYSTERESIS = 0.95;
-    public static double REGEN_GAIN = 0.0003;
+    public static double REGEN_GAIN = 0.75;
 
     // Kalman
     KalmanFilter filter;
-    public static double STATE_STANDARD_DEVIATION = 2;
-    public static double MEASUREMENT_STANDARD_DEVIATION = 0.2;
+    public static double MODEL_COVARIANCE = 2;
+    public static double DATA_COVARIANCE = 0.2;
 
     private double targetVelocity = 0.0;
     private double error = 0.0;
@@ -66,7 +66,7 @@ public class HwMotor {
     }
 
     public HwMotor() {
-        filter = new KalmanFilter(STATE_STANDARD_DEVIATION, MEASUREMENT_STANDARD_DEVIATION);
+        filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         timer = new Timer();
@@ -75,10 +75,10 @@ public class HwMotor {
         LERPING = false;
     }
 
-    private double updateVelocity(double measuredVelocity, double commandedVelocity) {
-        filter.update(measuredVelocity);
+    private double updateVelocity(double mv, double tv) {
+        filter.update(mv);
         double filteredVelocity = filter.state();
-        targetVelocity = commandedVelocity;
+        targetVelocity = tv;
 
         error = targetVelocity - filteredVelocity;
 

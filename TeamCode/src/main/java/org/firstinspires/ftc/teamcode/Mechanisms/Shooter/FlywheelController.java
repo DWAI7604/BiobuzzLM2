@@ -31,8 +31,8 @@ public class FlywheelController {
     public static double REGEN_GAIN = 0.0003;
 
     // Kalman
-    public static double STATE_STANDARD_DEVIATION = 2;
-    public static double MEASUREMENT_STANDARD_DEVIATION = 0.2;
+    public static double MODEL_COVARIANCE = 2;
+    public static double DATA_COVARIANCE = 0.2;
 
     KalmanFilter filter;
     private double targetVelocity = 0.0;
@@ -40,7 +40,7 @@ public class FlywheelController {
     private Mode mode = Mode.SPINUP;
 
     public FlywheelController() {
-        filter = new KalmanFilter(STATE_STANDARD_DEVIATION, MEASUREMENT_STANDARD_DEVIATION);
+        filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
     }
 
     public double update(double mv, double tv) {
