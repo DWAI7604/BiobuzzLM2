@@ -78,12 +78,11 @@ public class HwMotor {
     public void updateFilter() {
         filter.update(motor.getVelocity());
         filteredVelocity = filter.state();
+        error = targetVelocity - filteredVelocity;
     }
 
     private double updateVelocity(double tv) {
         targetVelocity = tv;
-
-        error = targetVelocity - filteredVelocity;
 
         switch (motorMode) {
             case SPINUP:
@@ -123,7 +122,7 @@ public class HwMotor {
 
 
     public double powerToVelocity(double p) {
-        return p * MAX_VELOCITY;
+        return p == DEENERGISE_POWER ? DEENERGISE_POWER : p * MAX_VELOCITY;
     }
     public double velocityToPower(double v) {
         return v / MAX_VELOCITY;
