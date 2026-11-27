@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Mechanisms.Light;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Blocker;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
@@ -35,7 +36,7 @@ public class LM2Testing {
     Flywheel flywheel;
     Hood hood;
     Depollinator depollinator;
-    Servo light;
+    Light light;
 
     double velocity;
     double hoodPosition;
@@ -59,7 +60,7 @@ public class LM2Testing {
                 hardwareMap.get(Motor.class, "flywheelRear"));*/
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
         depollinator = new Depollinator(hardwareMap.get(Servo.class, "depollinator"));
-        light = hardwareMap.get(Servo.class, "light");
+        light = new Light(hardwareMap.get(Servo.class, "light"));
 
         depollinator.setMode(Depollinator.Mode.CONTROL);
     }
@@ -234,6 +235,6 @@ public class LM2Testing {
         double angle = Math.toDegrees(Math.atan2(rx, ry));
 
         double colour = Math.abs(angle) / 180;
-        light.setPosition(colour);
+        light.setColour(colour);
     }
 }
