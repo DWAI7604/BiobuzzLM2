@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Hood {
-    private static double MAX;
-    private static double MIN;
+    private static double MIN = 0.0;
+    private static double MAX = 1.0;
     private final static double IDLE_POSITION = 0.75;
     private final HwServo hood;
     public Command cmdIdleHood;
