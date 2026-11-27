@@ -38,10 +38,8 @@ public class Shooter {
 
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
-        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
-                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
-        turret = new Turret(hardwareMap.get(Servo.class, "turretRight"),
-                hardwareMap.get(Servo.class, "turretLeft"));
+        flywheel = new Flywheel(hardwareMap, tlm);
+        turret = new Turret(hardwareMap);
         blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
         voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
     }

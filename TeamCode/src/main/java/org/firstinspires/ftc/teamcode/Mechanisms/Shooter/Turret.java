@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
@@ -19,10 +20,14 @@ public class Turret {
     public Turret(Servo tr, Servo tl){
         turretRight = new HwServo(tr);
         turretLeft = new HwServo(tl);
+    }
+
+    public Turret(HardwareMap hardwareMap) {
+        turret = new Turret(hardwareMap.get(Servo.class, "turretRight"),
+                hardwareMap.get(Servo.class, "turretLeft"));
+        turret.setRange(MIN, MAX);
 
         commands();
-
-        turret.setRange(MIN, MAX);
     }
 
     public void setPosition(double p) {
