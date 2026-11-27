@@ -24,7 +24,6 @@ public class Transfer {
     public Transfer(DcMotorEx t){
         transfer = new HwMotor(t);
         transfer.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
-        transfer.reset();
     }
     public void update() {
         switch (mode) {

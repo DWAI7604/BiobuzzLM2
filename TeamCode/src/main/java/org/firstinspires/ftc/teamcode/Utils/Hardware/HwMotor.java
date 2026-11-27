@@ -68,8 +68,10 @@ public class HwMotor {
     public HwMotor() {
         filter = new KalmanFilter(STATE_STANDARD_DEVIATION, MEASUREMENT_STANDARD_DEVIATION);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         timer = new Timer();
         timer.reset();
+
         LERPING = false;
     }
 
