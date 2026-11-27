@@ -153,7 +153,7 @@ public class LM2Testing {
 
         telemetry.addLine("--------------- Transfer ---------------");
         telemetry.addData("Transfer Velocity: ", transfer.getMotor().getVelocity());
-        telemetry.addData("Transfer Power:", transfer.getMotor().velocityToPower(transfer.getMotor().getVelocity()));
+        telemetry.addData("Transfer Power:", transfer.getMotor().getPower());
         telemetry.addData("Error: ", transfer.getMotor().getError());
     }
 

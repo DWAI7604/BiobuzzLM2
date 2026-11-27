@@ -73,16 +73,6 @@ public class HwMotor {
         LERPING = false;
     }
 
-    private HwMotor() {
-        filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
-        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        timer = new Timer();
-        timer.reset();
-
-        LERPING = false;
-    }
-
     private double updateVelocity(double mv, double tv) {
         filter.update(mv);
         double filteredVelocity = filter.state();
@@ -196,6 +186,7 @@ public class HwMotor {
     public double getError() {return error;}
     public double getMaxVelocity() {return MAX_VELOCITY;}
     public double getVelocity() {return motor.getVelocity();}
+    public double getPower() {return motor.getPower();}
     public double getFilteredVelocity() {return filter.state();}
     public DcMotorEx getMotor() {return motor;}
 
