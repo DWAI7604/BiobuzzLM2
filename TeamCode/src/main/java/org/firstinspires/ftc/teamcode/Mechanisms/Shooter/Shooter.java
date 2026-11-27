@@ -96,18 +96,18 @@ public class Shooter {
         cmdStop = Command.build()
                 .setStart(stop)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.getMotor().getMotor(), blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), blocker.getServo().getServo());
         cmdIdle = Command.build()
                 .setStart(idle)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.getMotor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
         cmdActive = Command.build()
                 .setStart(active)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.getMotor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
         cmdShooting = Command.build()
                 .setStart(shoot)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.getMotor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
     }
 }

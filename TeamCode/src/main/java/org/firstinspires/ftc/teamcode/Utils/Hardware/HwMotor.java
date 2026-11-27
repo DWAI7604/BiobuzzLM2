@@ -183,6 +183,7 @@ public class HwMotor {
     public void setControlMode(ControlMode mode) {controlMode = mode;}
     public void setDirection(DcMotorSimple.Direction direction) {motor.setDirection(direction);}
     public void setGain(double g) {GAIN = g;}
+    public void setMaxVelocity(double v) {MAX_VELOCITY = v;}
     public void setSpinupThreshold(double t) {SPINUP_THRESHOLD = t;}
     public void setSpinupHysteresis(double h) {SPINUP_HYSTERESIS = h;}
     

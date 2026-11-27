@@ -24,16 +24,17 @@ public class Transfer {
     public Transfer(DcMotorEx t){
         transfer = new HwMotor(t);
         transfer.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
+        transfer.setMaxVelocity(2100.0);
     }
 
     public void update() {
+        transfer.updateFilter();
         switch (mode) {
             case IDLE -> transfer.setPosition(HwMotor.Type.POWER, IDLE_POWER);
             case ACTIVE -> transfer.setPosition(HwMotor.Type.POWER, ACTIVE_POWER);
             case STOPPED -> transfer.deenergise();
             //case FLUSH -> transfer.setPosition(HwMotor.Type.POWER, FLUSH_POWER);
         }
-        transfer.updateFilter();
     }
     public void setMode(Mode m) {mode = m;}
 
@@ -44,8 +45,8 @@ public class Transfer {
     public void setIdlePower(double p) {IDLE_POWER = p;}
     public void setActivePower(double p) {ACTIVE_POWER = p;}
 
-    public HwMotor getMotor(){return transfer;}
-    public Mode getMode() {return mode;}
+    public HwMotor motor(){return transfer;}
+    public Mode mode() {return mode;}
 
     public void commands(){
         cmdIdle = Command.build()

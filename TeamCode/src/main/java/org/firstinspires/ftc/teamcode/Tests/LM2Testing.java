@@ -152,9 +152,10 @@ public class LM2Testing {
         transfer.update();
 
         telemetry.addLine("--------------- Transfer ---------------");
-        telemetry.addData("Transfer Velocity: ", transfer.getMotor().getVelocity());
-        telemetry.addData("Transfer Power:", transfer.getMotor().getPower());
-        telemetry.addData("Error: ", transfer.getMotor().getError());
+        telemetry.addData("Transfer Velocity: ", transfer.motor().getVelocity());
+        telemetry.addData("Transfer Power: ", transfer.motor().getPower());
+        telemetry.addData("Error: ", transfer.motor().getError());
+        telemetry.addData("Target Velocity: ", transfer.motor().getTargetVelocity());
     }
 
     public void taker() {
