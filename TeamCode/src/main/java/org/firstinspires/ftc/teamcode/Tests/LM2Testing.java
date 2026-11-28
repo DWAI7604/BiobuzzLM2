@@ -68,6 +68,7 @@ public class LM2Testing {
         flywheel.setTargetVelocity(2000);
         flywheel.setMode(Flywheel.Mode.TRACKING);
         blocker.servo().setPosition(0.8);
+        transfer.setMode(Transfer.Mode.IDLE);
 
         p = flywheel.getPIDF()[0];
         i = flywheel.getPIDF()[1];
@@ -117,12 +118,12 @@ public class LM2Testing {
         telemetry.addData("Heading", Math.toDegrees(heading));
     }
 
-    public void handleBlocker() {
-        if (gamepad1.dpadUpWasPressed()) {
+    public void blocker() {
+        /*if (gamepad1.dpadUpWasPressed()) {
             blocker.servo().increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
-            blocker.servo().increment(-1);
-        } else if (gamepad1.xWasPressed()) { //down
+            blocker.servo().increment(-1);*/
+        if (gamepad1.xWasPressed()) { //down
             blocker.servo().setPosition(0);
         } else if (gamepad1.bWasPressed()) { //up
             blocker.servo().setPosition(1);
@@ -164,6 +165,9 @@ public class LM2Testing {
         else if (gamepad1.dpadRightWasPressed()) transfer.setActivePower(transfer.activePower() + 0.02);
         else if (gamepad1.dpadLeftWasPressed()) transfer.setActivePower(transfer.activePower() - 0.02);
 
+        flywheel.setMode(Flywheel.Mode.OUTTAKE);
+
+        flywheel.update();
         transfer.update();
 
         telemetry.addLine("--------------- Transfer ---------------");
@@ -231,13 +235,15 @@ public class LM2Testing {
             }
         }
         
-        if (gamepad1.yWasPressed()) blocker.toggle();
-        
-        if (gamepad1.bWasPressed()) transfer.setMode(Transfer.Mode.ACTIVE);
+        if (gamepad1.yWasPressed()) {
+            blocker.toggle();
+            transfer.toggle();
+        }
+
         else if (gamepad1.aWasPressed()) taker.getMotor().setPosition(HwMotor.Type.POWER,1);
         else if (gamepad1.xWasPressed()) {
             transfer.setMode(Transfer.Mode.STOPPED);
-            taker.getMotor().stop();
+            taker.getMotor().deenergise();
         } else if (gamepad1.backWasPressed()) {
             transfer.setMode(Transfer.Mode.FLUSH);
             taker.getMotor().setPosition(HwMotor.Type.POWER, -1);

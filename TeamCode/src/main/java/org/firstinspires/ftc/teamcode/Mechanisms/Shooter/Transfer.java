@@ -14,8 +14,8 @@ public class Transfer {
         FLUSH
     }
     HwMotor transfer;
-    private static double IDLE_POWER = 0.5;
-    private static double ACTIVE_POWER = 0.9;
+    private static double IDLE_POWER = 0.12;
+    private static double ACTIVE_POWER = 1.0;
     private static double FLUSH_POWER = -0.9;
     public Command cmdStop;
     public Command cmdIdle;
@@ -39,6 +39,7 @@ public class Transfer {
         }
     }
     public void setMode(Mode m) {mode = m;}
+    public void toggle() {setMode(mode == Mode.IDLE ? Mode.ACTIVE : Mode.IDLE);}
 
     Runnable idle = () -> transfer.setPosition(HwMotor.Type.POWER,IDLE_POWER);
     Runnable active = () -> transfer.setPosition(HwMotor.Type.POWER,ACTIVE_POWER);
