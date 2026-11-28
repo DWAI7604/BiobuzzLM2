@@ -84,7 +84,7 @@ public class HwMotor {
 
     private double updateVelocity(double tv) {
         targetVelocity = tv;
-
+        //TODO FIX SPINDOWN/UP LOGIC
         switch (motorMode) {
             case SPINUP:
                 if (filteredVelocity > SPINUP_HYSTERESIS * targetVelocity) {
