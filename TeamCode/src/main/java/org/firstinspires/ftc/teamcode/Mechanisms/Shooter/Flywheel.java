@@ -35,7 +35,7 @@ public class Flywheel{
     }
     private Mode mode = Mode.STOPPED;
 
-    private Flywheel(DcMotorEx ff, DcMotorEx fr) {
+    public Flywheel(DcMotorEx ff, DcMotorEx fr) {
         flywheelFore = new HwMotor(ff);
         flywheelRear = new HwMotor(fr);
         flywheelFore.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
@@ -44,6 +44,11 @@ public class Flywheel{
 
     public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
         telemetry = tlm;
+
+        /*flywheelFore = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelFore"));
+        flywheelRear = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelRear"));
+        flywheelFore.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
+        flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);*/
 
         flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
                 hardwareMap.get(DcMotorEx.class, "flywheelRear"));

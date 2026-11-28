@@ -31,7 +31,6 @@ public class Taker {
         taker = new HwMotor(t);
         taker.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
         taker.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        taker.setDirection(DcMotorSimple.Direction.REVERSE);
         timer = new Timer();
     }
 
@@ -56,6 +55,7 @@ public class Taker {
                     taker.lerpPower(startPower, OUTTAKE_POWER, lerpTime);
                 else if (timer.seconds() > lerpTime)
                     taker.lerpPower(OUTTAKE_POWER, startPower, lerpTime);
+                else if (taker.getPower() == startPower) setMode(startMode);
                 break;
             case IN:
                 if (timer.seconds() < lerpTime)
@@ -67,11 +67,22 @@ public class Taker {
         }
     }
     public void outtake() {
-        startMode = mode;
-        if (mode != Mode.OUT)
+        if (mode != Mode.OUT) {
+            startMode = mode;
+            updateLerp();
             setMode(Mode.OUT);
-        else if (taker.getPower() == startPower && timer.seconds() < lerpTime) {
-            setMode(startMode);
+        }
+    }
+    public void intake() {
+        if (mode != Mode.IN) {
+            updateLerp();
+            setMode(Mode.IN);
+        }
+    }
+    public void nulltake() {
+        if (mode != Mode.NULL) {
+            updateLerp();
+            setMode(Mode.NULL);
         }
     }
 

@@ -63,6 +63,8 @@ public class LM2Testing {
         light = new Light(hardwareMap.get(Servo.class, "light"));
 
         flywheel.setTargetVelocity(2000);
+        flywheel.setMode(Flywheel.Mode.TRACKING);
+        blocker.servo().setPosition(0.8);
     }
 
     // Drive
@@ -161,13 +163,11 @@ public class LM2Testing {
 
     public void taker() {
         if (gamepad1.rightBumperWasPressed()) {
-            taker.updateLerp();
-            taker.setMode(Taker.Mode.IN);
+            taker.intake();
         } else if (gamepad1.leftBumperWasPressed()) {
-            taker.updateLerp();
             taker.outtake();
         } else if (gamepad1.yWasPressed()) {
-            taker.getMotor().stop();
+            taker.nulltake();
         }
         taker.update();
 
@@ -226,14 +226,18 @@ public class LM2Testing {
         if (gamepad1.yWasPressed()) blocker.toggle();
         
         if (gamepad1.bWasPressed()) transfer.setMode(Transfer.Mode.ACTIVE);
-        else if (gamepad1.aWasPressed()) taker.setMode(Taker.Mode.IN);
+        else if (gamepad1.aWasPressed()) taker.intake();
         else if (gamepad1.xWasPressed()) {
             transfer.setMode(Transfer.Mode.STOPPED);
-            taker.setMode(Taker.Mode.NULL);
+            taker.nulltake();
         } else if (gamepad1.backWasPressed()) {
             transfer.setMode(Transfer.Mode.FLUSH);
-            taker.setMode(Taker.Mode.OUT);
+            taker.outtake();
         }
+
+        flywheel.update();
+        transfer.update();
+        taker.update();
 
         telemetry.addLine("--------------- Shooter ---------------");
         telemetry.addData("Hood Position: ", hood.servo().getPosition());
