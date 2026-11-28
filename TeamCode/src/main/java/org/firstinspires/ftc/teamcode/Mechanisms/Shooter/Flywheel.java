@@ -25,6 +25,7 @@ public class Flywheel{
     private static double kF;
     double targetVelocity;
     double error;
+    double[] pidf = {kP, kI, kD, kF};
 
     public enum Mode {
         STOPPED,
@@ -35,23 +36,21 @@ public class Flywheel{
     }
     private Mode mode = Mode.STOPPED;
 
-    public Flywheel(DcMotorEx ff, DcMotorEx fr) {
-        flywheelFore = new HwMotor(ff);
-        flywheelRear = new HwMotor(fr);
-        flywheelFore.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
-        flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
+    public Flywheel(HwMotor ff, HwMotor fr) {
+        flywheelFore = ff;
+        flywheelRear = fr;
+
     }
 
     public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
         telemetry = tlm;
 
-        /*flywheelFore = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelFore"));
+        flywheelFore = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelFore"));
         flywheelRear = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelRear"));
         flywheelFore.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
-        flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);*/
+        flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
 
-        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheelFore"),
-                hardwareMap.get(DcMotorEx.class, "flywheelRear"));
+        flywheel = new Flywheel(flywheelFore, flywheelRear);
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -113,6 +112,7 @@ public class Flywheel{
         kI = i;
         kD = d;
         kF = f;
+        pidf = new double[]{kP, kI, kD, kF};
         
         PIDFCoefficients pidf = new PIDFCoefficients(kP, kI, kD, kF);
                 
@@ -130,7 +130,7 @@ public class Flywheel{
     public boolean atMode(Mode m) {return m == mode;}
     public boolean isStatic() {return mode == Mode.STOPPED || mode == Mode.DEENERGISED;}
     public DcMotorEx[] getMotors(){return new DcMotorEx[] {flywheelFore.motor(),flywheelRear.motor()};}
-    public PIDFCoefficients getPIDF() {return flywheelRear.motor().getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);}
+    public double[] getPIDF() {return pidf;}
 
     public void addTelemetry() {
         telemetry.addLine("--------------- Flywheel ---------------");

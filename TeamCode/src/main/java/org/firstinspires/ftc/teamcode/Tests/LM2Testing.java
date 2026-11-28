@@ -38,8 +38,11 @@ public class LM2Testing {
     Depollinator depollinator;
     Light light;
 
-    double velocity;
-    double hoodPosition;
+    double p = 0.0;
+    double i = 0.0;
+    double d = 0.0;
+    double f = 0.0;
+    boolean TUNING_PIDF = false;
 
     public Follower follower;
 
@@ -65,6 +68,11 @@ public class LM2Testing {
         flywheel.setTargetVelocity(2000);
         flywheel.setMode(Flywheel.Mode.TRACKING);
         blocker.servo().setPosition(0.8);
+
+        p = flywheel.getPIDF()[0];
+        i = flywheel.getPIDF()[1];
+        d = flywheel.getPIDF()[2];
+        f = flywheel.getPIDF()[3];
     }
 
     // Drive
@@ -151,6 +159,11 @@ public class LM2Testing {
         } else {
             transfer.setMode(Transfer.Mode.STOPPED);
         }
+        if (gamepad1.dpadUpWasPressed()) transfer.setIdlePower(transfer.idlePower() + 0.02);
+        else if (gamepad1.dpadDownWasPressed()) transfer.setIdlePower(transfer.idlePower() - 0.02);
+        else if (gamepad1.dpadRightWasPressed()) transfer.setActivePower(transfer.activePower() + 0.02);
+        else if (gamepad1.dpadLeftWasPressed()) transfer.setActivePower(transfer.activePower() - 0.02);
+
         transfer.update();
 
         telemetry.addLine("--------------- Transfer ---------------");
@@ -159,6 +172,8 @@ public class LM2Testing {
         telemetry.addData("Transfer Power: ", transfer.motor().getPower());
         telemetry.addData("Error: ", transfer.motor().getError());
         telemetry.addData("Target Velocity: ", transfer.motor().getTargetVelocity());
+        telemetry.addData("Idle Power: ", transfer.idlePower());
+        telemetry.addData("Active Power: ", transfer.activePower());
     }
 
     public void taker() {
@@ -180,17 +195,10 @@ public class LM2Testing {
     //shooter
 
     public void shooter() {
-        double p = 0.0;
-        double i = 0.0;
-        double d = 0.0;
-        double f = 0.0;
-
-        boolean TUNING_PIDF = false;
-
         if (gamepad1.startWasPressed()) TUNING_PIDF = !TUNING_PIDF;
 
         if (!TUNING_PIDF) {
-            if (gamepad1.dpadUpWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() - 10);
+            if (gamepad1.dpadUpWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() + 10);
             else if (gamepad1.dpadDownWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() - 10);
 
             if (gamepad1.dpadRightWasPressed()) hood.servo().increment(1);
@@ -226,18 +234,19 @@ public class LM2Testing {
         if (gamepad1.yWasPressed()) blocker.toggle();
         
         if (gamepad1.bWasPressed()) transfer.setMode(Transfer.Mode.ACTIVE);
-        else if (gamepad1.aWasPressed()) taker.intake();
+        else if (gamepad1.aWasPressed()) taker.getMotor().setPosition(HwMotor.Type.POWER,1);
         else if (gamepad1.xWasPressed()) {
             transfer.setMode(Transfer.Mode.STOPPED);
-            taker.nulltake();
+            taker.getMotor().stop();
         } else if (gamepad1.backWasPressed()) {
             transfer.setMode(Transfer.Mode.FLUSH);
-            taker.outtake();
+            taker.getMotor().setPosition(HwMotor.Type.POWER, -1);
         }
 
         flywheel.update();
         transfer.update();
-        taker.update();
+        //taker.update();
+        flywheel.getPIDF();
 
         telemetry.addLine("--------------- Shooter ---------------");
         telemetry.addData("Hood Position: ", hood.servo().getPosition());

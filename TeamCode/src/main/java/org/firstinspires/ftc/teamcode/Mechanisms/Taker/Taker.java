@@ -31,6 +31,7 @@ public class Taker {
         taker = new HwMotor(t);
         taker.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
         taker.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        taker.setDirection(DcMotorSimple.Direction.REVERSE);
         timer = new Timer();
     }
 

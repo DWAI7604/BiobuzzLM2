@@ -49,6 +49,8 @@ public class Transfer {
 
     public HwMotor motor(){return transfer;}
     public Mode mode() {return mode;}
+    public double idlePower() {return IDLE_POWER;}
+    public double activePower() {return ACTIVE_POWER;}
 
     public void commands(){
         cmdIdle = Command.build()
