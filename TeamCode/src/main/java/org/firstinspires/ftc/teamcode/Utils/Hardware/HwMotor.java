@@ -17,6 +17,7 @@ public class HwMotor {
     public enum ControlMode {
         RUN_WITH_CONTROL,
         RUN_WITHOUT_CONTROL,
+        RUN_BUILTIN_CONTROL
     }
     public enum MotorMode {
         SPINUP,
@@ -32,7 +33,7 @@ public class HwMotor {
 // Piecewise BangBang-Proportional control for general motor use
     // Control
     public static double GAIN = 3.0;
-    public static double DEENERGISE_POWER = 0.01;
+    public static double DEENERGISE_POWER = 0.001;
     public static double MAX_VELOCITY = 2550; //measured qualitatively
 
     // Spinup
@@ -113,13 +114,12 @@ public class HwMotor {
                 break;
         }
         return switch (motorMode) {
-            case SPINDOWN -> 0;
+            case SPINDOWN -> DEENERGISE_POWER;
             case SPINUP -> SPINUP_KICK * Math.signum(error);
-            case REGEN -> (REGEN_KICK + REGEN_GAIN * error) * Math.signum(error);
-            default -> GAIN * error;
+            case REGEN -> (REGEN_KICK + REGEN_GAIN * velocityToPower(error)) * Math.signum(error);
+            default -> GAIN * velocityToPower(error);
         };
     }
-
 
     public double powerToVelocity(double p) {
         return p == DEENERGISE_POWER ? DEENERGISE_POWER : p * MAX_VELOCITY;
@@ -149,6 +149,9 @@ public class HwMotor {
                         case RUN_WITH_CONTROL:
                             motor.setPower(updateVelocity(x));
                             break;
+                        case RUN_BUILTIN_CONTROL:
+                            motor.setVelocity(x);
+                            break;
                         default:
                             motor.setPower(velocityToPower(x));
                             break;
@@ -159,9 +162,11 @@ public class HwMotor {
     }
 
     public void lerpPower(double startPower, double endPower, double seconds) {
-        if (!LERPING) timer.reset();
-
-        LERPING = timer.seconds() <= seconds;
+        if (getPower() != endPower && !LERPING) {
+            timer.reset();
+            LERPING = true;
+        } else if (getPower() == endPower)
+            LERPING = false;
 
         if (LERPING) {
             setPosition(HwMotor.Type.POWER,

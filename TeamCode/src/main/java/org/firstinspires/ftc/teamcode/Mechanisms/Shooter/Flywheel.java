@@ -15,7 +15,7 @@ public class Flywheel{
     HwMotor flywheelRear;
     Telemetry telemetry;
 
-    private FlywheelController controller;
+    //private FlywheelController controller;
     private final static double OUTTAKE_VELOCITY = 1000.0;
     private final static double IDLE_VELOCITY = 2080;
     double targetVelocity;
@@ -32,6 +32,8 @@ public class Flywheel{
     private Flywheel(DcMotorEx ff, DcMotorEx fr) {
         flywheelFore = new HwMotor(ff);
         flywheelRear = new HwMotor(fr);
+        flywheelFore.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
+        flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
     }
 
     public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
@@ -41,10 +43,10 @@ public class Flywheel{
                 hardwareMap.get(DcMotorEx.class, "flywheelRear"));
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
-        flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        flywheel.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheel.reset();
 
-        controller = new FlywheelController();
+        //controller = new FlywheelController();
     }
 
     public void update() {
@@ -55,7 +57,7 @@ public class Flywheel{
             case IDLE -> setVelocity(IDLE_VELOCITY);
             case TRACKING -> setVelocity(targetVelocity);
         }
-        controller.updateFilter(flywheel.getVelocity());
+        //controller.updateFilter(flywheel.getVelocity());
     }
     public void setTargetVelocity(double tv) {targetVelocity = tv;}
 
@@ -91,28 +93,28 @@ public class Flywheel{
     }
 
     public void setVelocity(double v) {
-        flywheelFore.setPosition(HwMotor.Type.POWER, controller.updateVelocity(v));
-        flywheelRear.setPosition(HwMotor.Type.POWER, controller.updateVelocity(v));
+        flywheelFore.setPosition(HwMotor.Type.VELOCITY, v);
+        flywheelRear.setPosition(HwMotor.Type.VELOCITY, v);
     }
 
     //Gets
-    public double getTargetVelocity() {return controller.getTargetVelocity();}
+    public double getTargetVelocity() {return targetVelocity;}
     public double getVelocity() {
         return (flywheelFore.getVelocity() + flywheelRear.getVelocity()) / 2;
     }
-    public double getFilteredVelocity() {return controller.getFilteredVelocity();}
-    public FlywheelController getController() {return controller;}
+    //public double getFilteredVelocity() {return controller.getFilteredVelocity();}
+    //public FlywheelController getController() {return controller;}
     public boolean atMode(Mode m) {return m == mode;}
     public boolean isStatic() {return mode == Mode.STOPPED || mode == Mode.DEENERGISED;}
     public DcMotorEx[] getMotors(){return new DcMotorEx[] {flywheelFore.getMotor(),flywheelRear.getMotor()};}
 
     public void addTelemetry() {
         telemetry.addLine("--------------- Flywheel ---------------");
-        telemetry.addData("Filtered Velocity: ", getFilteredVelocity());
-        telemetry.addData("Target Velocity ", controller.getTargetVelocity());
+        //telemetry.addData("Filtered Velocity: ", getFilteredVelocity());
+        //telemetry.addData("Target Velocity ", controller.getTargetVelocity());
         telemetry.addData("Mode: ", mode);
-        telemetry.addData("Error: ", controller.getError());
-        telemetry.addData("Mode: ", controller.getMode());
+        //telemetry.addData("Error: ", controller.getError());
+        //telemetry.addData("Mode: ", controller.getMode());
     }
 
 }

@@ -58,11 +58,10 @@ public class LM2Testing {
         taker = new Taker(hardwareMap.get(DcMotorEx.class, "taker"));
         /*flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
                 hardwareMap.get(Motor.class, "flywheelRear"));*/
+
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
         depollinator = new Depollinator(hardwareMap.get(Servo.class, "depollinator"));
         light = new Light(hardwareMap.get(Servo.class, "light"));
-
-        depollinator.setMode(Depollinator.Mode.CONTROL);
     }
 
     // Drive
@@ -142,9 +141,9 @@ public class LM2Testing {
 
     //transfer
     public void transfer() {
-        if (gamepad1.right_trigger > 0.7) {
+        if (gamepad1.right_trigger_pressed) {
             transfer.setMode(Transfer.Mode.IDLE);
-        } else if (gamepad1.left_trigger > 0.7) {
+        } else if (gamepad1.left_trigger_pressed) {
             transfer.setMode(Transfer.Mode.ACTIVE);
         } else {
             transfer.setMode(Transfer.Mode.STOPPED);
@@ -153,6 +152,7 @@ public class LM2Testing {
 
         telemetry.addLine("--------------- Transfer ---------------");
         telemetry.addData("Transfer Velocity: ", transfer.motor().getVelocity());
+        telemetry.addData("Filtered Velocity", transfer.motor().getFilteredVelocity());
         telemetry.addData("Transfer Power: ", transfer.motor().getPower());
         telemetry.addData("Error: ", transfer.motor().getError());
         telemetry.addData("Target Velocity: ", transfer.motor().getTargetVelocity());
@@ -160,18 +160,20 @@ public class LM2Testing {
 
     public void taker() {
         if (gamepad1.rightBumperWasPressed()) {
+            taker.updateLerp();
             taker.setMode(Taker.Mode.IN);
         } else if (gamepad1.leftBumperWasPressed()) {
-            taker.setMode(Taker.Mode.OUT);
+            taker.updateLerp();
+            taker.outtake();
         } else if (gamepad1.yWasPressed()) {
-            taker.setMode(Taker.Mode.NULL);
+            taker.getMotor().stop();
         }
         taker.update();
 
         telemetry.addLine("--------------- Taker ---------------");
-        telemetry.addData("Taker Velocity: ", taker.getTaker().getVelocity());
-        telemetry.addData("Taker Power:", taker.getTaker().velocityToPower(taker.getTaker().getVelocity()));
-        telemetry.addData("Error: ", taker.getTaker().getError());
+        telemetry.addData("Taker Velocity: ", taker.getMotor().getVelocity());
+        telemetry.addData("Taker Power:", taker.getMotor().velocityToPower(taker.getMotor().getVelocity()));
+        telemetry.addData("Error: ", taker.getMotor().getError());
     }
 
     //shooter
@@ -195,24 +197,31 @@ public class LM2Testing {
         //telemetry.addData("Hood Position: ", hood.getPosition());
     }
 
+    public void incrementShooter() {
+        if (gamepad1.dpadUpWasPressed()) {
+            //flywheel.getMotors()[0].set
+        }
+    }
+
     public void depollinator() {
 
         if (gamepad1.dpadUpWasPressed()) {
-            depollinator.getServo().increment(1);
+            depollinator.servo().increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
-            depollinator.getServo().increment(-1);
+            depollinator.servo().increment(-1);
         } else if (gamepad1.dpadLeftWasPressed()) {
-            depollinator.getServo().increment(10);
+            depollinator.servo().increment(10);
         } else if (gamepad1.dpadRightWasPressed()) {
-            depollinator.getServo().increment(-10);
+            depollinator.servo().increment(-10);
         } else if (gamepad1.xWasPressed()) { //up
-            depollinator.getServo().setPosition(0);
+            depollinator.setMode(Depollinator.Mode.LOWER);
         } else if (gamepad1.bWasPressed()) { //down
-            depollinator.getServo().setPosition(1);
+            depollinator.setMode(Depollinator.Mode.RAISE);
         }
+        depollinator.update();
 
         telemetry.addLine("--------------- Depollinator ---------------");
-        telemetry.addData("Depollinator Position: ", depollinator.getServo().getPosition());
+        telemetry.addData("Depollinator Position: ", depollinator.servo().getPosition());
     }
 
     public void leftStickTurret(){

@@ -13,9 +13,9 @@ public class Depollinator {
         LOWER,
         CONTROL
     }
-    private final static double RAISE_POSITION = 1;
-    private final static double LOWER_POSITION = 0.04;
-    private final static double JIGGLE_TIME = 0.4; //seconds
+    private final static double RAISE_POSITION = 0.02;
+    private final static double LOWER_POSITION = 0.96;
+    private final static double JIGGLE_TIME = 0.125; //seconds
     private final static double JIGGLE_OFFSET = 0.04;
 
     Mode mode = Mode.RAISE;
@@ -25,7 +25,7 @@ public class Depollinator {
 
     public Depollinator(Servo d) {
         depollinator = new HwServo(d);
-        depollinator.setRange(0.48,0.88);
+        depollinator.setRange(0.53,0.81);
         jiggleTimer = new Timer();
     }
 
@@ -33,21 +33,19 @@ public class Depollinator {
         switch (mode) {
             case LOWER -> depollinator.setPosition(LOWER_POSITION);
             case CONTROL -> depollinator.setPosition(depollinator.getPosition());
-            default -> depollinator.setPosition(RAISE_POSITION);
+            case RAISE -> depollinator.setPosition(RAISE_POSITION);
         }
         jiggle();
     }
 
     public void jiggle() {
-        if (depollinator.getServo().getPosition() <= LOWER_POSITION + JIGGLE_OFFSET)
-            depollinator.setPosition(LOWER_POSITION
-                + jiggleTimer.seconds() % JIGGLE_TIME > JIGGLE_TIME / 2
-                ? JIGGLE_OFFSET : -JIGGLE_OFFSET);
+        if (depollinator.getServo().getPosition() >= LOWER_POSITION + JIGGLE_OFFSET)
+            depollinator.setPosition(LOWER_POSITION + (jiggleTimer.seconds() % JIGGLE_TIME > JIGGLE_TIME / 2? JIGGLE_OFFSET : -JIGGLE_OFFSET));
     }
 
     public void setMode(Mode m) {mode = m;}
-    public Mode getMode() {return mode;}
-    public HwServo getServo() {return depollinator;}
+    public Mode mode() {return mode;}
+    public HwServo servo() {return depollinator;}
 
     public Command cmdRaise;
     public Command cmdLower;

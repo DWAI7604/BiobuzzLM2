@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
 
 import com.pedropathing.utils.Timer;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 
@@ -15,23 +17,26 @@ public class Taker {
     public static double INTAKE_POWER = 1.0;
     public static double OUTTAKE_POWER = -1.0;
     public static double NULLTAKE_POWER = 0.001;
-    public static double MAX_LERP_DURATION = 1.5; //seconds
+    public static double MAX_LERP_DURATION = 0.75; //seconds
 
     HwMotor taker;
     Mode mode = Mode.NULL;
     Timer timer;
 
     double startPower;
+    Mode startMode;
     double lerpTime;
 
     public Taker(DcMotorEx t) {
         taker = new HwMotor(t);
-        taker.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
+        taker.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
+        taker.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        taker.setDirection(DcMotorSimple.Direction.REVERSE);
         timer = new Timer();
     }
 
     public void updateLerp() {
-        startPower = taker.velocityToPower(taker.getFilteredVelocity());
+        startPower = taker.getVelocity();
         timer.reset();
         lerpTime = mode == Mode.IN ? getLerpTimeTo(INTAKE_POWER)
                 : (mode == Mode.OUT ? getLerpTimeTo(OUTTAKE_POWER)
@@ -45,8 +50,6 @@ public class Taker {
     }
 
     public void update() {
-        updateLerp();
-
         switch (mode) {
             case OUT:
                 if (timer.seconds() < lerpTime)
@@ -63,7 +66,15 @@ public class Taker {
                     taker.lerpPower(startPower, NULLTAKE_POWER, lerpTime);
         }
     }
+    public void outtake() {
+        startMode = mode;
+        if (mode != Mode.OUT)
+            setMode(Mode.OUT);
+        else if (taker.getPower() == startPower && timer.seconds() < lerpTime) {
+            setMode(startMode);
+        }
+    }
 
     public Mode getMode() {return mode;}
-    public HwMotor getTaker() {return taker;}
+    public HwMotor getMotor() {return taker;}
 }

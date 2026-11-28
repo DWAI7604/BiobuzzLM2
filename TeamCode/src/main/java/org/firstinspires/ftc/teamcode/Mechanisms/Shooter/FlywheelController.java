@@ -11,13 +11,17 @@ public class FlywheelController {
         HOLD,
         SPINDOWN
     }
+    public enum ControlMode {
+        BUILTIN_CONTROL,
+        CUSTOM_CONTROL
+    }
 
     // PSF
-    public static double GAIN = 0.0006;
-    public static double VELOCITY_FF = 0.00057;
-    public static double SECONDARY_VELOCITY_FF = 0.0008;
+    public static double GAIN = 1.53;
+    public static double VELOCITY_FF = 1.4535;
+    public static double SECONDARY_VELOCITY_FF = 2.04;
     public static double SECONDARY_SWITCH = 2080;
-    public static double STATIC_FF = 0.055;
+    public static double STATIC_FF = 140.15;
 
     // Spinup
     public static double SPINUP_KICK = 1.0;
@@ -39,6 +43,7 @@ public class FlywheelController {
     private double filteredVelocity = 0.0;
     private double error = 0.0;
     private Mode mode = Mode.SPINUP;
+    private ControlMode controlMode = ControlMode.BUILTIN_CONTROL;
 
     public FlywheelController() {
         filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
@@ -98,6 +103,8 @@ public class FlywheelController {
         error = 0.0;
         mode = Mode.SPINUP;
     }
+
+    public void setControlMode(ControlMode m) {controlMode = m;}
 
     public Mode getMode() {
         return mode;

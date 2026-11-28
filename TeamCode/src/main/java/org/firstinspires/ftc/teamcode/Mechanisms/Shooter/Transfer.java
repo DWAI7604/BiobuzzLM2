@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
@@ -14,7 +15,7 @@ public class Transfer {
     }
     HwMotor transfer;
     private static double IDLE_POWER = 0.5;
-    private static double ACTIVE_POWER = 1.0;
+    private static double ACTIVE_POWER = 0.9;
     private static double FLUSH_POWER = -1.0;
     public Command cmdStop;
     public Command cmdIdle;
@@ -23,7 +24,8 @@ public class Transfer {
 
     public Transfer(DcMotorEx t){
         transfer = new HwMotor(t);
-        transfer.setControlMode(HwMotor.ControlMode.RUN_WITH_CONTROL);
+        transfer.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
+        transfer.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
         transfer.setMaxVelocity(2100.0);
     }
 
@@ -33,7 +35,7 @@ public class Transfer {
             case IDLE -> transfer.setPosition(HwMotor.Type.POWER, IDLE_POWER);
             case ACTIVE -> transfer.setPosition(HwMotor.Type.POWER, ACTIVE_POWER);
             case STOPPED -> transfer.deenergise();
-            //case FLUSH -> transfer.setPosition(HwMotor.Type.POWER, FLUSH_POWER);
+            case FLUSH -> transfer.setPosition(HwMotor.Type.POWER, FLUSH_POWER);
         }
     }
     public void setMode(Mode m) {mode = m;}
