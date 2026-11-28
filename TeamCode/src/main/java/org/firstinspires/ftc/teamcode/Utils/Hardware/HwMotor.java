@@ -198,7 +198,7 @@ public class HwMotor {
     public double getVelocity() {return motor.getVelocity();}
     public double getPower() {return motor.getPower();}
     public double getFilteredVelocity() {return filter.state();}
-    public DcMotorEx getMotor() {return motor;}
+    public DcMotorEx motor() {return motor;}
 
     public void reset() {
         filter.reset();

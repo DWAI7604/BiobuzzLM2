@@ -39,11 +39,14 @@ public class Depollinator {
     }
 
     public void jiggle() {
-        if (depollinator.getServo().getPosition() >= LOWER_POSITION + JIGGLE_OFFSET)
+        if (depollinator.servo().getPosition() >= LOWER_POSITION + JIGGLE_OFFSET)
             depollinator.setPosition(LOWER_POSITION + (jiggleTimer.seconds() % JIGGLE_TIME > JIGGLE_TIME / 2? JIGGLE_OFFSET : -JIGGLE_OFFSET));
     }
 
     public void setMode(Mode m) {mode = m;}
+    public void toggle() {
+        setMode(mode == Mode.LOWER ? Mode.RAISE : Mode.LOWER);
+    }
     public Mode mode() {return mode;}
     public HwServo servo() {return depollinator;}
 

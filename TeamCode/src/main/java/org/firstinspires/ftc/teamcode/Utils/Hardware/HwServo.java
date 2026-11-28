@@ -20,5 +20,5 @@ public class HwServo {
     public void increment(int i) {setPosition(getPosition() + (i * INCREMENT));}
     public void setIncrement(double i) {INCREMENT = i;}
     public double getPosition() {return lastPosition;}
-    public Servo getServo() {return servo;}
+    public Servo servo() {return servo;}
 }

@@ -35,8 +35,8 @@ public class FlywheelController {
     public static double REGEN_GAIN = 0.0003;
 
     // Kalman
-    public static double MODEL_COVARIANCE = 2;
-    public static double DATA_COVARIANCE = 0.2;
+    public static double MODEL_COVARIANCE = 6;
+    public static double DATA_COVARIANCE = 2;
 
     KalmanFilter filter;
     private double targetVelocity = 0.0;

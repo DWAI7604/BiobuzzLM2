@@ -70,7 +70,7 @@ public class Turret {
                 .requiring(turret);
     }
 
-    public Servo[] getServos(){return new Servo[] {turretLeft.getServo(),turretRight.getServo()};}
+    public Servo[] getServos(){return new Servo[] {turretLeft.servo(),turretRight.servo()};}
     //Middle Pos is 0.455
     public void setAngle(double a){
         double position = (a - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE);

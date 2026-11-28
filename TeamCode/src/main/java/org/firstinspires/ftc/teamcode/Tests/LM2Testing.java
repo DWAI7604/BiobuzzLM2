@@ -56,12 +56,13 @@ public class LM2Testing {
         turret = new Turret(hardwareMap.get(Servo.class, "turretRight"),
                 hardwareMap.get(Servo.class, "turretLeft"));
         taker = new Taker(hardwareMap.get(DcMotorEx.class, "taker"));
-        /*flywheel = new Flywheel(hardwareMap.get(Motor.class, "flywheelFore"),
-                hardwareMap.get(Motor.class, "flywheelRear"));*/
+        flywheel = new Flywheel(hwMap, tlm);
 
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
         depollinator = new Depollinator(hardwareMap.get(Servo.class, "depollinator"));
         light = new Light(hardwareMap.get(Servo.class, "light"));
+
+        flywheel.setTargetVelocity(2000);
     }
 
     // Drive
@@ -108,17 +109,17 @@ public class LM2Testing {
 
     public void handleBlocker() {
         if (gamepad1.dpadUpWasPressed()) {
-            blocker.getServo().increment(1);
+            blocker.servo().increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
-            blocker.getServo().increment(-1);
+            blocker.servo().increment(-1);
         } else if (gamepad1.xWasPressed()) { //down
-            blocker.getServo().setPosition(0);
+            blocker.servo().setPosition(0);
         } else if (gamepad1.bWasPressed()) { //up
-            blocker.getServo().setPosition(1);
+            blocker.servo().setPosition(1);
         }
 
         telemetry.addLine("--------------- Blocker ---------------");
-        telemetry.addData("Blocker Position: ", blocker.getServo().getPosition());
+        telemetry.addData("Blocker Position: ", blocker.servo().getPosition());
     }
 
     public void turretPosition() {
@@ -179,22 +180,69 @@ public class LM2Testing {
     //shooter
 
     public void shooter() {
-        if (gamepad1.rightBumperWasPressed()) {
-            //flywheel.setPosition(HwMotor.Type.VELOCITY, flywheel.getTargetVelocity() + 10);
-        } else if (gamepad1.leftBumperWasPressed()) {
-            //flywheel.setPosition(HwMotor.Type.VELOCITY, flywheel.getTargetVelocity() - 10);
-        }
+        double p = 0.0;
+        double i = 0.0;
+        double d = 0.0;
+        double f = 0.0;
 
-        if (gamepad1.rightTriggerWasPressed()) {
-            hood.setPosition(hood.getServo().getPosition() + 0.05);
-        } else if (gamepad1.leftTriggerWasPressed()) {
-            hood.setPosition(hood.getServo().getPosition() - 0.05);
+        boolean TUNING_PIDF = false;
+
+        if (gamepad1.startWasPressed()) TUNING_PIDF = !TUNING_PIDF;
+
+        if (!TUNING_PIDF) {
+            if (gamepad1.dpadUpWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() - 10);
+            else if (gamepad1.dpadDownWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() - 10);
+
+            if (gamepad1.dpadRightWasPressed()) hood.servo().increment(1);
+            else if (gamepad1.dpadLeftWasPressed()) hood.servo().increment(-1);
+        } else {
+            if (gamepad1.dpadUpWasPressed()) {
+                p += 0.1;
+                flywheel.setPIDF(p,i,d,f);
+            } else if (gamepad1.dpadDownWasPressed()) {
+                p -= 0.1;
+                flywheel.setPIDF(p,i,d,f);
+            } else if (gamepad1.dpadRightWasPressed()) {
+                f += 0.1;
+                flywheel.setPIDF(p,i,d,f);
+            } else if (gamepad1.dpadLeftWasPressed()) {
+                f -= 0.1;
+                flywheel.setPIDF(p,i,d,f);
+            } else if (gamepad1.rightBumperWasPressed()) {
+                i += 1;
+                flywheel.setPIDF(p,i,d,f);
+            } else if (gamepad1.leftBumperWasPressed()) {
+                i -= 1;
+                flywheel.setPIDF(p,i,d,f);
+            } else if (gamepad1.rightTriggerWasPressed()) {
+                d += 0.1;
+                flywheel.setPIDF(p,i,d,f);
+            } else if (gamepad1.leftTriggerWasPressed()) {
+                d -= 0.1;
+                flywheel.setPIDF(p,i,d,f);
+            }
+        }
+        
+        if (gamepad1.yWasPressed()) blocker.toggle();
+        
+        if (gamepad1.bWasPressed()) transfer.setMode(Transfer.Mode.ACTIVE);
+        else if (gamepad1.aWasPressed()) taker.setMode(Taker.Mode.IN);
+        else if (gamepad1.xWasPressed()) {
+            transfer.setMode(Transfer.Mode.STOPPED);
+            taker.setMode(Taker.Mode.NULL);
+        } else if (gamepad1.backWasPressed()) {
+            transfer.setMode(Transfer.Mode.FLUSH);
+            taker.setMode(Taker.Mode.OUT);
         }
 
         telemetry.addLine("--------------- Shooter ---------------");
-        telemetry.addData("Hood Position: ", hood.getServo().getPosition());
-        //telemetry.addData("Flywheel Velocity: ", flywheel.getVelocity());
-        //telemetry.addData("Hood Position: ", hood.getPosition());
+        telemetry.addData("Hood Position: ", hood.servo().getPosition());
+        telemetry.addData("Target Flywheel Velocity: ", flywheel.getTargetVelocity());
+        telemetry.addData("Filtered Flywheel Velocity: ", flywheel.getFilteredVelocity());
+        telemetry.addData("kP:", p);
+        telemetry.addData("kI:", i);
+        telemetry.addData("kD:", d);
+        telemetry.addData("kF:", f);
     }
 
     public void incrementShooter() {

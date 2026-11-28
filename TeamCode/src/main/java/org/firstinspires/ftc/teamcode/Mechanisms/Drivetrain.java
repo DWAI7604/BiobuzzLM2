@@ -78,8 +78,4 @@ public class Drivetrain{
         driveControl();
         driveTelemetry();
     }
-
-
-
-
 }

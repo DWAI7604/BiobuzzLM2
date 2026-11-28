@@ -29,7 +29,7 @@ public class Hood {
     public void setPosition(double position) {
         hood.setPosition(position);
     }
-    public HwServo getServo() {return hood;}
+    public HwServo servo() {return hood;}
 
     public void idle(){
         hood.setPosition(IDLE_POSITION);

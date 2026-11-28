@@ -96,18 +96,18 @@ public class Shooter {
         cmdStop = Command.build()
                 .setStart(stop)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().motor(), blocker.servo().servo());
         cmdIdle = Command.build()
                 .setStart(idle)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
         cmdActive = Command.build()
                 .setStart(active)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
         cmdShooting = Command.build()
                 .setStart(shoot)
                 .setDone(() -> true)
-                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().getMotor(), hood.getServo().getServo(), turret.getServos()[0], turret.getServos()[1], blocker.getServo().getServo());
+                .requiring(flywheel.getMotors()[0], flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
     }
 }

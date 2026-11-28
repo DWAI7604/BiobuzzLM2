@@ -23,8 +23,11 @@ public class Blocker {
     public void raise(){
         blocker.setPosition(RAISED_POSITION);
     }
+    public void toggle() {
+        blocker.setPosition(blocker.getPosition() == RAISED_POSITION ? LOWERED_POSITION : RAISED_POSITION);
+    }
 
-    public HwServo getServo() {return blocker;}
+    public HwServo servo() {return blocker;}
 
     public void commands(){
         cmdLower = Command.build()
