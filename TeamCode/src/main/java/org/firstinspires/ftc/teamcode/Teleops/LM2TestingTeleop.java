@@ -29,9 +29,9 @@ public class LM2TestingTeleop extends LinearOpMode {
             //test.leftStickTurret();
             //test.taker();
             //test.transfer();
-            test.shooter();
+            //test.shooter();
             //test.depollinator();
-            //test.light();
+            test.light();
             //test.powerTransfer();
 
             telemetry.update();

@@ -312,11 +312,19 @@ public class LM2Testing {
     }
 
     public void light() {
-        double rx = gamepad1.right_stick_x;
-        double ry = gamepad1.right_stick_y;
-        double angle = Math.toDegrees(Math.atan2(rx, ry));
+        if (light.mode() == Light.Mode.JOYSTICK) {
+            double rx = gamepad1.right_stick_x;
+            double ry = gamepad1.right_stick_y;
 
-        double colour = Math.abs(angle) / 180;
-        light.setColour(colour);
+            double angle = Math.toDegrees(Math.atan2(rx, ry));
+            double colour = Math.abs(angle) / 180;
+
+            light.setColour(colour);
+        }
+        if (gamepad1.aWasPressed()) {light.setMode(Light.Mode.JOYSTICK);}
+        else if (gamepad1.bWasPressed()) {light.setMode(Light.Mode.AUTO);}
+        else if (gamepad1.yWasPressed()) {light.setMode(Light.Mode.FULL);}
+        else if (gamepad1.xWasPressed()) {light.setMode(Light.Mode.ENDGAME);}
+        else if (gamepad1.startWasPressed()) {light.setMode(Light.Mode.OFF);}
     }
 }
