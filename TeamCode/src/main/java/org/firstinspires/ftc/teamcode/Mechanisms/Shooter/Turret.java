@@ -73,7 +73,7 @@ public class Turret {
     public Servo[] getServos(){return new Servo[] {turretLeft.servo(),turretRight.servo()};}
     double ANGLE = 180;
     public void setAngle(double a){
-        a+= a + 90 < 180 ? a+90 : degOp(a+90);
+        a = a + 90 < 180 ? a+90 : degOp(a+90);
         //If it is possible to use the extra 60 degrees
         boolean extendable = Math.abs(a) > 120;
         //If the requested position is closer on the current side
