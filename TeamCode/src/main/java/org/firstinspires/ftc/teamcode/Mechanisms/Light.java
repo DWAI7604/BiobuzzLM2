@@ -11,6 +11,7 @@ public class Light {
         AUTO,
         FULL,
         ENDGAME,
+        JOYSTICK,
         OFF
     }
 
@@ -41,12 +42,13 @@ public class Light {
                 else off();
             }
             case AUTO -> setColour((timer.seconds() % RAINBOW_LOOP_TIME) / RAINBOW_LOOP_TIME);
-            default -> off();
+            case OFF -> off();
         }
     }
     public void off() {light.setPosition(0);}
     public void setColour(double c) {light.setPosition(getGobildaPositionToLightPosition(c));}
     public void setMode(Mode m) {mode = m;}
+    public Mode mode() {return mode;}
 
     private double getGobildaPositionToLightPosition(double p) {return (p - MIN) / (MAX - MIN);}
 }
