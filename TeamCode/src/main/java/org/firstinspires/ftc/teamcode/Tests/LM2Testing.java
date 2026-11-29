@@ -144,7 +144,7 @@ public class LM2Testing {
         } else if (gamepad1.bWasPressed()) {
             turret.setPosition(1);
         } else if (gamepad1.aWasPressed()) {
-            turret.setPosition(0.455);
+            turret.setPosition(0.5);
         }
 
         telemetry.addLine("--------------- Turret ---------------");
@@ -302,7 +302,7 @@ public class LM2Testing {
         double angle = Math.toDegrees(Math.atan2(rx, ry));
         if (angle >= 180){
             angle = -360 + angle;
-        };
+        }
         turret.setAngle(angle);
 
         telemetry.addLine("--------------- Turret ---------------");

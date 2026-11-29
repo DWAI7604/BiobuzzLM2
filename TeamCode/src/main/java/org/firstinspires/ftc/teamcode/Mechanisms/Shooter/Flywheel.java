@@ -51,7 +51,7 @@ public class Flywheel{
         flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
 
         flywheel = new Flywheel(flywheelFore, flywheelRear);
-        flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
+        flywheel.setDirections(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheel.reset();
