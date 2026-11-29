@@ -71,10 +71,19 @@ public class Turret {
     }
 
     public Servo[] getServos(){return new Servo[] {turretLeft.servo(),turretRight.servo()};}
-
+    double ANGLE = 180;
     public void setAngle(double a){
-        a = a - 90 < -180 ? 180 - (a + 180) : a - 90;
-        double position = (a - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE);
-        setPosition(position);
+        //The angle that could be used on the other side to reach the same position
+        double degOp = 360*Math.signum(-a) + a;
+        //If it is possible to use the extra 60 degrees
+        boolean extendable = Math.abs(a) > 120;
+        //If the requested position is closer on the current side
+        boolean efficient = Math.abs(a-ANGLE) >  Math.abs(degOp-ANGLE);
+        if (extendable && efficient){
+            setPosition(0.5 + 0.5*(degOp/240));
+        }
+        else {
+            setPosition(a/240);
+        }
     }
 }
