@@ -79,10 +79,12 @@ public class Turret {
         //If the requested position is closer on the current side
         boolean efficient = Math.abs(a-ANGLE) >  Math.abs(degOp(a)-ANGLE);
         if (extendable && efficient){
-
+            setPosition((a - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE));
+            ANGLE = a;
         }
         else {
-
+            setPosition((degOp(a) - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE));
+            ANGLE = degOp(a);
         }
     }
 
