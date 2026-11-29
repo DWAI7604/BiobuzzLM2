@@ -13,7 +13,7 @@ public class Turret {
     Turret turret;
     private double lastPosition = 0.0;
 
-    private final static double MIN = 0.15;
+    private final static double MIN = 0.0;
     private final static double MAX = 1.0;
     public Command cmdIdle;
 
@@ -36,8 +36,8 @@ public class Turret {
         lastPosition = p;
     }
 
-    private final static double MIN_ANGLE = -182;
-    private final static double MAX_ANGLE = 222;
+    private final static double MIN_ANGLE = -240;
+    private final static double MAX_ANGLE = 240;
     private final double RANGE = Math.abs(MIN_ANGLE) + Math.abs(MAX_ANGLE);
 
     public double getPositionToAngle(double p) {return (p - 0.5) * RANGE;}
@@ -71,8 +71,9 @@ public class Turret {
     }
 
     public Servo[] getServos(){return new Servo[] {turretLeft.servo(),turretRight.servo()};}
-    //Middle Pos is 0.455
+
     public void setAngle(double a){
+        a = a - 90 < -180 ? 180 - (a + 180) : a - 90;
         double position = (a - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE);
         setPosition(position);
     }

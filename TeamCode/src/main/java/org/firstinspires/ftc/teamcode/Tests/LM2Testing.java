@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Mechanisms.Light;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Blocker;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
@@ -262,6 +263,7 @@ public class LM2Testing {
         telemetry.addData("kI:", i);
         telemetry.addData("kD:", d);
         telemetry.addData("kF:", f);
+        telemetry.addData("Transfer Amperage: ", transfer.motor().motor().getCurrent(CurrentUnit.AMPS));
     }
 
     public void incrementShooter() {
