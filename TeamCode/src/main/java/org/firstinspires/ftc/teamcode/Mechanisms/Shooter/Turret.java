@@ -13,7 +13,7 @@ public class Turret {
     Turret turret;
     private double lastPosition = 0.0;
 
-    private final static double MIN = 0.09;
+    private final static double MIN = 0.15;
     private final static double MAX = 1.0;
     public Command cmdIdle;
 

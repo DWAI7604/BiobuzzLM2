@@ -70,10 +70,10 @@ public class LM2Testing {
         blocker.servo().setPosition(0.8);
         transfer.setMode(Transfer.Mode.IDLE);
 
-        p = flywheel.getPIDF()[0];
-        i = flywheel.getPIDF()[1];
-        d = flywheel.getPIDF()[2];
-        f = flywheel.getPIDF()[3];
+        p = 0.6;
+        i = 1;
+        d = 0.1;
+        f = 14.4;
     }
 
     // Drive
@@ -147,7 +147,7 @@ public class LM2Testing {
         }
 
         telemetry.addLine("--------------- Turret ---------------");
-        telemetry.addData("Turret Position: ", turret.getPosition());
+        telemetry.addData("Turret Position: ", turret.getServos()[0].getPosition());
         telemetry.addData("Turret Angle", turret.getPositionToAngle(turret.getPosition()));
     }
 
@@ -237,14 +237,14 @@ public class LM2Testing {
         
         if (gamepad1.yWasPressed()) {
             blocker.toggle();
+        }
+        if (gamepad1.bWasPressed()) {
             transfer.toggle();
         }
 
         else if (gamepad1.aWasPressed()) taker.getMotor().setPosition(HwMotor.Type.POWER,1);
-        else if (gamepad1.xWasPressed()) {
-            transfer.setMode(Transfer.Mode.STOPPED);
-            taker.getMotor().deenergise();
-        } else if (gamepad1.backWasPressed()) {
+        else if (gamepad1.xWasPressed()) {taker.getMotor().deenergise();}
+        else if (gamepad1.backWasPressed()) {
             transfer.setMode(Transfer.Mode.FLUSH);
             taker.getMotor().setPosition(HwMotor.Type.POWER, -1);
         }
@@ -270,6 +270,9 @@ public class LM2Testing {
         }
     }
 
+    public void powerTransfer() {
+        transfer.motor().setPosition(HwMotor.Type.POWER,1);
+    }
     public void depollinator() {
 
         if (gamepad1.dpadUpWasPressed()) {
