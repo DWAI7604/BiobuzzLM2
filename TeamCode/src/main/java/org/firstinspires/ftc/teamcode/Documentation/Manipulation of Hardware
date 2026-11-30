@@ -1,3 +1,25 @@
-this will be how we control the motors, servos, sensors, etc.
-we'll talk about best practices we find and how we aim to do it in the future
-ex: not setting the velocity every loop bc of the pid shenanigans
+Hardware Control
+Motors:
+Basic motor control are present in the base DcMotorEx, which is used for all motors as a base. That allows for direct control of the motors, granting the ability to set the following:
+-Power (0-1)
+-Velocity (only if the encoder wire is plugged in and Mode is set to RUN_USING_ENCODER)
+-Encoder Mode (reference the DcMotor documentation for how this works)
+-Zero Power behaviour (turning on/off active braking)
+-Direction
+
+There is an additional class that was created to layer onto DcMotorEx, called HwMotor. This features additional utilities, listed below:
+-Stores current target power/velocity
+-Only sets power/velocity if they given val is different from the current target*
+-Has a built-in Kalman filter for more accurate velocity readings 
+-Multiple modes for different use cases
+    -USE_WITH_CONTROL for the custom Bang-Bang Proportional Feedforward controller (not fully implemented yet)
+    -USE_BUILTIN_CONTROL to utilise the motor's built in PIDF
+     -USE_WITHOUT_CONTROL to only set power without an encoder
+
+*If this is not present, then the built in PIDF will not be able to reach the velocity because it is constantly being reset when the set point changes in this way, it is best to never repeat the same input if possible
+
+These improvements make extending the HwMotor class the optimal method of utilising motors, which is what is done for the Taker and Transfer classes. Create a HwMotor object and implement a DcMotorEx into it. 
+
+motor = new HwMotor(DcMotorEx);
+
+Servos:
