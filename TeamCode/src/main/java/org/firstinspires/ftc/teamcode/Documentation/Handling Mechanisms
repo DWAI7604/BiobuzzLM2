@@ -1,4 +1,16 @@
-about how we combine maths and the manipulation of the hardware in order to do stuff we want
-talks about how a mechanism class is constructed and its purpose
-also covers specifics like how we separate maths and the manipulation of the components
-ex: modular method design and trying to set physical values as little as possible
+Overview:
+Mechanism classes are made for each system on the bot (ex: one for the taker, one for the flywheel, etc.).
+Each one handles the actual setting of position/velocity/power for its respective system, this is NOT
+handled outside of the mechanism class. If an actuator needs to be controlled in a certain way, there should
+be modes within the mechanism in order to do so, that way the Robot class can set modes depending on different
+cases. 
+
+Each mechanism should have a public enumeration with the modes, and likely use a switch() in order to handle
+them. A switch may not be necessary for smaller mechanisms (ex: hood, because it only needs to adjust up and down
+and has no off state). 
+
+The robot class will utilise gamepad controls and maths in order to set modes, these should NOT be handled within
+the mechanism, unless it is logic to control an actuator within a mode. 
+
+Constants are created within each mechanism class, such as the minimum and maximum value of a servo. Inside the initialisation
+of the class, configuration values should be set with those constants and other configs as well.
