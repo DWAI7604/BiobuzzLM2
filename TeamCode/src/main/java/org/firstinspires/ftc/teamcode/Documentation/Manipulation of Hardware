@@ -1,25 +1,63 @@
 Hardware Control
-Motors:
-Basic motor control are present in the base DcMotorEx, which is used for all motors as a base. That allows for direct control of the motors, granting the ability to set the following:
+
+Methodology:
+
+Originally, motors and servos were handled directly inside the main class. This required the creation of extra infrastructure
+to control each actuator individually, and there was risk of inconsistent methodology when doing so. A new set and get method for 
+power/velocity were needed for each component, adding bloat to the code. Now with their own controllers, the code can be much more 
+direct and clear as to what it does. The HwMotor and HwServo classes have been expanded over time, growing over time when new 
+features are needed. Instead of only placing those features in the class where it is immediately needed, by appending the HwMotor 
+or HwServo classes the logic is preserved for future systems which may also re-use that code.
+
+Code:
+
+Motors
+Basic motor control are present in the base DcMotorEx, which is used for all motors as a base.
+That allows for direct control of the motors, granting the ability to set the following:
 -Power (0-1)
 -Velocity (only if the encoder wire is plugged in and Mode is set to RUN_USING_ENCODER)
 -Encoder Mode (reference the DcMotor documentation for how this works)
 -Zero Power behaviour (turning on/off active braking)
 -Direction
+-Current measured power/velocity
 
-There is an additional class that was created to layer onto DcMotorEx, called HwMotor. This features additional utilities, listed below:
+There is an additional class that was created to layer onto DcMotorEx, called HwMotor. 
+This features additional utilities, listed below:
 -Stores current target power/velocity
 -Only sets power/velocity if they given val is different from the current target*
 -Has a built-in Kalman filter for more accurate velocity readings 
 -Multiple modes for different use cases
     -USE_WITH_CONTROL for the custom Bang-Bang Proportional Feedforward controller (not fully implemented yet)
     -USE_BUILTIN_CONTROL to utilise the motor's built in PIDF
-     -USE_WITHOUT_CONTROL to only set power without an encoder
+    -USE_WITHOUT_CONTROL to only set power without an encoder
+-Can convert velocity to power and vice versa using a tuned MAX_VELOCITY value, when doing so the PIDF or
+control can better maintain the target velocity instead of setting direct power (within the method itself)
 
-*If this is not present, then the built in PIDF will not be able to reach the velocity because it is constantly being reset when the set point changes in this way, it is best to never repeat the same input if possible
+*If this is not present, then the built in PIDF will not be able to reach the velocity because it is constantly 
+being reset when the set point changes in this way, it is best to never repeat the same input for this purpose
 
-These improvements make extending the HwMotor class the optimal method of utilising motors, which is what is done for the Taker and Transfer classes. Create a HwMotor object and implement a DcMotorEx into it. 
+These improvements make extending the HwMotor class the optimal method of utilising motors, 
+which is what is done for the Taker and Transfer classes. Create a HwMotor object and implement a DcMotorEx into it. 
 
 motor = new HwMotor(DcMotorEx);
 
-Servos:
+Servos
+Servos also have basic controls within the Servo class, directly controlling the component.
+With it, you can set the following parameters:
+-Position (0-1)
+-Direction
+-Range (to limit the range of the servo within its absolute 0-1 range)
+-Current measured position
+
+The additional class, HwServo, only slightly expands these, but should still be extended for servo usage.
+Its features make control easier, as well as adding additional options for control:
+-Stores current target position
+-Will not attempt to set the same position twice
+-Has an incriment method which moves the servo position by 0.01 in the direction given to it (1 or -1)
+
+Use the same method of implementation for servos:
+
+servo = new HwServo(Servo);
+
+All of the data for the servos and motors can be acessed with a get method, 
+and it is possible to directly access the base Servo or Motor classes by using (component).motor() or .servo().
