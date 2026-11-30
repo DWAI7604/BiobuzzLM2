@@ -326,5 +326,12 @@ public class LM2Testing {
         else if (gamepad1.yWasPressed()) {light.setMode(Light.Mode.FULL);}
         else if (gamepad1.xWasPressed()) {light.setMode(Light.Mode.ENDGAME);}
         else if (gamepad1.startWasPressed()) {light.setMode(Light.Mode.OFF);}
+
+        light.update();
+
+        telemetry.addLine("--------------- Light ---------------");
+        telemetry.addData("Position: ", light.servo().getPosition());
+        telemetry.addData("Scaled Position: ", light.getColour());
+        telemetry.addData("Mode: ", light.mode());
     }
 }

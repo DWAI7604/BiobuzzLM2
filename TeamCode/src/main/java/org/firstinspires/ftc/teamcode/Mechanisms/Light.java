@@ -15,11 +15,15 @@ public class Light {
         OFF
     }
 
-    private final static double FULL_COLOUR = 0.388; //colours using gobilda scale
-    private final static double ENDGAME_COLOUR = 0.277;
-    private final static double MIN = 0.277;
-    private final static double MAX = 0.722;
-    private final static double RAINBOW_LOOP_TIME = 5.0; //seconds
+    double[] colours = {0.278, 0.333, 0.388, 0.444, 0.500, 0.555, 0.611, 0.666, 0.721}; //colours using gobilda scale
+
+    double FULL_COLOUR = 0.1188;
+    double ENDGAME_COLOUR = 0.01;
+    double MIN = colours[0];
+    double MAX = colours[colours.length - 1];
+    double RAINBOW_LOOP_TIME = 7.5; //seconds
+    double ENDGAME_FLASH_TIME = 0.75; //seconds
+
     Mode mode = Mode.OFF;
 
     HwServo light;
@@ -28,27 +32,39 @@ public class Light {
     public Light(Servo s) {
         light = new HwServo(s);
         light.setRange(MIN, MAX);
-        setMode(Mode.OFF);
 
         timer = new Timer();
         timer.reset();
+
+        setMode(Mode.OFF);
     }
 
     public void update() {
         switch (mode) {
-            case FULL -> setColour(FULL_COLOUR);
+            case FULL -> light.setPosition(FULL_COLOUR);
             case ENDGAME -> {
-                if (timer.seconds() % 2 < 1) setColour(ENDGAME_COLOUR);
+                if (timer.seconds() % ENDGAME_FLASH_TIME * 2 < ENDGAME_FLASH_TIME) light.setPosition(ENDGAME_COLOUR);
                 else off();
             }
-            case AUTO -> setColour((timer.seconds() % RAINBOW_LOOP_TIME) / RAINBOW_LOOP_TIME);
+            case AUTO -> {
+                    light.setPosition(timer.seconds() < RAINBOW_LOOP_TIME / 2
+                            ? (timer.seconds() * 2) / RAINBOW_LOOP_TIME : (RAINBOW_LOOP_TIME - timer.seconds()) / timer.seconds());
+                    if (timer.seconds() > RAINBOW_LOOP_TIME) timer.reset();
+            }
             case OFF -> off();
         }
     }
     public void off() {light.setPosition(0);}
     public void setColour(double c) {light.setPosition(getGobildaPositionToLightPosition(c));}
-    public void setMode(Mode m) {mode = m;}
+    public void setMode(Mode m) {
+        mode = m;
+        timer.reset();
+    }
+
+    public double getColour() {return getGobildaPositionToLightPosition(light.getPosition());}
     public Mode mode() {return mode;}
+    public HwServo servo() {return light;}
 
     private double getGobildaPositionToLightPosition(double p) {return (p - MIN) / (MAX - MIN);}
+    private double getLightPositionToGobildaPosition(double p) {return MIN + p * (MAX - MIN);}
 }
