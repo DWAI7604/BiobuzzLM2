@@ -54,6 +54,7 @@ Its features make control easier, as well as adding additional options for contr
 -Stores current target position
 -Will not attempt to set the same position twice
 -Has an incriment method which moves the servo position by 0.01 in the direction given to it (1 or -1)
+-Kalman filter for more accurate position readings (not fully implimented yet)
 
 Use the same method of implementation for servos:
 
