@@ -299,7 +299,7 @@ public class LM2Testing {
     public void leftStickTurret(){
         double rx = gamepad1.right_stick_x;
         double ry = gamepad1.right_stick_y;
-        double angle = Math.toDegrees(Math.atan2(rx, ry));
+        double angle = Math.toDegrees(Math.atan2(ry, rx));
         if (angle >= 180){
             angle = -360 + angle;
         }
@@ -316,7 +316,7 @@ public class LM2Testing {
             double rx = gamepad1.right_stick_x;
             double ry = gamepad1.right_stick_y;
 
-            double angle = Math.toDegrees(Math.atan2(rx, ry));
+            double angle = Math.toDegrees(Math.atan2(ry, rx));
             double colour = Math.abs(angle) / 180;
 
             light.setColour(colour);
