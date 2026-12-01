@@ -1,3 +1,34 @@
-control theory stuff
-mainly about flywheel and pid/pidf stuff
-dw abt this fischer
+Control:
+
+Custom controls are used mainly to handle motors, with a Kalman filter to smooth encoder data
+and PIDFs or BangBang Proportional Feedforward to control the motors using that data. The PIDF
+is built into the motors and tuned manually, the BBPFF is custom and will be tuned at a later
+date. Both the filter and the controller are used on all motors other than in the drivetrain
+for optimal performance.
+
+Kalman Filter:
+A Kalman filter is too complex to explain here, reference this video series:
+https://www.youtube.com/watch?v=HCd-leV8OkU
+
+As for the parameters we use in the filter, the assumed process covariance is 2 because of the
+oscillations and likely inconsistent nature of an object spinning at 4000+ RPM. The measurement
+covariance is 0.2, however this value is incredibly low and will be tuned in the future. An
+expected value may be over 100, as the encoders only output data in increments of 20 ticks per
+second, while the flywheel aims to have an exact value.
+
+In the future, a Kalman might be used to get the current position of the turret in order to determine
+the most efficient direction to rotate it from the current state. This would be an improvement over
+simply taking the current position because the Kalman slightly predicts the future, meaning that
+data will be more accurate nonetheless.
+
+PIDF:
+The PIDF is quite accurate with tuning, achieving results that are likely close to the best that
+is feasible with our capabilities. Mainly this PIDF is used for the flywheel, as the other motors
+do not have one tuned. It matters most for the flywheel due to the precise requirements it has.
+
+BBPFF:
+The BangBang Proportional Feedforward is theoretically the best control that we might be able to
+wield, utilising the best of all three components. BangBang for fast spinup, proportional to correct
+error, and feedforward to correct steady-state error as well as to provide a jumping off point for
+the other components. The only reasonable place this would be needed is the flywheel to give optimal
+tps recovery speeds after shooting a ball.
