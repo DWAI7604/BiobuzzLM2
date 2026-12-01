@@ -1,15 +1,21 @@
-the broad structure of the code and how/why we did it
-i'll say there's generally 3 layers to it:
--low level (motors and servos, handled in manipulation of hardware)
--mid level (the control of those motors and servos, handled in handling mechanisms)
--high level (this, the broad structuring and combination of the other levels)
+Structuring of the Code:
 
-all of this is placeholder, we'll make it look pretty and sound professional once it's ideated
+Overview
+The code is mainly broken into three parts which may be labeled low, mid, and high level.
+    Low level directly handles actuators and physical components. Examples of this are the HwServo
+and HwMotor classes which establish useful controls for their respective actuators.
+    Mid level organises the low level code for each respective system, meaning the logic behind
+each system. Mid level contains modes and methods which are specific to a system, such as a method
+which temporarily reverses the taker, which would not be used for any other system. Examples are
+the taker, turret, and flywheel classes.
+    High level assigns user inputs to each mid level operation, resulting in complete control of
+the bot from two classes. These two classes are the Robot and the Teleop class. The Robot class
+creates the controls for each mechanism within unique methods using the gamepad to set modes from
+the mid level. These methods are then utilised inside of the Teleop, where the main loop happens.
+This separation is for modular design, making the removal of one feature for testing purposes only
+require one line to be commented out.
 
-we'll do an overview of how we have utils, mechanisms, and the final classes which put them together
-also talking about subclasses and such for the mechanisms
-
-we definitely should mention past and future structures
-ex: going from our original (abhorrent) structure of putting controls inside the teleop itself
-to having separate methods and a robot class
-then talking about our future plans of having separate classes and uber-modularity
+Additionally, there are accessory classes such as the Utils class for maths and general purpose
+code. These are imported into the requisite mechanism or robot class.
+There are also test classes, of course for testing. These have barebones control, taking the role
+of a high level class but with much simpler code.
