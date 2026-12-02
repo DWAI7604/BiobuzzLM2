@@ -63,7 +63,6 @@ public class Shooter {
                 break;
 
             case ACTIVE, SHOOTING:
-                Utils.syncPose(follower.pose().x(), follower.pose().y(), follower.pose().heading());
                 Utils.updateAimpoint();
                 flywheel.setTargetVelocity(Utils.getFlywheelTarget());
                 flywheel.setMode(Flywheel.Mode.TRACKING);

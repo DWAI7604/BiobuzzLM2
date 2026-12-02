@@ -12,16 +12,14 @@ import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Drivetrain{
     Follower follower;
-    HardwareMap hardwareMap;
     Gamepad gamepad1;
-    Gamepad gamepad2;
     Telemetry telemetry;
     //Drivetrain constructor
-    public Drivetrain(Follower follower, HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2, Telemetry telemetry){
+    public Drivetrain(Follower follower, Gamepad gamepad1, Telemetry telemetry){
         this.follower = follower;
-        this.hardwareMap = hardwareMap;
+
         this.gamepad1 = gamepad1;
-        this.gamepad2 = gamepad2;
+
         this.telemetry = telemetry;
     }
     public void driveControl() {
@@ -57,9 +55,6 @@ public class Drivetrain{
         }
     }
 
-    public void tuneAimpointControl() {
-        Utils.tuneHivePoint(gamepad2);
-    }
 
     //Drive telemetry
     public void driveTelemetry() {
@@ -76,6 +71,7 @@ public class Drivetrain{
 
     public void loop(){
         driveControl();
+        odometryReset();
         driveTelemetry();
     }
 }
