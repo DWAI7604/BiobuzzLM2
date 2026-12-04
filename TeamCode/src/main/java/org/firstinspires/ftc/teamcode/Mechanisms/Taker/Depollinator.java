@@ -13,7 +13,7 @@ public class Depollinator {
         LOWER,
         CONTROL
     }
-    private final static double RAISE_POSITION = 0.02;
+    private final static double RAISE_POSITION = 0;
     private final static double LOWER_POSITION = 0.96;
     private final static double JIGGLE_TIME = 0.125; //seconds
     private final static double JIGGLE_OFFSET = 0.04;
@@ -25,7 +25,7 @@ public class Depollinator {
 
     public Depollinator(Servo d) {
         depollinator = new HwServo(d);
-        depollinator.setRange(0.53,0.81);
+        depollinator.setRange(0.5,0.78);
         jiggleTimer = new Timer();
     }
 
@@ -39,7 +39,7 @@ public class Depollinator {
     }
 
     public void jiggle() {
-        if (depollinator.servo().getPosition() >= LOWER_POSITION + JIGGLE_OFFSET)
+        if (depollinator.servo().getPosition() >= LOWER_POSITION - JIGGLE_OFFSET)
             depollinator.setPosition(LOWER_POSITION + (jiggleTimer.seconds() % JIGGLE_TIME > JIGGLE_TIME / 2? JIGGLE_OFFSET : -JIGGLE_OFFSET));
     }
 

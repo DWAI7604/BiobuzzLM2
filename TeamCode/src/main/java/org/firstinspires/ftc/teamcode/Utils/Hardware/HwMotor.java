@@ -12,12 +12,14 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import org.firstinspires.ftc.teamcode.Utils.PIDF;
 
 public class HwMotor {
     public enum ControlMode {
         RUN_WITH_CONTROL,
         RUN_WITHOUT_CONTROL,
-        RUN_BUILTIN_CONTROL
+        RUN_BUILTIN_CONTROL,
+        RUN_PIDF_CONTROL
     }
     public enum MotorMode {
         SPINUP,
@@ -59,9 +61,11 @@ public class HwMotor {
 
     private DcMotorEx motor;
     private Timer timer;
+    private PIDF pidf = new PIDF(0, 0, 0, 0);
     boolean LERPING;
 
     private double lastPower = 0;
+    private double lastX = 0;
     private double filteredVelocity = 0.0;
 
     public HwMotor(DcMotorEx m) {
@@ -136,6 +140,11 @@ public class HwMotor {
                         case RUN_WITH_CONTROL:
                             motor.setPower(updateVelocity(powerToVelocity(x)));
                             break;
+                        case RUN_PIDF_CONTROL:
+                            if (lastX != x) {
+                                pidf.setSetPoint(x);
+                            }
+                            setPosition(Type.POWER, pidf.calculate(motor.getPower()));
                         default:
                             motor.setPower(x);
                             break;
@@ -152,15 +161,25 @@ public class HwMotor {
                         case RUN_BUILTIN_CONTROL:
                             motor.setVelocity(x);
                             break;
+                        case RUN_PIDF_CONTROL:
+                            if (lastX != x) {
+                                pidf.setSetPoint(x);
+                            }
+                            setPosition(Type.VELOCITY, pidf.calculate(filteredVelocity));
+                            break;
                         default:
                             motor.setPower(velocityToPower(x));
                             break;
                     }
                     lastPower = velocityToPower(x);
+
                 }
+
         }
+        double lastX = x;
     }
 
+    public PIDF getPIDF() {return pidf;}
     public void lerpPower(double startPower, double endPower, double seconds) {
         if (getPower() != endPower && !LERPING) {
             timer.reset();
@@ -170,7 +189,7 @@ public class HwMotor {
 
         if (LERPING) {
             setPosition(HwMotor.Type.POWER,
-                    lerp(startPower, endPower, timer.seconds() / seconds));
+                lerp(startPower, endPower, timer.seconds() / seconds));
         }
     }
 

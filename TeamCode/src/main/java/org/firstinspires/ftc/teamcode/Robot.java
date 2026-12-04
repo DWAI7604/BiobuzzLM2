@@ -14,7 +14,10 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Light;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
+import org.firstinspires.ftc.teamcode.Tests.LM2Testing;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Robot {
     //Miscellaneous
@@ -41,6 +44,7 @@ public class Robot {
         this.gamepad1 = gamepad1;
         this.gamepad2 = gamepad2;
         this.telemetry = telemetry;
+        follower = Constants.create(hardwareMap);
 
         //Mechanisms
         shooter = new Shooter(follower,hardwareMap,telemetry);
@@ -72,8 +76,9 @@ public class Robot {
     public void loop(){
         drivetrain.loop();
 
-        takerControl();
-        taker.update();
+        //takerControl();
+        //taker.update();
+        taker();
 
         depollinatorControl();
         depollinator.update();
@@ -85,23 +90,29 @@ public class Robot {
         follower.update();
     }
 
-    private void takerControl(){
-        if (gamepad2.bWasPressed()){
-            if (taker.getMode() == Taker.Mode.OUT){
-                taker.setMode(Taker.Mode.IN);
-            } else {
-                taker.setMode(Taker.Mode.OUT);
-            }
+    private void taker() {
+        if (gamepad1.rightBumperWasPressed()) {
+            taker.getMotor().setPosition(HwMotor.Type.POWER, 1);
+        } else if (gamepad1.leftBumperWasPressed()) {
+            taker.getMotor().setPosition(HwMotor.Type.POWER, -1);
+        } else if (gamepad1.xWasPressed()) {
+            taker.getMotor().setPosition(HwMotor.Type.POWER, 0);
         }
+        //taker.update();
+
+        /*telemetry.addLine("--------------- Taker ---------------");
+        telemetry.addData("Taker Velocity: ", taker.getMotor().getVelocity());
+        telemetry.addData("Taker Power:", taker.getMotor().getPower());
+        telemetry.addData("Mode", taker.getMode());
+        telemetry.addData("Start Power", taker.getStartPower());
+        telemetry.addData("Lerp Time", taker.getLerpTime());
+        telemetry.addData("Target Power", taker.getTargetPower());
+        telemetry.addData("Start Mode", taker.getStartMode());*/
     }
 
     private void depollinatorControl() {
         if (gamepad1.yWasPressed()) {
-            if (depollinator.mode() != Depollinator.Mode.RAISE) {
-                depollinator.setMode(Depollinator.Mode.RAISE);
-            } else if (depollinator.mode() != Depollinator.Mode.LOWER) {
-                depollinator.setMode(Depollinator.Mode.LOWER);
-            }
+            depollinator.toggle();
         }
     }
 

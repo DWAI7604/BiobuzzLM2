@@ -25,7 +25,6 @@ public class Flywheel{
     private static double kF;
     double targetVelocity;
     double error;
-    double[] pidf = {kP, kI, kD, kF};
 
     public enum Mode {
         STOPPED,
@@ -39,21 +38,18 @@ public class Flywheel{
     public Flywheel(HwMotor ff, HwMotor fr) {
         flywheelFore = ff;
         flywheelRear = fr;
-
     }
 
-    public Flywheel(HardwareMap hardwareMap, Telemetry tlm) {
-        telemetry = tlm;
-
+    public Flywheel(HardwareMap hardwareMap) {
         flywheelFore = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelFore"));
-        flywheelRear = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelRear"));
-        flywheelFore.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
-        flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
+        flywheelRear = new HwMotor(hardwareMap.get(DcMotorEx.class,"flywheelRear"));
+        flywheelFore.setControlMode(HwMotor.ControlMode.RUN_PIDF_CONTROL);
+        flywheelRear.setControlMode(HwMotor.ControlMode.RUN_PIDF_CONTROL);
 
         flywheel = new Flywheel(flywheelFore, flywheelRear);
-        flywheel.setDirections(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.REVERSE);
+        flywheel.setDirections(DcMotorSimple.Direction.REVERSE, DcMotorSimple.Direction.FORWARD);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
-        flywheel.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.reset();
 
         controller = new FlywheelController();
@@ -65,7 +61,7 @@ public class Flywheel{
             case DEENERGISED -> flywheel.deenergise();
             case OUTTAKE -> setVelocity(OUTTAKE_VELOCITY);
             case IDLE -> setVelocity(IDLE_VELOCITY);
-            case TRACKING -> setVelocity(targetVelocity);
+            case TRACKING -> setVelocity(controller.getPidf().calculate(getFilteredVelocity(), targetVelocity));
         }
         controller.updateFilter(flywheel.getVelocity());
         error = targetVelocity - controller.getFilteredVelocity();
@@ -112,12 +108,8 @@ public class Flywheel{
         kI = i;
         kD = d;
         kF = f;
-        pidf = new double[]{kP, kI, kD, kF};
         
-        PIDFCoefficients pidf = new PIDFCoefficients(kP, kI, kD, kF);
-                
-        flywheelFore.motor().setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,pidf);
-        flywheelRear.motor().setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,pidf);
+        controller.getPidf().setPIDF(kP, kI, kD, kF);
     }
 
     //Gets
@@ -130,16 +122,5 @@ public class Flywheel{
     public boolean atMode(Mode m) {return m == mode;}
     public boolean isStatic() {return mode == Mode.STOPPED || mode == Mode.DEENERGISED;}
     public DcMotorEx[] getMotors(){return new DcMotorEx[] {flywheelFore.motor(),flywheelRear.motor()};}
-    public double[] getPIDF() {return pidf;}
-
-    public void addTelemetry() {
-        telemetry.addLine("--------------- Flywheel ---------------");
-        telemetry.addData("Filtered Velocity: ", getFilteredVelocity());
-        telemetry.addData("Target Velocity ", controller.getTargetVelocity());
-        telemetry.addData("Mode: ", mode);
-        telemetry.addData("PIDF: ", getPIDF());
-        //telemetry.addData("Error: ", controller.getError());
-        //telemetry.addData("Mode: ", controller.getMode());
-    }
 
 }

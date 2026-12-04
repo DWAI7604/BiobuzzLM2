@@ -41,12 +41,10 @@ public class Utils {
 
     //Returns the angle in degrees wrapped between 0 and 360 from the bot to the hive
     public static double getHiveAngle() { //returns angle in degrees
+        updateAimpoint();
         da = Math.toDegrees(Math.atan2(dy,dx));
-        if (hd - da < 180) {
-            return (hd - da);
-        } else {
-            return (-360 + (hd - da));
-        }
+        return (hd - da);
+
     }
     public static double getFlywheelTarget() {
         double[] fCoefficients = {1.0,2.0,3.0}; //placeholders

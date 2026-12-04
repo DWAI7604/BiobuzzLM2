@@ -16,7 +16,7 @@ public class TakerPrototype {
         IN,
         OUT
     }
-    double takerPower;
+
     double targetPower;
     double startPower;
     Mode startMode;
@@ -29,14 +29,13 @@ public class TakerPrototype {
     double NULLTAKE_POWER = -0.0001;
     double OUTTAKE_POWER = -1;
 
-    Gamepad gamepad1;
     HwMotor taker;
 
     Timer timer;
     Mode mode = Mode.NULL;
 
-    public TakerPrototype(HardwareMap hardwareMap, Gamepad gamepad1) {
-        taker = new HwMotor(hardwareMap.get(DcMotorEx.class, "taker"));
+    public TakerPrototype(DcMotorEx t) {
+        taker = new HwMotor(t);
         timer = new Timer();
         timer.reset();
     }

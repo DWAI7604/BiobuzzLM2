@@ -17,14 +17,16 @@ public class Turret {
     private final static double MAX = 1.0;
     public Command cmdIdle;
 
-    public Turret(Servo tr, Servo tl){
-        turretRight = new HwServo(tr);
-        turretLeft = new HwServo(tl);
+    public Turret(HwServo tr, HwServo tl){
+        turretRight = tr;
+        turretLeft = tl;
     }
 
     public Turret(HardwareMap hardwareMap) {
-        turret = new Turret(hardwareMap.get(Servo.class, "turretRight"),
-                hardwareMap.get(Servo.class, "turretLeft"));
+        turretLeft = new HwServo(hardwareMap.get(Servo.class, "turretLeft"));
+        turretRight = new HwServo(hardwareMap.get(Servo.class, "turretRight"));
+
+        turret = new Turret(turretRight, turretLeft);
         turret.setRange(MIN, MAX);
 
         commands();

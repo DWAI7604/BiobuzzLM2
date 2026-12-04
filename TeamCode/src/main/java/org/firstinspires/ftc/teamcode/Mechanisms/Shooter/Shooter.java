@@ -38,7 +38,7 @@ public class Shooter {
 
         transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
-        flywheel = new Flywheel(hardwareMap, tlm);
+        flywheel = new Flywheel(hardwareMap);
         turret = new Turret(hardwareMap);
         blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
         voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
@@ -59,7 +59,7 @@ public class Shooter {
                 transfer.setMode(Transfer.Mode.IDLE);
                 transfer.update();
                 hood.idle();
-                turret.idle();
+                //turret.idle();
                 break;
 
             case ACTIVE, SHOOTING:
@@ -70,7 +70,7 @@ public class Shooter {
                 transfer.setMode(Transfer.Mode.ACTIVE);
                 transfer.update();
                 hood.setPosition(Utils.getHoodTarget());
-                turret.setAngle(Utils.getHiveAngle());
+                //turret.setAngle(Utils.getHiveAngle());
                 break;
         }
         switch (mode) {
