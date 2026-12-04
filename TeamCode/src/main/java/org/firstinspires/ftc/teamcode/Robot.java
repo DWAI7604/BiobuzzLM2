@@ -88,6 +88,9 @@ public class Robot {
 
         telemetry.update();
         follower.update();
+
+        lightControl();
+        light.update();
     }
 
     private void taker() {
@@ -97,6 +100,8 @@ public class Robot {
             taker.getMotor().setPosition(HwMotor.Type.POWER, -1);
         } else if (gamepad1.xWasPressed()) {
             taker.getMotor().setPosition(HwMotor.Type.POWER, 0);
+        } else if (gamepad2.bWasPressed()) {
+            taker.outtake();
         }
         //taker.update();
 
@@ -127,6 +132,15 @@ public class Robot {
             shooter.setMode(Shooter.Mode.SHOOTING);
         }
     }
+
+    public void lightControl() {
+        if (gamepad2.aWasPressed()) {
+            light.setMode(Light.Mode.FULL);
+        } else if (gamepad2.xWasPressed()) {
+            light.setMode(Light.Mode.ENDGAME);
+        }
+    }
+
     public Command cmdStart;
     public Command cmdStop;
     public Command cmdRaiseDepollinator;
