@@ -18,12 +18,10 @@ public class Taker {
 
     double targetPower;
     double startPower;
-    Mode startMode;
     double startTargetPower;
     double startLerpTime;
     double endLerpTime;
-    double MAX_LERP_TIME = 0.75;
-    double OUTTAKE_TIME = 0.0;
+    double OUTTAKE_TIME = 0.75;
     double INTAKE_POWER = 1;
     double NULLTAKE_POWER = -0.0001;
     double OUTTAKE_POWER = -1;
@@ -32,6 +30,7 @@ public class Taker {
 
     Timer timer;
     Mode mode = Mode.NULL;
+    Mode startMode = mode;
 
     public Taker(DcMotorEx t) {
         taker = new HwMotor(t);
@@ -52,10 +51,12 @@ public class Taker {
 
     private void updateLerp(Mode m) {
         startMode = mode;
-        startPower = taker.getPower();
+        startPower = taker.motor().getPower();
+        startTargetPower = getModePower(mode);
+
         setMode(m);
-        targetPower = getModePower(Mode.NULL);
-        startTargetPower = getModePower(startMode);
+
+        targetPower = getModePower(mode);
         startLerpTime = Math.abs(startPower - targetPower) / 2.0;
         endLerpTime = Math.abs(targetPower - startTargetPower) / 2.0;
         timer.reset();
@@ -65,24 +66,25 @@ public class Taker {
         switch (mode) {
             case IN:
                 if (timer.seconds() < startLerpTime)
-                    taker.lerpPower(startPower, targetPower, startLerpTime);
+                    taker.lerpPower(startPower, INTAKE_POWER, startLerpTime);
                 break;
 
             case OUT:
                 if (timer.seconds() < startLerpTime)
-                    taker.lerpPower(startPower, targetPower, startLerpTime);
+                    taker.lerpPower(startPower, OUTTAKE_POWER, startLerpTime);
                 else if (timer.seconds() >= startLerpTime + OUTTAKE_TIME)
-                    taker.lerpPower(targetPower, startTargetPower, endLerpTime);
-                else if (timer.seconds() >= MAX_LERP_TIME + OUTTAKE_TIME)
-                    mode = startMode;
+                    taker.lerpPower(OUTTAKE_POWER, startTargetPower, endLerpTime);
+                if (timer.seconds() >= startLerpTime + endLerpTime + OUTTAKE_TIME)
+                    setMode(startMode);
+                break;
+
+            case NULL:
+                taker.setPosition(HwMotor.Type.POWER, NULLTAKE_POWER);
                 break;
 
             case STOPPED:
                 taker.stop();
                 break;
-
-            default:
-                taker.setPosition(HwMotor.Type.POWER, NULLTAKE_POWER);
         }
     }
 
@@ -91,6 +93,9 @@ public class Taker {
     public void outtake() {updateLerp(Mode.OUT);}
     public double getStartPower() {return startPower;}
     public Mode getStartMode() {return startMode;}
+    public double getStartLerpTime() {return startLerpTime;}
+    public double getEndLerpTime() {return endLerpTime;}
+    public double getStartTargetPower() {return startTargetPower;}
     public double getTargetPower() {return targetPower;}
 
     public Mode getMode() {return mode;}

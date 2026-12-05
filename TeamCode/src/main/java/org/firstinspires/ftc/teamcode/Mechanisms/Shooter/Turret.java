@@ -90,8 +90,9 @@ public class Turret {
             setPosition((a - MIN_ANGLE) / (MAX_ANGLE - MIN_ANGLE));
             ANGLE = a;
         }
-
     }
+
+    public double getAngle() {return ANGLE;}
 
     private double degOp(double a){
         return 360*Math.signum(-a) + a;

@@ -68,7 +68,7 @@ public class LM2Testing {
 
         flywheel.setTargetVelocity(2000);
         flywheel.setMode(Flywheel.Mode.TRACKING);
-        blocker.servo().setPosition(0.8);
+        //blocker.servo().setPosition(0);
         transfer.setMode(Transfer.Mode.IDLE);
         depollinator.setMode(Depollinator.Mode.CONTROL);
 
@@ -78,6 +78,7 @@ public class LM2Testing {
         f = 14.4;
 
         flywheel.setPIDF(p,i,d,f);
+        taker.nulltake();
     }
 
     // Drive
@@ -133,6 +134,8 @@ public class LM2Testing {
             blocker.servo().setPosition(0);
         } else if (gamepad1.bWasPressed()) { //up
             blocker.servo().setPosition(1);
+        } else if (gamepad1.yWasPressed()) {
+            blocker.servo().setPosition(0.5);
         }
 
         telemetry.addLine("--------------- Blocker ---------------");
@@ -203,6 +206,9 @@ public class LM2Testing {
         telemetry.addData("Start Power", taker.getStartPower());
         telemetry.addData("Target Power", taker.getTargetPower());
         telemetry.addData("Start Mode", taker.getStartMode());
+        telemetry.addData("Start Lerp Time", taker.getStartLerpTime());
+        telemetry.addData("End Lerp Time", taker.getEndLerpTime());
+        telemetry.addData("Start Target Power", taker.getStartTargetPower());
     }
 
     //shooter
@@ -326,12 +332,13 @@ public class LM2Testing {
     }
 
     public void autoTurret(){
-        double angle = (Utils.getHiveAngle() + -90)%360;
+        double angle = Utils.getHiveAngle();
         if (angle >= 180){
             angle = -360 + angle;
         }
-        telemetry.addData("Turret angle: ", angle);
-        turret.setAngle(angle);
+        telemetry.addData("Turret angle: ", Utils.getHiveAngle());
+        telemetry.addData("Angle", turret.getAngle());
+        turret.setAngle(-Utils.getHiveAngle());
     }
 
     public void light() {

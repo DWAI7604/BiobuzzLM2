@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Blocker {
-    private final static double MIN = 0.34;
-    private final static double MAX = 0.52;
+    private final static double MIN = 0.65;
+    private final static double MAX = 0.73;
     private final static double RAISED_POSITION = 1.0;
     private final static double LOWERED_POSITION = 0.0;
     private final HwServo blocker;
