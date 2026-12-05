@@ -4,8 +4,6 @@ import com.pedropathing.controllers.filters.KalmanFilter;
 
 import org.firstinspires.ftc.teamcode.Utils.PIDF;
 
-//pretty much copied from revamped line for line
-
 public class FlywheelController {
     public enum Mode {
         SPINUP,
@@ -45,19 +43,22 @@ public class FlywheelController {
     private double targetVelocity = 0.0;
     private double filteredVelocity = 0.0;
     private double error = 0.0;
+
     private Mode mode = Mode.SPINUP;
-    private PIDF pidf = new PIDF(0,0,0,0);
-    private ControlMode controlMode = ControlMode.BUILTIN_CONTROL;
+    private PIDF pidf;
+    private ControlMode controlMode = ControlMode.PIDF_CONTROL;
 
     public FlywheelController() {
+        pidf = new PIDF(0,0,0,0);
         filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
     }
 
-    public void updateFilter(double mv) {
+    public void update(double mv) {
         filter.update(mv);
         filteredVelocity = filter.state();
+        targetVelocity = pidf.calculate(filteredVelocity);
     }
-    public double updateVelocity(double tv) {
+    /*public double updateVelocity(double tv) {
         targetVelocity = tv;
         error = targetVelocity - filteredVelocity;
 
@@ -106,21 +107,15 @@ public class FlywheelController {
         filter.reset();
         error = 0.0;
         mode = Mode.SPINUP;
-    }
+    }*/
 
     public void setControlMode(ControlMode m) {controlMode = m;}
 
-    public Mode getMode() {
-        return mode;
-    }
-    public PIDF getPidf() {return pidf;}
+    public Mode getMode() {return mode;}
+    public PIDF pidf() {return pidf;}
 
-    public double getTargetVelocity() {
-        return targetVelocity;
-    }
+    public double getTargetVelocity() {return targetVelocity;}
 
-    public double getError() {
-        return error;
-    }
+    public double getError() {return error;}
     public double getFilteredVelocity() {return filter.state();}
 }

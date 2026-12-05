@@ -27,7 +27,7 @@ public class PIDF {
     private double prevErrorVal;
 
     private double errorTolerance_p = 0.05;
-    private double errorTolerance_v = Double.POSITIVE_INFINITY;
+    private double errorTolerance_v = 10;
 
     private double lastTimeStamp;
     private double period;

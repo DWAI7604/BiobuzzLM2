@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Flywheel{
 
@@ -53,18 +54,30 @@ public class Flywheel{
         flywheel.reset();
 
         controller = new FlywheelController();
+        controller.setControlMode(FlywheelController.ControlMode.PIDF_CONTROL);
+
+        kP = 0.6;
+        kI = 1;
+        kD = 0.1;
+        kF = 14.4;
+
+        flywheel.setPIDF(kP,kI,kD,kF);
     }
 
     public void update() {
+        controller.update(flywheel.getVelocity());
+        error = targetVelocity - controller.getFilteredVelocity();
+
         switch (mode) {
             case STOPPED -> flywheel.stop();
             case DEENERGISED -> flywheel.deenergise();
             case OUTTAKE -> setVelocity(OUTTAKE_VELOCITY);
             case IDLE -> setVelocity(IDLE_VELOCITY);
-            case TRACKING -> setVelocity(controller.getPidf().calculate(getFilteredVelocity(), targetVelocity));
+            case TRACKING -> {
+                controller.pidf().setSetPoint(Utils.getFlywheelTarget());
+                setVelocity(controller.getTargetVelocity());
+            }
         }
-        controller.updateFilter(flywheel.getVelocity());
-        error = targetVelocity - controller.getFilteredVelocity();
     }
     public void setTargetVelocity(double tv) {targetVelocity = tv;}
 
@@ -109,7 +122,7 @@ public class Flywheel{
         kD = d;
         kF = f;
         
-        controller.getPidf().setPIDF(kP, kI, kD, kF);
+        controller.pidf().setPIDF(kP, kI, kD, kF);
     }
 
     //Gets

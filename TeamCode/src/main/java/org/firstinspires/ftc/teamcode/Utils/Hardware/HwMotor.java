@@ -221,7 +221,5 @@ public class HwMotor {
 
     public void reset() {
         filter.reset();
-        error = 0.0;
-        motorMode = MotorMode.SPINUP;
     }
 }
