@@ -122,7 +122,7 @@ public class Flywheel{
         kD = d;
         kF = f;
         
-        controller.pidf().setPIDF(kP, kI, kD, kF);
+        controller.setPidf(kP,kI,kD,kF);
     }
 
     //Gets

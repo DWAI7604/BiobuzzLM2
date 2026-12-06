@@ -58,7 +58,7 @@ public class FlywheelController {
         filteredVelocity = filter.state();
         targetVelocity = pidf.calculate(filteredVelocity);
     }
-    /*public double updateVelocity(double tv) {
+    public double updateVelocity(double tv) {
         targetVelocity = tv;
         error = targetVelocity - filteredVelocity;
 
@@ -107,12 +107,12 @@ public class FlywheelController {
         filter.reset();
         error = 0.0;
         mode = Mode.SPINUP;
-    }*/
-
+    }
     public void setControlMode(ControlMode m) {controlMode = m;}
 
     public Mode getMode() {return mode;}
     public PIDF pidf() {return pidf;}
+    public void setPidf(double p,double i, double d,double f){pidf.setPIDF(p,i,d,f);}
 
     public double getTargetVelocity() {return targetVelocity;}
 
