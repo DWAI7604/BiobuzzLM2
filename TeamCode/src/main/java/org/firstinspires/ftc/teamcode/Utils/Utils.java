@@ -2,7 +2,10 @@ package org.firstinspires.ftc.teamcode.Utils;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
+
 public class Utils {
+    //Drivetrain -> Shooter variables
     private static double x;
     private static double y;
     private static double heading;
@@ -89,4 +92,7 @@ public class Utils {
         }
 
     }
+
+    //Depollinator Variables
+    public static Depollinator.Mode depollinatorMode = null;
 }
