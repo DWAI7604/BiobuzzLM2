@@ -22,7 +22,7 @@ public class Light {
     double MIN = colours[0];
     double MAX = colours[colours.length - 1];
     double RAINBOW_LOOP_TIME = 7.5; //seconds
-    double ENDGAME_FLASH_TIME = 0.75; //seconds
+    double ENDGAME_FLASH_TIME = 0.35; //seconds
 
     Mode mode = Mode.OFF;
 

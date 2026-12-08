@@ -12,7 +12,7 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import org.firstinspires.ftc.teamcode.Utils.PIDF;
+import com.seattlesolvers.solverslib.controller.PIDFController;
 
 public class HwMotor {
     public enum ControlMode {
@@ -61,7 +61,7 @@ public class HwMotor {
 
     private DcMotorEx motor;
     private Timer timer;
-    private PIDF pidf = new PIDF(0, 0, 0, 0);
+    private PIDFController pidf = new PIDFController(0, 0, 0, 0);
     boolean LERPING;
 
     private double lastPower = 0;
@@ -179,7 +179,7 @@ public class HwMotor {
         double lastX = x;
     }
 
-    public PIDF getPIDF() {return pidf;}
+    public PIDFController getPIDF() {return pidf;}
     public void lerpPower(double startPower, double endPower, double seconds) {
         if (getPower() != endPower && !LERPING) {
             timer.reset();

@@ -15,7 +15,7 @@ public class Transfer {
     }
     HwMotor transfer;
     private static double IDLE_POWER = 0.12;
-    private static double ACTIVE_POWER = 1.0;
+    private static double ACTIVE_POWER = 0.3;
     private static double FLUSH_POWER = -0.9;
     public Command cmdStop;
     public Command cmdIdle;

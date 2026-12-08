@@ -40,10 +40,6 @@ public class LM2Testing {
     Depollinator depollinator;
     Light light;
 
-    double p = 0.0;
-    double i = 0.0;
-    double d = 0.0;
-    double f = 0.0;
     boolean TUNING_PIDF = false;
 
     public Follower follower;
@@ -66,11 +62,12 @@ public class LM2Testing {
         depollinator = new Depollinator(hardwareMap.get(Servo.class, "depollinator"));
         light = new Light(hardwareMap.get(Servo.class, "light"));
 
-        flywheel.setTargetVelocity(2000);
-        flywheel.setMode(Flywheel.Mode.TRACKING);
-        //blocker.servo().setPosition(0);
+        flywheel.setMode(Flywheel.Mode.CONTROL);
+        blocker.lower();
         transfer.setMode(Transfer.Mode.IDLE);
         depollinator.setMode(Depollinator.Mode.CONTROL);
+        flywheel.setTargetVelocity(2010);
+        hood.setPosition(0.58);
 
         taker.nulltake();
     }
@@ -269,11 +266,12 @@ public class LM2Testing {
         telemetry.addData("Hood Position: ", hood.servo().getPosition());
         telemetry.addData("Target Flywheel Velocity: ", flywheel.getTargetVelocity());
         telemetry.addData("Filtered Flywheel Velocity: ", flywheel.getFilteredVelocity());
-        telemetry.addData("kP:", p);
-        telemetry.addData("kI:", i);
-        telemetry.addData("kD:", d);
-        telemetry.addData("kF:", f);
+        telemetry.addData("kP:", 0);
+        telemetry.addData("kI:", 3);
+        telemetry.addData("kD:", 1);
+        telemetry.addData("kF:", 0);
         telemetry.addData("Transfer Amperage: ", transfer.motor().motor().getCurrent(CurrentUnit.AMPS));
+        telemetry.addData("Transfer Active Power", transfer.activePower());
         telemetry.addData("Tuning Accessory Variable", TUNING_PIDF);
     }
 
