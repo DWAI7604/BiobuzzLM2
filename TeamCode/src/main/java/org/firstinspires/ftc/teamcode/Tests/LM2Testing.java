@@ -329,7 +329,7 @@ public class LM2Testing {
         }
         telemetry.addData("Turret angle: ", Utils.getHiveAngle());
         telemetry.addData("Angle", turret.getAngle());
-        turret.setAngle(-Utils.getHiveAngle());
+        turret.setAngle(Utils.getHiveAngle());
     }
 
     public void light() {
