@@ -17,6 +17,8 @@ public class Utils {
     static double da;
     static double ax = 62;
     static double ay = 55;
+    static double vx = 0;
+    static double vy = 0;
 
     public static double p(double n, double d) {return Math.pow(n, d);}
 
@@ -32,6 +34,10 @@ public class Utils {
         Utils.heading = heading;
     }
 
+    public static void syncVel(double vx, double vy){
+        Utils.vx = vx;
+        Utils.vy = vy;
+    }
     //Method override to return the x,y and heading information
     public static double[] syncPose(){
         return new double[] {x,y,heading};
@@ -42,6 +48,15 @@ public class Utils {
         hd = Math.toDegrees(heading);
         dx = ax - x - (Math.cos(Math.toRadians(hd)) * shooterOffset);
         dy = (ay + ((92 - ay) * getHive())) - y - (Math.sin(Math.toRadians(hd)) * shooterOffset);
+        dy += Math.signum(dy) * Math.abs(dx/12); //shifts aimpoint as x grows farther from hive
+    }
+
+    public static void SOTMAimpoint(){
+        double mx = ax + vx;
+        double my = ay + vy;
+        hd = Math.toDegrees(heading);
+        dx = mx - x - (Math.cos(Math.toRadians(hd)) * shooterOffset);
+        dy = (my + ((92 - my) * getHive())) - y - (Math.sin(Math.toRadians(hd)) * shooterOffset);
         dy += Math.signum(dy) * Math.abs(dx/12); //shifts aimpoint as x grows farther from hive
     }
 

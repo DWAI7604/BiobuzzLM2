@@ -4,6 +4,7 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.pedropathing.math.Velocity;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -11,9 +12,13 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Drivetrain{
+    //Passed objects
     Follower follower;
     Gamepad gamepad1;
     Telemetry telemetry;
+
+    //Velocity Follower
+    Velocity vel;
     //Drivetrain constructor
     public Drivetrain(Follower follower, Gamepad gamepad1, Telemetry telemetry){
         this.follower = follower;
@@ -34,10 +39,15 @@ public class Drivetrain{
     }
 
     //Position & Heading tracking
+    private double vx;
+    private double vy;
     private double x;
     private double y;
     private double heading;
     public void positionUpdate(){
+        vel = follower.velocity();
+        vx = vel.vx;
+        vy = vel.vy;
         x = follower.pose().x();
         y = follower.pose().y();
         heading = follower.pose().heading();
