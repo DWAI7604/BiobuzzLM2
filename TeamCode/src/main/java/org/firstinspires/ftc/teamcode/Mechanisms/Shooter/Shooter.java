@@ -48,16 +48,12 @@ public class Shooter {
         switch (mode) {
             case STOPPED:
                 flywheel.setMode(Flywheel.Mode.STOPPED);
-                flywheel.update()
                 transfer.setMode(Transfer.Mode.STOPPED);
-                transfer.update();
                 break;
 
             case IDLE:
                 flywheel.setMode(Flywheel.Mode.IDLE);
-                flywheel.update()
                 transfer.setMode(Transfer.Mode.IDLE);
-                transfer.update();
                 hood.idle();
                 turret.idle();
                 break;
@@ -65,9 +61,7 @@ public class Shooter {
             case ACTIVE, SHOOTING:
                 Utils.updateAimpoint();
                 flywheel.setMode(Flywheel.Mode.TRACKING);
-                flywheel.update()
                 transfer.setMode(Transfer.Mode.ACTIVE);
-                transfer.update();
                 hood.setPosition(Utils.getHoodTarget());
                 turret.setAngle(Utils.getHiveAngle());
                 break;
@@ -76,7 +70,8 @@ public class Shooter {
             case SHOOTING -> blocker.raise();
             default -> blocker.lower();
         }
-
+        flywheel.update();
+        transfer.update();
     }
     public void setMode(Mode m) {mode = m;}
 
