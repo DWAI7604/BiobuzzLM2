@@ -14,8 +14,8 @@ import org.firstinspires.ftc.teamcode.Utils.Utils;
 public class Flywheel{
 
     Flywheel flywheel;
-    HwMotor flywheelFore;
-    HwMotor flywheelRear;
+    public HwMotor flywheelFore;
+    public HwMotor flywheelRear;
     FlywheelController controller;
     Telemetry telemetry;
 
@@ -68,10 +68,10 @@ public class Flywheel{
         switch (mode) {
             case STOPPED -> flywheel.stop();
             case DEENERGISED -> flywheel.deenergise();
-            case OUTTAKE -> setVelocity(OUTTAKE_VELOCITY);
-            case IDLE -> setVelocity(IDLE_VELOCITY);
-            case TRACKING -> setVelocity(Utils.getFlywheelTarget());
-            case CONTROL -> setVelocity(targetVelocity);
+            case OUTTAKE -> flywheel.setVelocity(OUTTAKE_VELOCITY);
+            case IDLE -> flywheel.setVelocity(IDLE_VELOCITY);
+            case TRACKING -> flywheel.setVelocity(Utils.getFlywheelTarget());
+            case CONTROL -> flywheel.setVelocity(targetVelocity);
         }
     }
     public void setTargetVelocity(double tv) {targetVelocity = tv;}
