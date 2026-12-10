@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name="LM2 Things Teleop")
+@TeleOp(name="LM2 Teleop")
 public class Teleop extends OpMode {
     Robot bot;
     Robot LM1Robot;

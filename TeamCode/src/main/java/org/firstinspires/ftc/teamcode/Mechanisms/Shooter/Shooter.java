@@ -36,7 +36,7 @@ public class Shooter {
         follower = fwr;
         telemetry = tlm;
 
-        transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
+        transfer = new Transfer(hardwareMap);
         hood = new Hood(hardwareMap.get(Servo.class, "hood"));
         flywheel = new Flywheel(hardwareMap);
         turret = new Turret(hardwareMap);
@@ -59,7 +59,7 @@ public class Shooter {
                 break;
 
             case ACTIVE, SHOOTING:
-                Utils.updateAimpoint();
+                Utils.SOTMAimpoint();
                 flywheel.setMode(Flywheel.Mode.TRACKING);
                 transfer.setMode(Transfer.Mode.ACTIVE);
                 hood.setPosition(Utils.getHoodTarget());

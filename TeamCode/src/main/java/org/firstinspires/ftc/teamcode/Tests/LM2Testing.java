@@ -53,7 +53,7 @@ public class LM2Testing {
         follower = Constants.create(hardwareMap);
 
         blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
-        transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
+        transfer = new Transfer(hardwareMap);
         turret = new Turret(hardwareMap);
         taker = new Taker(hardwareMap.get(DcMotorEx.class, "taker"));
         flywheel = new Flywheel(hwMap);
@@ -113,6 +113,7 @@ public class LM2Testing {
         telemetry.addData("X ", x);
         telemetry.addData("Y ", y);
         telemetry.addData("Heading", Math.toDegrees(heading));
+        telemetry.addData("Hive distance: ", Utils.getHiveDistance());
     }
 
     public void blocker() {
