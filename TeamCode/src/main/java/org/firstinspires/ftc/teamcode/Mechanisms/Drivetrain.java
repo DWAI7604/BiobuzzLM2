@@ -45,9 +45,9 @@ public class Drivetrain{
     }
 
     //Odometry reset
-    public static double l = 7.75;
-    public static double w = 7.75;
-    public Pose odometryResetPose = new Pose(24 + l,w,0);
+    public static double l = 6.9375;
+    public static double w = 7.3125;
+    public Pose odometryResetPose = new Pose(48-l,72,0);
     public void odometryReset(){
         if (gamepad1.startWasPressed()){
             follower.setPose(odometryResetPose);

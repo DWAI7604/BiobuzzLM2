@@ -47,13 +47,13 @@ public class Shooter {
     public void update() {
         switch (mode) {
             case STOPPED:
-                flywheel.setVelocity(Utils.getFlywheelTarget());
+                flywheel.setMode(Flywheel.Mode.STOPPED);
                 transfer.setMode(Transfer.Mode.STOPPED);
                 transfer.update();
                 break;
 
             case IDLE:
-                flywheel.setVelocity(Utils.getFlywheelTarget());
+                flywheel.setMode(Flywheel.Mode.IDLE);
                 transfer.setMode(Transfer.Mode.IDLE);
                 transfer.update();
                 hood.idle();
@@ -62,7 +62,7 @@ public class Shooter {
 
             case ACTIVE, SHOOTING:
                 Utils.updateAimpoint();
-                flywheel.setVelocity(Utils.getFlywheelTarget());
+                flywheel.setMode(Flywheel.Mode.TRACKING);
                 transfer.setMode(Transfer.Mode.ACTIVE);
                 transfer.update();
                 hood.setPosition(Utils.getHoodTarget());

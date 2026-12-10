@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
 import org.firstinspires.ftc.teamcode.Tests.LM2Testing;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Robot {
@@ -76,9 +77,8 @@ public class Robot {
     public void loop(){
         drivetrain.loop();
 
-        //takerControl();
-        //taker.update();
         taker();
+        taker.update();
 
         depollinatorControl();
         depollinator.update();
@@ -86,24 +86,26 @@ public class Robot {
         shooterControl();
         shooter.update();
 
-        telemetry.update();
-        follower.update();
-
         lightControl();
         light.update();
+
+        telemetry.addData("Calced Target: ", Utils.getFlywheelTarget());
+        telemetry.addData("Distance to Hive (Meters)",Utils.getHiveDistance());
+
+        telemetry.update();
+        follower.update();
     }
 
     private void taker() {
         if (gamepad1.rightBumperWasPressed()) {
-            taker.getMotor().setPosition(HwMotor.Type.POWER, 1);
+            taker.intake();
         } else if (gamepad1.leftBumperWasPressed()) {
-            taker.getMotor().setPosition(HwMotor.Type.POWER, -1);
+            taker.outtake();
         } else if (gamepad1.xWasPressed()) {
-            taker.getMotor().setPosition(HwMotor.Type.POWER, 0);
+            taker.nulltake();
         } else if (gamepad2.bWasPressed()) {
             taker.outtake();
         }
-        //taker.update();
 
         /*telemetry.addLine("--------------- Taker ---------------");
         telemetry.addData("Taker Velocity: ", taker.getMotor().getVelocity());

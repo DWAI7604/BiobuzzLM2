@@ -38,8 +38,8 @@ public class Turret {
         lastPosition = p;
     }
 
-    private final static double MIN_ANGLE = -240;
-    private final static double MAX_ANGLE = 240;
+    private final static double MIN_ANGLE = -230;
+    private final static double MAX_ANGLE = 230;
     private final double RANGE = Math.abs(MIN_ANGLE) + Math.abs(MAX_ANGLE);
 
     public double getPositionToAngle(double p) {return (p - 0.5) * RANGE;}
@@ -75,8 +75,9 @@ public class Turret {
     public Servo[] getServos(){return new Servo[] {turretLeft.servo(),turretRight.servo()};}
     double ANGLE = 180;
     public void setAngle(double a){
-        //If it is possible to use the extra 60 degrees
-        boolean extendable = Math.abs(a) > 120;
+        a = -a;
+        //If it is possible to use the extra 50 degrees
+        boolean extendable = Math.abs(a) > (RANGE - 360) / 2;
         //If the requested position is closer on the current side
         double diffNorm = Math.abs(a-ANGLE);
         double diffOpp = Math.abs(degOp(a)-ANGLE);

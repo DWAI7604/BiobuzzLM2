@@ -314,7 +314,7 @@ public class LM2Testing {
         if (angle >= 180){
             angle = -360 + angle;
         }
-        turret.setAngle(-angle);
+        turret.setAngle(angle);
 
         telemetry.addLine("--------------- Turret ---------------");
         telemetry.addData("Turret Position: ", turret.getPosition());

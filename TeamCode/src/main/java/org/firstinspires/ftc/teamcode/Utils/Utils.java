@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Utils;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
+import org.opencv.core.Mat;
 
 public class Utils {
     //Drivetrain -> Shooter variables
@@ -16,6 +17,8 @@ public class Utils {
     static double da;
     static double ax = 62;
     static double ay = 55;
+
+    public static double p(double n, double d) {return Math.pow(n, d);}
 
     //Returns the current closest alliance specific Hive
     public static int getHive() {
@@ -45,36 +48,41 @@ public class Utils {
     //Returns the angle in degrees wrapped between 0 and 360 from the bot to the hive
     public static double getHiveAngle() { //returns angle in degrees
         updateAimpoint();
-        da = Math.toDegrees(Math.atan2(dy,dx));
+        da = (Math.toDegrees(Math.atan2(dy,dx)) + 90)%360;
         return (hd - da);
 
     }
     public static double getFlywheelTarget() {
-        double[] fCoefficients = {1.0,2.0,3.0}; //placeholders
+        /*double[] fCoefficients = {(-0.002271),(0.4044),(26.4),(751.3),(-5896)}; //placeholders
         int fDegree = fCoefficients.length; //degree of polynomial fit
 
         double targetVelocity = 0.0;
         for (int i = 0; i < fDegree; i++) {
-            targetVelocity += fCoefficients[i] * Math.pow(getHiveDistance(),(i + 1));
+            targetVelocity += fCoefficients[fCoefficients.length - 1 -i] * Math.pow(x,(i + 1));
         }
-        return targetVelocity;
+        return targetVelocity;*/
+        double x = getHiveDistance();
+        return (-5456 * p(x,4)) + (2.467 * p(10,4) * p(x,3)) + (-4.092 * p(10, 4) * p(x, 2)) + ((2.958 * p(10, 4) * x) + (-5896));
     }
 
-
     public static double getHoodTarget() {
-        double[] hCoefficients = {1.0,2.0,3.0};
+        /*double[] hCoefficients = {(-3.237 * Math.pow(10,-6)),(0.0005158),(-0.02972),(0.7209),(-5.247)};
         int hDegree = hCoefficients.length;
+
 
         double targetPosition = 0.0;
         for (int i = 0; i < hDegree; i++) {
-            targetPosition += hCoefficients[i] * Math.pow(getHiveDistance(),(i + 1));
+            targetPosition += hCoefficients[hCoefficients.length - i - 1] * Math.pow(x,(i + 1));
         }
-        return targetPosition;
+        return targetPosition;*/
+        double x = getHiveDistance();
+        return ((-7.776 * p(x,4)) + (31.48 * p(x, 3)) + (-46.06 * p(x, 2)) + (28.38 * x) + (-5.247)) < 0 ?
+                0 : ((-7.776 * p(x,4)) + (31.48 * p(x, 3)) + (-46.06 * p(x, 2)) + (28.38 * x) + (-5.247));
     }
 
     //Returns the absolute distance from the bot to hive, as the hypotenuse of a triangle with legs dx and dy
     public static double getHiveDistance() { //returns distance in metres
-        return Math.hypot(dy, dx) / 39.37;
+        return Math.hypot(dy, dx) * 0.0254;
     }
 
     public static void tuneHivePoint(Gamepad gamepad2){

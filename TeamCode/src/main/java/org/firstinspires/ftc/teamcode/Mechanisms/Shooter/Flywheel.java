@@ -18,7 +18,6 @@ public class Flywheel{
     HwMotor flywheelRear;
     FlywheelController controller;
     Telemetry telemetry;
-    VoltageSensor voltageSensor;
 
     private final static double OUTTAKE_VELOCITY = 1000.0;
     private final static double IDLE_VELOCITY = 2080;
@@ -52,8 +51,6 @@ public class Flywheel{
         flywheelRear = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelRear"));
         flywheelFore.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
         flywheelRear.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
-
-        voltageSensor = (hardwareMap.get(VoltageSensor.class, "Control Hub"));
 
         flywheel = new Flywheel(flywheelFore, flywheelRear);
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
@@ -111,12 +108,8 @@ public class Flywheel{
     }
 
     public void setVelocity(double v) {
-        double nominal = 12;
-        double current = voltageSensor.getVoltage();
-        double correction = nominal / current;
-        double adjustedVelocity = v * correction;
-        flywheelFore.setPosition(HwMotor.Type.VELOCITY, adjustedVelocity);
-        flywheelRear.setPosition(HwMotor.Type.VELOCITY, adjustedVelocity);
+        flywheelFore.setPosition(HwMotor.Type.VELOCITY, v);
+        flywheelRear.setPosition(HwMotor.Type.VELOCITY, v);
     }
     public void setPIDF(double p, double i, double d, double f) {
         kP = p;
@@ -149,6 +142,7 @@ public class Flywheel{
         telemetry.addData("Target Velocity ", controller.getTargetVelocity());
         telemetry.addData("Mode: ", mode);
         telemetry.addData("PIDF: ", getPIDF());
+
         //telemetry.addData("Error: ", controller.getError());
         //telemetry.addData("Mode: ", controller.getMode());
     }
