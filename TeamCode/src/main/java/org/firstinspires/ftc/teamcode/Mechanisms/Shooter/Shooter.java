@@ -59,7 +59,7 @@ public class Shooter {
                 break;
 
             case ACTIVE, SHOOTING:
-                Utils.SOTMAimpoint();
+                Utils.updateAimpoint();
                 flywheel.setMode(Flywheel.Mode.TRACKING);
                 transfer.setMode(Transfer.Mode.ACTIVE);
                 hood.setPosition(Utils.getHoodTarget());

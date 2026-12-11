@@ -15,12 +15,12 @@ public class Utils {
     static double dx;
     static double dy;
     static double da;
-    static double ax = 5;
-    static double ay = 55;
+    static double ax = 57;
+    static double ay = 56;
     static double vx = 0;
     static double vy = 0;
 
-    public static double e(double d) {return Math.pow(10, d);}
+    public static double d(double d) {return Math.pow((getHiveDistance() * 0.0254), d);}
 
     //Returns the current closest alliance specific Hive
     public static int getHive() {
@@ -46,9 +46,8 @@ public class Utils {
     //Updates the hive distance and angle measurements within Utils
     public static void updateAimpoint() {
         hd = Math.toDegrees(heading);
-        dx = ax - x - (Math.cos(Math.toRadians(hd)) * shooterOffset);
-        dy = (ay + ((92 - ay) * getHive())) - y - (Math.sin(Math.toRadians(hd)) * shooterOffset);
-        dy += Math.signum(dy) * Math.abs(dx/12); //shifts aimpoint as x grows farther from hive
+        dx = ax - x;
+        dy = y < 72 ? ay - y : ay - (144 - y);
     }
 
     public static void SOTMAimpoint(){
@@ -62,7 +61,7 @@ public class Utils {
 
     //Returns the angle in degrees wrapped between 0 and 360 from the bot to the hive
     public static double getHiveAngle() { //returns angle in degrees
-        SOTMAimpoint();
+        updateAimpoint();
         da = (Math.toDegrees(Math.atan2(dy,dx)) + 90)%360;
         return (hd - da);
     }
@@ -71,43 +70,11 @@ public class Utils {
         return Math.hypot(dy, dx);
     }
     public static double getFlywheelTarget() {
-        double[] fCoefficients = {
-                (3.08 * e(6)),(-4.014 * e(7)),(2.348 * e(8)),
-                (-8.14 * e(8)),(1.857 * e(9)),(-2.928 * e(9)),
-                (3.253 * e(9)),(-2.548 * e(9)),(1.379 * e(9)),
-                (-4.916 * e(8)), (1.044 * e(8)),(-1.02 * e(7)),
-                (7.287 * e(4))
-        };
-        int fDegree = fCoefficients.length; //degree of polynomial fit
-        double d = getHiveDistance();
-        double targetVelocity = 0.0;
-        for (int i = 0; i < fDegree; i++) {
-            targetVelocity += fCoefficients[fCoefficients.length - 1 -i] * Math.pow(d,(i + 1));
-        }
-        return targetVelocity;
-        //double x = getHiveDistance();
-        //return (-5456 * e(x,4)) + (2.467 * e(4) * e(x,3)) + (-4.092 * e( 4) * e(x, 2)) + ((2.958 * e( 4) * x) + (-5896));
+        return ((-343.2 * d(4)) + (1413 * d(3)) + (-1887 * d(2)) + (1073 * d(1)) + 1735);
     }
 
     public static double getHoodTarget() {
-        double d = getHiveDistance();
-        double[] hCoefficients = {
-                (-3.195 * e(4)),(4.551 * e(5)),(-2.94 * e(6)),
-                (1.139 * e(7)),(-2.947 * e(7)),(5.361 * e(7)),
-                (-7.03 * e(7)),(6.694 * e(7)),(-4.591 * e(7)),
-                (2.211 * e(7)),(-7.099 * e(6)),(1.363 * e(6)),
-                (-1.184 * e(5))
-        };
-        int hDegree = hCoefficients.length;
-
-
-        double targetPosition = 0.0;
-        for (int i = 0; i < hDegree; i++) {
-            targetPosition += hCoefficients[hCoefficients.length - i - 1] * Math.pow(d,(i + 1));
-        }
-        return targetPosition;
-        //double x = getHiveDistance();
-        //return ((-7.776 * e(x,4)) + (31.48 * e(x, 3)) + (-46.06 * e(x, 2)) + (28.38 * x) + (-5.247)) < 0 ?0 : ((-7.776 * e(x,4)) + (31.48 * e(x, 3)) + (-46.06 * e(x, 2)) + (28.38 * x) + (-5.247));
+        return ((0.5177 * d(4)) + (-2.251 * d(3)) + (3.635 * d(2)) + (-3.107 * d(1)) + 2.007);
     }
 
     public static void tuneHivePoint(Gamepad gamepad2){
