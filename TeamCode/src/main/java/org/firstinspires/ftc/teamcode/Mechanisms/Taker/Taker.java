@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
 
+import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -100,4 +101,27 @@ public class Taker {
 
     public Mode getMode() {return mode;}
     public HwMotor getMotor() {return taker;}
+
+    public Command cmdIntake;
+    public Command cmdOuttake;
+    public Command cmdNulltake;
+    public Command cmdStop;
+    private void commands(){
+        cmdIntake = Command.build()
+                .setStart(this::intake)
+                .setDone(() -> true)
+                .requiring(taker.motor());
+        cmdOuttake = Command.build()
+                .setStart(this::outtake)
+                .setDone(() -> true)
+                .requiring(taker.motor());
+        cmdNulltake = Command.build()
+                .setStart(this::intake)
+                .setDone(() -> true)
+                .requiring(taker.motor());
+        cmdStop = Command.build()
+                .setStart(taker::stop)
+                .setDone(() -> true)
+                .requiring(taker.motor());
+    }
 }

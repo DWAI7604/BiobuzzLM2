@@ -1,4 +1,4 @@
-/*package org.firstinspires.ftc.teamcode.Autos;
+package org.firstinspires.ftc.teamcode.Autos;
 
 import com.pedropathing.api.Paths;
 
@@ -32,9 +32,6 @@ public class ParkAndShoot extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 bot.cmdStart,
-                bot.cmdBlockerDown,
-                waitMs(250),
-                bot.cmdIdleShooter,
                 bot.cmdIntake,
                 waitMs(100),
                 bot.cmdShoot,
@@ -57,9 +54,8 @@ public class ParkAndShoot extends LinearOpMode {
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
-            bot.positionUpdate();
-            bot.updateAimpoint();
-            f.update();
+            bot.autoLoop();
+
             Scheduler.execute();
 
             telemetry.addData("x", f.pose().x());
@@ -71,7 +67,7 @@ public class ParkAndShoot extends LinearOpMode {
                 telemetry.addData("Path number", f.pathIndex());
             }
 
-            telemetry.update();
+
         }
         bot.stop();
     }
@@ -80,4 +76,3 @@ public class ParkAndShoot extends LinearOpMode {
         return Paths.line(start, startBase).constant(startBase);
     }
 }
-*/

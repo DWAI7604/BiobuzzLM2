@@ -1,4 +1,4 @@
-/*package org.firstinspires.ftc.teamcode.Autos;
+package org.firstinspires.ftc.teamcode.Autos;
 
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
@@ -55,9 +55,7 @@ public class SingleGarden extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 bot.cmdStart,
-                bot.cmdBlockerDown,
-                waitMs(250),
-                bot.cmdIdleShooter,
+                waitMs(500),
                 bot.cmdIntake,
                 waitMs(100),
                 bot.cmdShoot,
@@ -85,9 +83,7 @@ public class SingleGarden extends LinearOpMode {
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
-            bot.positionUpdate();
-            bot.updateAimpoint();
-            f.update();
+            bot.autoLoop();
             Scheduler.execute();
 
             telemetry.addData("x", f.pose().x());
@@ -99,7 +95,6 @@ public class SingleGarden extends LinearOpMode {
                 telemetry.addData("Path number", f.pathIndex());
             }
 
-            telemetry.update();
         }
         bot.stop();
     }
@@ -120,4 +115,3 @@ public class SingleGarden extends LinearOpMode {
         return Paths.curve(hive1Push, pushBaseControl1, pushBaseControl2, pushBase).heading(Interpolator.piecewise().until(0.0794, Interpolator.constant(pushBaseSegment1Heading)).until(0.7694, Interpolator.linear(pushBaseSegment2Start, pushBaseSegment2End)).until(1, Interpolator.constant(pushBaseSegment3Heading)));
     }
 }
-*/

@@ -1,4 +1,4 @@
-/*package org.firstinspires.ftc.teamcode.Autos;
+package org.firstinspires.ftc.teamcode.Autos;
 
 import com.pedropathing.api.Paths;
 
@@ -67,9 +67,6 @@ public class DoubleGarden13 extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 bot.cmdStart,
-                bot.cmdBlockerDown,
-                waitMs(250),
-                bot.cmdIdleShooter,
                 bot.cmdIntake,
                 waitMs(100),
                 bot.cmdShoot,
@@ -77,20 +74,19 @@ public class DoubleGarden13 extends LinearOpMode {
                 bot.cmdNulltake,
                 deadline(waitMs(5000),follow(f, gardenPush())),
                 follow(f, pushHive2()),
-                bot.cmdDepollinatorDown,
-                bot.cmdIntake,
+                bot.cmdLowerDepollinator,
                 bot.cmdShoot,
                 deadline(waitMs(3000),follow(f, hive2Flower2())),
                 bot.cmdShoot,
                 bot.cmdNulltake,
                 parallel(
                         deadline(waitMs(6000),follow(f, flower2Flower1())),
-                        sequential(waitMs(250), bot.cmdDepollinatorUp),
-                        sequential(waitMs(1000), bot.cmdDepollinatorDown),
+                        sequential(waitMs(250), bot.cmdRaiseDepollinator),
+                        sequential(waitMs(1000), bot.cmdLowerDepollinator),
                         sequential(waitMs(1250), bot.cmdIntake)),
                 parallel(
                         follow(f, flower1Hive2()),
-                        sequential(waitMs(250), bot.cmdDepollinatorUp)),
+                        sequential(waitMs(250), bot.cmdRaiseDepollinator)),
                 bot.cmdShoot,
                 bot.cmdStop,
                 follow(f, hive2Base())
@@ -111,9 +107,8 @@ public class DoubleGarden13 extends LinearOpMode {
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
-            bot.positionUpdate();
-            bot.updateAimpoint();
-            f.update();
+            bot.autoLoop();
+
             Scheduler.execute();
 
             telemetry.addData("x", f.pose().x());
@@ -125,7 +120,6 @@ public class DoubleGarden13 extends LinearOpMode {
                 telemetry.addData("Path number", f.pathIndex());
             }
 
-            telemetry.update();
         }
         bot.stop();
     }
@@ -158,4 +152,3 @@ public class DoubleGarden13 extends LinearOpMode {
         return Paths.curve(flower1Hive2, hive2BaseControl1, hive2Base).heading(Interpolator.piecewise().until(0.707, Interpolator.linear(hive2BaseSegment1Start, hive2BaseSegment1End)).until(1, Interpolator.constant(hive2BaseSegment2Heading)));
     }
 }
-*/

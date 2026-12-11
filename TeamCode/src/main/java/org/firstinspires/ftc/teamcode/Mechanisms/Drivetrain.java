@@ -52,6 +52,7 @@ public class Drivetrain{
         y = follower.pose().y();
         heading = follower.pose().heading();
         Utils.syncPose(x,y,heading);
+        Utils.syncVel(vx,vy);
     }
 
     //Odometry reset

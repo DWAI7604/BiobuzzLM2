@@ -1,7 +1,12 @@
 package org.firstinspires.ftc.teamcode;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -73,6 +78,21 @@ public class Robot {
         follower.update();
     }
 
+    public void autoStart(){
+        runtime.reset();
+
+        depollinator.setMode(Depollinator.Mode.RAISE);
+        depollinator.update();
+
+        taker.setMode(Taker.Mode.IN);
+        taker.update();
+
+        shooter.setMode(Shooter.Mode.IDLE);
+        shooter.update();
+
+        follower.update();
+    }
+
     public void stop(){
         depollinator.setMode(Depollinator.Mode.RAISE);
         depollinator.update();
@@ -87,6 +107,7 @@ public class Robot {
         OpModeStorage.autonomousEndPose = follower.pose();
         follower.update();
     }
+
 
     public void loop(){
         drivetrain.loop();
@@ -110,6 +131,23 @@ public class Robot {
         follower.update();
     }
 
+    public void autoLoop(){
+        drivetrain.positionUpdate();
+
+        taker.update();
+
+        depollinator.update();
+
+        shooter.update();
+
+        light.update();
+
+        telemetry.addData("Calced Target: ", Utils.getFlywheelTarget());
+        telemetry.addData("Distance to Hive (Meters)",Utils.getHiveDistance());
+
+        telemetry.update();
+        follower.update();
+    }
     private void taker() {
         if (gamepad1.rightBumperWasPressed()) {
             taker.intake();
@@ -161,8 +199,41 @@ public class Robot {
     public Command cmdStop;
     public Command cmdRaiseDepollinator;
     public Command cmdLowerDepollinator;
+    public Command cmdShoot;
+    public Command cmdIntake;
+    public Command cmdOuttake;
+    public Command cmdNulltake;
 
     public void commands(){
+        cmdStart = parallel(
+                shooter.cmdIdle,
+                taker.cmdNulltake,
+                depollinator.cmdRaise
+                );
+
+        cmdStop = parallel(
+                shooter.cmdStop,
+                taker.cmdStop,
+                depollinator.cmdRaise
+        );
+
+        cmdRaiseDepollinator = depollinator.cmdRaise;
+
+        cmdLowerDepollinator = depollinator.cmdLower;
+
+        cmdShoot = sequential(
+                shooter.cmdActive,
+                waitMs(500),
+                shooter.cmdShooting,
+                waitMs(500),
+                shooter.cmdIdle
+        );
+
+        cmdIntake = taker.cmdIntake;
+
+        cmdOuttake = taker.cmdOuttake;
+
+        cmdNulltake = taker.cmdNulltake;
 
     }
 }
