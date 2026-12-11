@@ -47,7 +47,7 @@ public class Utils {
     public static void updateAimpoint() {
         hd = Math.toDegrees(heading);
         dx = ax - x;
-        dy = y < 72 ? ay - y : ay - (144 - y);
+        dy = y < 72 ? ay - y : -(ay - (144 - y));
     }
 
     public static void SOTMAimpoint(){
