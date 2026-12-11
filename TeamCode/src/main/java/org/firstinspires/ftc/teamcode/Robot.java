@@ -62,16 +62,30 @@ public class Robot {
         runtime.reset();
 
         depollinator.setMode(Depollinator.Mode.RAISE);
+        depollinator.update();
+
         taker.setMode(Taker.Mode.IN);
+        taker.update();
+
         shooter.setMode(Shooter.Mode.IDLE);
+        shooter.update();
+
+        follower.update();
     }
 
     public void stop(){
         depollinator.setMode(Depollinator.Mode.RAISE);
+        depollinator.update();
+
         shooter.setMode(Shooter.Mode.IDLE);
+        shooter.update();
+
         taker.setMode(Taker.Mode.NULL);
+        taker.update();
+
         follower.hold(follower.pose());
         OpModeStorage.autonomousEndPose = follower.pose();
+        follower.update();
     }
 
     public void loop(){
