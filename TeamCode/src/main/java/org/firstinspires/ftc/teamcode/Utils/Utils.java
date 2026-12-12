@@ -15,7 +15,7 @@ public class Utils {
     static double dx;
     static double dy;
     static double da;
-    static double ax = 57;
+    static double ax = 60;
     static double ay = 56;
     static double vx = 0;
     static double vy = 0;
