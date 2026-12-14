@@ -149,11 +149,11 @@ public class Robot {
         follower.update();
     }
     private void taker() {
-        if (gamepad1.rightBumperWasPressed()) {
+        if (gamepad2.rightBumperWasPressed()) {
             taker.intake();
-        } else if (gamepad1.leftBumperWasPressed()) {
+        } else if (gamepad2.leftBumperWasPressed()) {
             taker.outtake();
-        } else if (gamepad1.xWasPressed()) {
+        } else if (gamepad2.xWasPressed()) {
             taker.nulltake();
         } else if (gamepad2.bWasPressed()) {
             taker.outtake();

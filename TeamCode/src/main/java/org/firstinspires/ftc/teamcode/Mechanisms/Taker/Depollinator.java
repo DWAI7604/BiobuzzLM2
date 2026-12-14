@@ -60,11 +60,11 @@ public class Depollinator {
                 .setStart(raise)
                 .setExecute(this::update)
                 .setDone(() -> true)
-                .requiring(depollinator);
+                .requiring(depollinator.servo());
         cmdLower = Command.build()
                 .setStart(lower)
                 .setExecute(this::update)
                 .setDone(() -> true)
-                .requiring(depollinator);
+                .requiring(depollinator.servo());
     }
 }
