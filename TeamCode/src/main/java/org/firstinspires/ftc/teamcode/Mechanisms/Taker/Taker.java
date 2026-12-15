@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -7,6 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 
 public class Taker {
@@ -107,21 +110,9 @@ public class Taker {
     public Command cmdNulltake;
     public Command cmdStop;
     private void commands(){
-        cmdIntake = Command.build()
-                .setStart(this::intake)
-                .setDone(() -> true)
-                .requiring(taker.motor());
-        cmdOuttake = Command.build()
-                .setStart(this::outtake)
-                .setDone(() -> true)
-                .requiring(taker.motor());
-        cmdNulltake = Command.build()
-                .setStart(this::intake)
-                .setDone(() -> true)
-                .requiring(taker.motor());
-        cmdStop = Command.build()
-                .setStart(taker::stop)
-                .setDone(() -> true)
-                .requiring(taker.motor());
+        cmdIntake = instant(() -> setMode(Mode.IN));
+        cmdOuttake = instant(() -> setMode(Mode.OUT));
+        cmdNulltake = instant(() -> setMode(Mode.NULL));
+        cmdStop = instant(() -> setMode(Mode.STOPPED));
     }
 }

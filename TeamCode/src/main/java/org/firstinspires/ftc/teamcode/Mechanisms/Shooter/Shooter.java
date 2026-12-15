@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.pedropathing.ivy.Command;
 
 import com.pedropathing.follower.Follower;
@@ -102,24 +104,27 @@ public class Shooter {
     public Command cmdShooting;
 
     public void Commands() {
-        cmdStop = Command.build()
+        cmdStop = instant(() -> setMode(Mode.STOPPED));
+                /*Command.build()
                 .setStart(()-> setMode(Mode.STOPPED))
                 .setDone(() -> true)
-                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), blocker.servo().servo());
-        cmdIdle = Command.build()
+                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), blocker.servo().servo());*/
+        cmdIdle = instant(() -> setMode(Mode.IDLE));
+                /*Command.build()
                 .setStart(()-> setMode(Mode.IDLE))
                 .setDone(() -> true)
                 .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1],
-                        transfer.motor().motor(), hood.servo().servo(),
+                        transfer.motor().motor(),
+                        hood.servo().servo(),
                         turret.getServos()[0], turret.getServos()[1],
-                        blocker.servo().servo());
-        cmdActive = Command.build()
+                        blocker.servo().servo());*/
+        cmdActive = instant(() -> setMode(Mode.ACTIVE));/*Command.build()
                 .setStart(()-> setMode(Mode.ACTIVE))
                 .setDone(() -> true)
-                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
-        cmdShooting = Command.build()
+                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());*/
+        cmdShooting = instant(() -> setMode(Mode.SHOOTING));/*Command.build()
                 .setStart(()-> setMode(Mode.SHOOTING))
                 .setDone(() -> true)
-                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
+                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());*/
     }
 }

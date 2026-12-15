@@ -54,7 +54,9 @@ public class SingleGarden extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                bot.cmdStart,
+                bot.shooter.cmdIdle,
+                bot.depollinator.cmdRaise,
+                bot.taker.cmdNulltake,
                 waitMs(500),
                 bot.cmdIntake,
                 waitMs(100),
@@ -63,7 +65,6 @@ public class SingleGarden extends LinearOpMode {
                 bot.cmdNulltake,
                 follow(f, gardenHive1()),
                 bot.cmdShoot,
-                bot.cmdStop,
                 deadline(waitMs(10000),follow(f, hive1Push())),
                 follow(f, pushBase())
         );
@@ -72,13 +73,13 @@ public class SingleGarden extends LinearOpMode {
     @Override
     public void runOpMode() {
         bot = new Robot(hardwareMap,gamepad1,gamepad2,telemetry);
-        bot.commands();
         Scheduler.reset();
         f = bot.follower;
         f.setPose(start);
         f.update();
 
         waitForStart();
+        bot.commands();
         bot.start();
         schedule(autoRoutine());
 

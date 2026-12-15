@@ -36,9 +36,9 @@ public class Robot {
     public Follower follower;
 
     //Mechanisms
-    Shooter shooter;
-    Taker taker;
-    Depollinator depollinator;
+    public Shooter shooter;
+    public Taker taker;
+    public Depollinator depollinator;
     Drivetrain drivetrain;
     Light light;
 
@@ -229,13 +229,13 @@ public class Robot {
     public Command cmdNulltake;
 
     public void commands(){
-        cmdStart = parallel(
+        cmdStart = sequential(
                 shooter.cmdIdle,
                 taker.cmdNulltake,
                 depollinator.cmdRaise
                 );
 
-        cmdStop = parallel(
+        cmdStop = sequential(
                 shooter.cmdStop,
                 taker.cmdStop,
                 depollinator.cmdRaise
