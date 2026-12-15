@@ -46,7 +46,7 @@ public class Utils {
     //Updates the hive distance and angle measurements within Utils
     public static void updateAimpoint() {
         hd = Math.toDegrees(heading);
-        dx = ax - x;
+        dx = ax - x + (y < 72 ? 0 : 4);
         dy = y < 72 ? ay - y : -(ay - (141.5 - y));
     }
 

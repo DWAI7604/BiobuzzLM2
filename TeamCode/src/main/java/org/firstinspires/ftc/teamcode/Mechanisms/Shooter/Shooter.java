@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Shooter {
@@ -17,7 +18,8 @@ public class Shooter {
         STOPPED,
         IDLE,
         ACTIVE,
-        SHOOTING
+        SHOOTING,
+        FLUSH
     }
 
     Follower follower;
@@ -31,6 +33,7 @@ public class Shooter {
     VoltageSensor voltageSensor;
 
     Mode mode = Mode.STOPPED;
+    boolean isReady = false;
 
     public Shooter(Follower fwr, HardwareMap hardwareMap, Telemetry tlm) {
         follower = fwr;
@@ -54,26 +57,39 @@ public class Shooter {
             case IDLE:
                 flywheel.setMode(Flywheel.Mode.IDLE);
                 transfer.setMode(Transfer.Mode.IDLE);
+                turret.setAngle(Utils.getHiveAngle());
                 hood.idle();
-                turret.idle();
+                isReady = false;
                 break;
 
             case ACTIVE, SHOOTING:
                 Utils.updateAimpoint();
                 flywheel.setMode(Flywheel.Mode.TRACKING);
-                transfer.setMode(Transfer.Mode.ACTIVE);
+                hood.setTargetPosition(Utils.getHoodTarget());
                 hood.setPosition(Utils.getHoodTarget());
                 turret.setAngle(Utils.getHiveAngle());
                 break;
+            case FLUSH:
+                flywheel.setMode(Flywheel.Mode.IDLE);
+                transfer.setMode(Transfer.Mode.FLUSH);
+                blocker.raise();
         }
         switch (mode) {
-            case SHOOTING -> blocker.raise();
-            default -> blocker.lower();
+            case SHOOTING -> {
+                if (flywheel.isReady() && hood.isReady()) {
+                    blocker.raise();
+                    transfer.setMode(Transfer.Mode.ACTIVE);
+                }
+            }
+            case IDLE, ACTIVE -> blocker.lower();
         }
         flywheel.update();
         transfer.update();
     }
     public void setMode(Mode m) {mode = m;}
+    public Blocker blocker() {return blocker;}
+    public Transfer transfer() {return transfer;}
+
 
     Runnable stop = () -> setMode(Mode.STOPPED);
     Runnable idle = () -> setMode(Mode.IDLE);

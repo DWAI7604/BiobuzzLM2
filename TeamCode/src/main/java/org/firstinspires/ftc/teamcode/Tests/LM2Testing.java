@@ -66,6 +66,7 @@ public class LM2Testing {
         blocker.lower();
         transfer.setMode(Transfer.Mode.IDLE);
         depollinator.setMode(Depollinator.Mode.CONTROL);
+        depollinator.servo().setPosition(0);
         flywheel.setTargetVelocity(2010);
         hood.setPosition(0.58);
 
@@ -297,10 +298,10 @@ public class LM2Testing {
             depollinator.servo().increment(-10);
         } else if (gamepad1.xWasPressed()) { //up
             depollinator.servo().setPosition(0);
-            depollinator.setMode(Depollinator.Mode.LOWER);
+            //depollinator.setMode(Depollinator.Mode.LOWER);
         } else if (gamepad1.bWasPressed()) { //down
             depollinator.servo().setPosition(1);
-            depollinator.setMode(Depollinator.Mode.RAISE);
+            //depollinator.setMode(Depollinator.Mode.RAISE);
         }
         depollinator.update();
 

@@ -68,15 +68,25 @@ public class Flywheel{
         switch (mode) {
             case STOPPED -> flywheel.stop();
             case DEENERGISED -> flywheel.deenergise();
-            case OUTTAKE -> flywheel.setVelocity(OUTTAKE_VELOCITY);
             case IDLE -> flywheel.setVelocity(IDLE_VELOCITY);
-            case TRACKING -> flywheel.setVelocity(Utils.getFlywheelTarget());
+            case TRACKING -> {
+                targetVelocity = Utils.getFlywheelTarget();
+                flywheel.setVelocity(targetVelocity);
+            }
             case CONTROL -> flywheel.setVelocity(targetVelocity);
         }
     }
     public void setTargetVelocity(double tv) {targetVelocity = tv;}
 
     public void setMode(Mode m) {mode = m;}
+
+    public boolean isReady() {
+        if (controller.getFilteredVelocity() <  targetVelocity - 30 || controller.getFilteredVelocity() > targetVelocity + 30) {
+            return false;
+        } else {
+            return true;
+        }
+    }
 
     public void deenergise(){
         flywheelRear.deenergise();

@@ -13,10 +13,12 @@ public class Depollinator {
         LOWER,
         CONTROL
     }
-    private final static double RAISE_POSITION = 0;
+    private final static double RAISE_POSITION = 0.0;
     private final static double LOWER_POSITION = 0.96;
     private final static double JIGGLE_TIME = 0.125; //seconds
     private final static double JIGGLE_OFFSET = 0.04;
+    private final static double MIN = 0.5;
+    private final static double MAX = 0.23;
 
     Mode mode = Mode.RAISE;
 
@@ -25,7 +27,7 @@ public class Depollinator {
 
     public Depollinator(Servo d) {
         depollinator = new HwServo(d);
-        depollinator.setRange(0.5,0.78);
+        depollinator.setRange(MAX,MIN);
         jiggleTimer = new Timer();
     }
 

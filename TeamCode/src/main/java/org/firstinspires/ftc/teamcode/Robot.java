@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.Mechanisms.Light;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
@@ -43,6 +44,8 @@ public class Robot {
 
     //Timer
     Timer runtime;
+
+    boolean singlePlayer = false;
 
     public Robot(HardwareMap hardwareMap, Gamepad gamepad1, Gamepad gamepad2, Telemetry telemetry){
         //Passed Objects
@@ -73,6 +76,7 @@ public class Robot {
         taker.update();
 
         shooter.setMode(Shooter.Mode.IDLE);
+        shooter.blocker().lower();
         shooter.update();
 
         follower.update();
@@ -149,15 +153,35 @@ public class Robot {
         follower.update();
     }
     private void taker() {
-        if (gamepad2.rightBumperWasPressed()) {
-            taker.intake();
-        } else if (gamepad2.leftBumperWasPressed()) {
-            taker.outtake();
-        } else if (gamepad2.xWasPressed()) {
-            taker.nulltake();
-        } else if (gamepad2.bWasPressed()) {
+        if (gamepad2.startWasPressed()) {
+            singlePlayer = !singlePlayer;
+        }
+        if (gamepad2.backWasPressed()) {
+            shooter.setMode(Shooter.Mode.FLUSH);
             taker.outtake();
         }
+        if (singlePlayer) {
+            if (gamepad1.rightBumperWasPressed()) {
+                taker.intake();
+            } else if (gamepad1.leftBumperWasPressed()) {
+                taker.outtake();
+            } else if (gamepad1.xWasPressed()) {
+                taker.nulltake();
+            }
+        } else {
+            if (gamepad2.right_trigger_pressed) {
+                taker.intake();
+            } else if (gamepad2.left_trigger_pressed) {
+                taker.outtake();
+            } else {
+                taker.nulltake();
+            }
+        }
+    }
+
+    private void driverTwoTaker() {
+
+
 
         /*telemetry.addLine("--------------- Taker ---------------");
         telemetry.addData("Taker Velocity: ", taker.getMotor().getVelocity());
