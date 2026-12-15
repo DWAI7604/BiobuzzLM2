@@ -75,8 +75,8 @@ public class Robot {
         taker.setMode(Taker.Mode.IN);
         taker.update();
 
-        shooter.setMode(Shooter.Mode.IDLE);
         shooter.blocker().lower();
+        shooter.setMode(Shooter.Mode.IDLE);
         shooter.update();
 
         follower.update();

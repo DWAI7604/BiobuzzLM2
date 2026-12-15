@@ -103,19 +103,22 @@ public class Shooter {
 
     public void Commands() {
         cmdStop = Command.build()
-                .setStart(stop)
+                .setStart(()-> setMode(Mode.STOPPED))
                 .setDone(() -> true)
                 .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), blocker.servo().servo());
         cmdIdle = Command.build()
-                .setStart(idle)
+                .setStart(()-> setMode(Mode.IDLE))
                 .setDone(() -> true)
-                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
+                .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1],
+                        transfer.motor().motor(), hood.servo().servo(),
+                        turret.getServos()[0], turret.getServos()[1],
+                        blocker.servo().servo());
         cmdActive = Command.build()
-                .setStart(active)
+                .setStart(()-> setMode(Mode.ACTIVE))
                 .setDone(() -> true)
                 .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
         cmdShooting = Command.build()
-                .setStart(shoot)
+                .setStart(()-> setMode(Mode.SHOOTING))
                 .setDone(() -> true)
                 .requiring(flywheel.flywheel.getMotors()[0], flywheel.flywheel.getMotors()[1], transfer.motor().motor(), hood.servo().servo(), turret.getServos()[0], turret.getServos()[1], blocker.servo().servo());
     }
