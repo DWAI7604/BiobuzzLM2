@@ -77,7 +77,7 @@ public class Turret {
     public void setAngle(double a){
         a = -a;
         //If it is possible to use the extra 50 degrees
-        boolean extendable = Math.abs(a) > (RANGE - 360) / 2;
+        boolean extendable = Math.abs(a) > 110;
         //If the requested position is closer on the current side
         double diffNorm = Math.abs(a-ANGLE);
         double diffOpp = Math.abs(degOp(a)-ANGLE);
