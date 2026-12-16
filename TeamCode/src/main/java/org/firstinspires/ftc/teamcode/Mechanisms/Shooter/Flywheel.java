@@ -76,11 +76,8 @@ public class Flywheel{
     }
 
     public boolean isReady() {
-        if (controller.getFilteredVelocity() <  targetVelocity - 30 || controller.getFilteredVelocity() > targetVelocity + 30) {
-            return false;
-        } else {
-            return true;
-        }
+        return !(controller.getFilteredVelocity() < targetVelocity - 30) &&
+                !(controller.getFilteredVelocity() > targetVelocity + 30);
     }
 
     public void deenergise(){

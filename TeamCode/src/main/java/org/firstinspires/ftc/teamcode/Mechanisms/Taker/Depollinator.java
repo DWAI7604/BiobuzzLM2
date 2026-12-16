@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -58,15 +60,7 @@ public class Depollinator {
     Runnable lower = () -> setMode(Mode.LOWER);
 
     public void commands() {
-        cmdRaise = Command.build()
-                .setStart(raise)
-                .setExecute(this::update)
-                .setDone(() -> true)
-                .requiring(depollinator.servo());
-        cmdLower = Command.build()
-                .setStart(lower)
-                .setExecute(this::update)
-                .setDone(() -> true)
-                .requiring(depollinator.servo());
+        cmdRaise = instant(raise);
+        cmdLower = instant(lower);
     }
 }
