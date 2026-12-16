@@ -67,7 +67,7 @@ public class LM2Testing {
         transfer.setMode(Transfer.Mode.IDLE);
         depollinator.setMode(Depollinator.Mode.CONTROL);
         depollinator.servo().setPosition(0);
-        flywheel.setTargetVelocity(2010);
+        flywheel.setTarget(2010);
         hood.setPosition(0.58);
 
         taker.nulltake();
@@ -210,8 +210,8 @@ public class LM2Testing {
         if (gamepad1.startWasPressed()) TUNING_PIDF = !TUNING_PIDF;
 
         if (!TUNING_PIDF) {
-            if (gamepad1.dpadUpWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() + 10);
-            else if (gamepad1.dpadDownWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() - 10);
+            if (gamepad1.dpadUpWasPressed()) flywheel.setTarget(flywheel.getTargetVelocity() + 10);
+            else if (gamepad1.dpadDownWasPressed()) flywheel.setTarget(flywheel.getTargetVelocity() - 10);
 
             if (gamepad1.dpadRightWasPressed()) hood.servo().increment(1);
             else if (gamepad1.dpadLeftWasPressed()) hood.servo().increment(-1);
@@ -255,11 +255,11 @@ public class LM2Testing {
             transfer.toggle();
         }
 
-        else if (gamepad1.xWasPressed()) taker.getMotor().setPosition(HwMotor.Type.POWER,1);
+        else if (gamepad1.xWasPressed()) taker.getMotor().setPower(1);
         else if (gamepad1.yWasPressed()) {taker.getMotor().deenergise();}
         else if (gamepad1.backWasPressed()) {
             transfer.setMode(Transfer.Mode.FLUSH);
-            taker.getMotor().setPosition(HwMotor.Type.POWER, -1);
+            taker.getMotor().setPower(-1);
         }
 
         flywheel.update();
@@ -284,7 +284,7 @@ public class LM2Testing {
     }
 
     public void powerTransfer() {
-        transfer.motor().setPosition(HwMotor.Type.POWER,1);
+        transfer.motor().setPower(1);
     }
     public void depollinator() {
 

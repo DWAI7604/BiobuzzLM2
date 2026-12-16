@@ -38,8 +38,6 @@ public class Taker {
 
     public Taker(DcMotorEx t) {
         taker = new HwMotor(t);
-        taker.setControlMode(HwMotor.ControlMode.RUN_BUILTIN_CONTROL);
-        taker.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
         taker.setDirection(DcMotorSimple.Direction.REVERSE);
         timer = new Timer();
         timer.reset();
@@ -83,7 +81,7 @@ public class Taker {
                 break;
 
             case NULL:
-                taker.setPosition(HwMotor.Type.POWER, NULLTAKE_POWER);
+                taker.setPower(NULLTAKE_POWER);
                 break;
 
             case STOPPED:
