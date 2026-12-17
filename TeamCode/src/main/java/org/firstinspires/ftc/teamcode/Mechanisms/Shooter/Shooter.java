@@ -35,7 +35,7 @@ public class Shooter {
     VoltageSensor voltageSensor;
 
     Mode mode = Mode.STOPPED;
-    boolean isReady = false;
+    public boolean isReady = false;
 
     public Shooter(Follower fwr, HardwareMap hardwareMap, Telemetry tlm) {
         follower = fwr;
@@ -50,6 +50,7 @@ public class Shooter {
     }
 
     public void update() {
+        isReady = (flywheel.isReady() && hood.isReady());
         switch (mode) {
             case STOPPED:
                 flywheel.setMode(Flywheel.Mode.STOPPED);
@@ -78,7 +79,7 @@ public class Shooter {
         }
         switch (mode) {
             case SHOOTING -> {
-                if (flywheel.isReady() && hood.isReady()) {
+                if (true) {
                     blocker.raise();
                     transfer.setMode(Transfer.Mode.ACTIVE);
                 }

@@ -12,7 +12,8 @@ public class Light {
         FULL,
         ENDGAME,
         JOYSTICK,
-        OFF
+        OFF,
+        SHOOTER_RESPONSE
     }
 
     double[] colours = {0.278, 0.333, 0.388, 0.444, 0.500, 0.555, 0.611, 0.666, 0.721}; //colours using gobilda scale
@@ -23,8 +24,11 @@ public class Light {
     double MAX = colours[colours.length - 1];
     double RAINBOW_LOOP_TIME = 7.5; //seconds
     double ENDGAME_FLASH_TIME = 0.35; //seconds
+    double READY_COLOR = 0.5;
+    double UNREADY_COLOR = 0.278;
+    public boolean SHOOTER_READY;
 
-    Mode mode = Mode.OFF;
+    Mode mode = Mode.SHOOTER_RESPONSE;
 
     HwServo light;
     Timer timer;
@@ -41,6 +45,7 @@ public class Light {
 
     public void update() {
         switch (mode) {
+            case SHOOTER_RESPONSE -> light.setPosition(SHOOTER_READY ? READY_COLOR : UNREADY_COLOR);
             case FULL -> light.setPosition(FULL_COLOUR);
             case ENDGAME -> {
                 if (timer.seconds() % ENDGAME_FLASH_TIME * 2 < ENDGAME_FLASH_TIME) light.setPosition(ENDGAME_COLOUR);

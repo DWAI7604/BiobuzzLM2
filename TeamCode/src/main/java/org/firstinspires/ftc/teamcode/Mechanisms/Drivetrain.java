@@ -29,10 +29,13 @@ public class Drivetrain{
     }
     public void driveControl() {
         positionUpdate();
+        double lx = gamepad1.left_stick_x;
+        double ly = gamepad1.left_stick_y;
+        double rx = gamepad1.right_stick_x;
         DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
+                -Math.pow(Math.abs(ly),1.5)*Math.signum(ly),
+                -Math.pow(Math.abs(lx),1.5)*Math.signum(lx),
+                -Math.pow(Math.abs(rx),1.5)*Math.signum(rx),
                 heading
         );
         ManualDrive.driveOrHold(follower, powers);

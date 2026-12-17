@@ -67,7 +67,7 @@ public class LM2Testing {
         transfer.setMode(Transfer.Mode.IDLE);
         depollinator.setMode(Depollinator.Mode.CONTROL);
         depollinator.servo().setPosition(0);
-        flywheel.setTarget(2010);
+        flywheel.setVelocity(2010);
         hood.setPosition(0.58);
 
         taker.nulltake();
@@ -210,8 +210,8 @@ public class LM2Testing {
         if (gamepad1.startWasPressed()) TUNING_PIDF = !TUNING_PIDF;
 
         if (!TUNING_PIDF) {
-            if (gamepad1.dpadUpWasPressed()) flywheel.setTarget(flywheel.getTargetVelocity() + 10);
-            else if (gamepad1.dpadDownWasPressed()) flywheel.setTarget(flywheel.getTargetVelocity() - 10);
+            if (gamepad1.dpadUpWasPressed()) flywheel.setVelocity(flywheel.getTargetVelocity() + 10);
+            else if (gamepad1.dpadDownWasPressed()) flywheel.setVelocity(flywheel.getTargetVelocity() - 10);
 
             if (gamepad1.dpadRightWasPressed()) hood.servo().increment(1);
             else if (gamepad1.dpadLeftWasPressed()) hood.servo().increment(-1);
@@ -325,10 +325,7 @@ public class LM2Testing {
     }
 
     public void autoTurret(){
-        double angle = Utils.getHiveAngle();
-        if (angle >= 180){
-            angle = -360 + angle;
-        }
+
         telemetry.addData("Turret angle: ", Utils.getHiveAngle());
         telemetry.addData("Angle", turret.getAngle());
         turret.setAngle(Utils.getHiveAngle());

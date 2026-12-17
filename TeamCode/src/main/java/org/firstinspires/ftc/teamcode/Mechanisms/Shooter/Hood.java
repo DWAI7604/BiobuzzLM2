@@ -39,10 +39,10 @@ public class Hood {
     }
     public void setTargetPosition(double t) {targetPosition = t;}
     public boolean isReady() {
-        if (hood.getPosition() < targetPosition - 0.05 || hood.getPosition() > targetPosition + 0.05) {
-            return false;
-        } else {
+        if (Math.abs(hood.getPosition() - targetPosition) < 0.05) {
             return true;
+        } else {
+            return false;
         }
     }
 

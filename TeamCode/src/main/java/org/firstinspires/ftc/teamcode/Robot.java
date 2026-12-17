@@ -66,6 +66,7 @@ public class Robot {
     }
 
     public void start(){
+
         follower.setPose(OpModeStorage.autonomousEndPose);
         runtime.reset();
 
@@ -75,9 +76,9 @@ public class Robot {
         taker.setMode(Taker.Mode.IN);
         taker.update();
 
-        shooter.blocker().lower();
         shooter.setMode(Shooter.Mode.IDLE);
         shooter.update();
+        shooter.blocker().lower();
 
         follower.update();
     }
@@ -126,11 +127,12 @@ public class Robot {
         shooter.update();
 
         lightControl();
+        light.SHOOTER_READY = shooter.isReady;
         light.update();
 
         telemetry.addData("Calced Target: ", Utils.getFlywheelTarget());
         telemetry.addData("Distance to Hive (Meters)",Utils.getHiveDistance());
-
+        telemetry.addData("Angle to hive: ", Utils.getHiveAngle());
         telemetry.update();
         follower.update();
     }
@@ -203,7 +205,7 @@ public class Robot {
         if (gamepad1.right_trigger < 0.12) {
             if (gamepad1.left_trigger > 0.12) {
                 shooter.setMode(Shooter.Mode.ACTIVE);
-            } else if (gamepad1.right_trigger < 0.12) {
+            } else if (gamepad1.left_trigger < 0.12) {
                 shooter.setMode(Shooter.Mode.IDLE);
             }
         } else {

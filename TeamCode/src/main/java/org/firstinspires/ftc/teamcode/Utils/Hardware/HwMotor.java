@@ -67,8 +67,8 @@ public class HwMotor {
         }
     }
     public void setVelocity(double v) {
-        if (v != lastPower) {
-            motor.setPower(v);
+        if (v != lastVelocity) {
+            motor.setVelocity(v);
             lastVelocity = v;
         }
     }

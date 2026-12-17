@@ -20,11 +20,14 @@ public class Utils {
     static double vx = 0;
     static double vy = 0;
 
+    static int hive = 1;
+
     public static double d(double d) {return Math.pow((getHiveDistance() * 0.0254), d);}
 
     //Returns the current closest alliance specific Hive
     public static int getHive() {
-        return (y < 72) ? 0 : 1;
+        if (y < 60){hive = 0;} else if(y > 84) {hive = 1;}
+        return hive;
     }
 
     //Synchronizes the Utils hive calculations with the passed x,y and heading
@@ -63,7 +66,11 @@ public class Utils {
     public static double getHiveAngle() { //returns angle in degrees
         updateAimpoint();
         da = (Math.toDegrees(Math.atan2(dy,dx)) + 90)%360;
-        return (hd - da);
+        double angle = hd - da;
+        if (angle >= 180){
+            angle = -360 + angle;
+        }
+        return (angle);
     }
     //Returns the absolute distance from the bot to hive, as the hypotenuse of a triangle with legs dx and dy
     public static double getHiveDistance() { //returns distance in metres

@@ -19,6 +19,7 @@ public class Flywheel{
     FlywheelController controller;
     Telemetry telemetry;
 
+    private final static double OUTTAKE_VELOCITY = 1000.0;
     private final static double IDLE_VELOCITY = 2080;
     private static double kP;
     private static double kI;
@@ -26,6 +27,7 @@ public class Flywheel{
     private static double kF;
     double targetVelocity;
     double error;
+    double[] pidf = {kP, kI, kD, kF};
 
     public enum Mode {
         STOPPED,
@@ -40,7 +42,6 @@ public class Flywheel{
     public Flywheel(HwMotor ff, HwMotor fr) {
         flywheelFore = ff;
         flywheelRear = fr;
-
     }
 
     public Flywheel(HardwareMap hardwareMap) {
@@ -51,33 +52,39 @@ public class Flywheel{
         flywheel = new Flywheel(flywheelFore, flywheelRear);
         flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
         flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
-        flywheel.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        flywheel.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheel.reset();
+
+        flywheel.setPIDF(0.6, 1, 0.1, 14.4);
 
         controller = new FlywheelController();
     }
 
     public void update() {
+        controller.updateFilter(flywheel.getVelocity());
+        error = targetVelocity - controller.getFilteredVelocity();
+
         switch (mode) {
-            case STOPPED -> flywheel.setTarget(0.0);
-            case DEENERGISED -> flywheel.setTarget(0.0001);
-            case IDLE -> flywheel.setTarget(IDLE_VELOCITY);
-            case TRACKING -> flywheel.setTarget(Utils.getFlywheelTarget());
-            case CONTROL -> flywheel.setTarget(targetVelocity);
+            case STOPPED -> flywheel.stop();
+            case DEENERGISED -> flywheel.deenergise();
+            case IDLE -> flywheel.setVelocity(IDLE_VELOCITY);
+            case TRACKING -> {
+                targetVelocity = Utils.getFlywheelTarget();
+                flywheel.setVelocity(targetVelocity);
+            }
+            case CONTROL -> flywheel.setVelocity(targetVelocity);
         }
-        controller.update(flywheel.getVelocity(), targetVelocity);
-        setVelocity(controller.output());
     }
-    public void setTarget(double t) {targetVelocity = t;}
+    public void setTargetVelocity(double tv) {targetVelocity = tv;}
 
     public void setMode(Mode m) {mode = m;}
-    public void idle() {
-        setMode(Mode.IDLE);
-    }
 
     public boolean isReady() {
-        return !(controller.getFilteredVelocity() < targetVelocity - 30) &&
-                !(controller.getFilteredVelocity() > targetVelocity + 30);
+        if (Math.abs(getVelocity() - targetVelocity) < 30) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public void deenergise(){
@@ -113,6 +120,18 @@ public class Flywheel{
         flywheelFore.setVelocity(v);
         flywheelRear.setVelocity(v);
     }
+    public void setPIDF(double p, double i, double d, double f) {
+        kP = p;
+        kI = i;
+        kD = d;
+        kF = f;
+        pidf = new double[]{kP, kI, kD, kF};
+
+        PIDFCoefficients pidf = new PIDFCoefficients(kP, kI, kD, kF);
+
+        flywheelFore.motor().setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,pidf);
+        flywheelRear.motor().setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,pidf);
+    }
 
     //Gets
     public double getTargetVelocity() {return targetVelocity;}
@@ -124,14 +143,16 @@ public class Flywheel{
     public boolean atMode(Mode m) {return m == mode;}
     public boolean isStatic() {return mode == Mode.STOPPED || mode == Mode.DEENERGISED;}
     public DcMotorEx[] getMotors(){return new DcMotorEx[] {flywheelFore.motor(),flywheelRear.motor()};}
+    public double[] getPIDF() {return pidf;}
 
     public void addTelemetry() {
         telemetry.addLine("--------------- Flywheel ---------------");
         telemetry.addData("Filtered Velocity: ", getFilteredVelocity());
         telemetry.addData("Target Velocity ", controller.getTargetVelocity());
         telemetry.addData("Mode: ", mode);
+        telemetry.addData("PIDF: ", getPIDF());
 
-        //telemetry.addData("Error: ", controller.getError());
+        telemetry.addData("Error: ", error);
         //telemetry.addData("Mode: ", controller.getMode());
     }
 
