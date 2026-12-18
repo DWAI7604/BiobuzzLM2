@@ -1,0 +1,12 @@
+{
+  "$schema": "https://libraries.horizon36596.org/zenith/schema/v1/waypoints.json",
+  "formatVersion": 1,
+  "waypoints": {
+    "start": {
+      "xIn": -12,
+      "yIn": -63,
+      "headingRad": 1.5708,
+      "provenance": "NEEDS MEASUREMENT: written by the editor's Set up, a legal BIOBUZZ start for the skeleton robot"
+    }
+  }
+}

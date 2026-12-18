@@ -6,6 +6,7 @@ import com.pedropathing.ivy.Command;
 
 import com.pedropathing.follower.Follower;
 
+import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -73,10 +74,12 @@ public class Shooter {
                 hood.setPosition(Utils.getHoodTarget());
                 turret.setAngle(Utils.getHiveAngle());
                 break;
+
             case FLUSH:
                 flywheel.setMode(Flywheel.Mode.IDLE);
                 transfer.setMode(Transfer.Mode.FLUSH);
                 blocker.raise();
+                break;
         }
         switch (mode) {
             case SHOOTING -> {

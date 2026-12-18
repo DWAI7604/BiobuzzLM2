@@ -1,0 +1,403 @@
+{
+  "$schema": "https://libraries.horizon36596.org/zenith/schema/v1/auto.json",
+  "formatVersion": 4,
+  "name": "doubleGarden13",
+  "description": "Imported from a Pedro Pathing Visualizer project (project version 2.0.0).",
+  "alliance": "RED",
+  "start": {
+    "pose": {
+      "xIn": -40,
+      "yIn": -60.2,
+      "headingRad": -1.5708,
+      "provenance": "SET FROM EDITOR"
+    }
+  },
+  "steps": [
+    {
+      "id": "startBase",
+      "kind": "path",
+      "segments": [
+        {
+          "kind": "bezier",
+          "from": {
+            "xIn": -40,
+            "yIn": -60.2,
+            "provenance": "SET FROM EDITOR"
+          },
+          "control": [
+            {
+              "xIn": -64,
+              "yIn": -48,
+              "provenance": "CARRIED OVER (Pedro Visualizer import)"
+            }
+          ],
+          "to": {
+            "xIn": -64.45,
+            "yIn": -60.2,
+            "headingRad": 1.5708,
+            "provenance": "SET FROM EDITOR"
+          }
+        }
+      ],
+      "heading": {
+        "mode": "piecewise",
+        "ranges": [
+          {
+            "startT": 0,
+            "endT": 0.07778785425056771,
+            "heading": {
+              "mode": "constant",
+              "headingRad": -1.5708
+            }
+          },
+          {
+            "startT": 0.07778785425056771,
+            "endT": 0.4776678971123976,
+            "heading": {
+              "mode": "linear",
+              "fromRad": -1.5708,
+              "toRad": -1.2217
+            }
+          },
+          {
+            "startT": 0.4776678971123976,
+            "endT": 0.917706440264316,
+            "heading": {
+              "mode": "linear",
+              "fromRad": -1.2217,
+              "toRad": -1.5708
+            }
+          },
+          {
+            "startT": 0.917706440264316,
+            "endT": 1,
+            "heading": {
+              "mode": "constant",
+              "headingRad": -1.5708
+            }
+          }
+        ]
+      },
+      "notes": "Pedro Visualizer path \"Start-Base\"."
+    },
+    {
+      "id": "gardenPush",
+      "kind": "path",
+      "segments": [
+        {
+          "kind": "bezier",
+          "from": "current",
+          "control": [
+            {
+              "xIn": -46,
+              "yIn": -1,
+              "provenance": "CARRIED OVER (Pedro Visualizer import)"
+            },
+            {
+              "xIn": -69,
+              "yIn": -9.5,
+              "provenance": "SET FROM EDITOR"
+            },
+            {
+              "xIn": -64.5,
+              "yIn": -4,
+              "provenance": "SET FROM EDITOR"
+            }
+          ],
+          "to": {
+            "xIn": -58,
+            "yIn": 18,
+            "provenance": "CARRIED OVER (Pedro Visualizer import)"
+          }
+        }
+      ],
+      "heading": {
+        "mode": "piecewise",
+        "ranges": [
+          {
+            "startT": 0,
+            "endT": 0.06994328922495274,
+            "heading": {
+              "mode": "constant",
+              "headingRad": -1.5708
+            }
+          },
+          {
+            "startT": 0.06994328922495274,
+            "endT": 0.22306238185255198,
+            "heading": {
+              "mode": "linear",
+              "fromRad": -1.5708,
+              "toRad": -1.7453
+            }
+          },
+          {
+            "startT": 0.22306238185255198,
+            "endT": 0.5236294896030246,
+            "heading": {
+              "mode": "tangentReversed"
+            }
+          },
+          {
+            "startT": 0.5236294896030246,
+            "endT": 0.7032136105860114,
+            "heading": {
+              "mode": "linear",
+              "fromRad": -1.3954,
+              "toRad": -1.5708
+            }
+          },
+          {
+            "startT": 0.7032136105860114,
+            "endT": 1,
+            "heading": {
+              "mode": "constant",
+              "headingRad": -1.5708
+            }
+          }
+        ]
+      },
+      "notes": "Pedro Visualizer path \"Garden-Push\"."
+    },
+    {
+      "id": "pushHive2",
+      "kind": "path",
+      "segments": [
+        {
+          "kind": "bezier",
+          "from": "current",
+          "control": [
+            {
+              "xIn": -38,
+              "yIn": 4,
+              "provenance": "CARRIED OVER (Pedro Visualizer import)"
+            }
+          ],
+          "to": {
+            "xIn": -38,
+            "yIn": 51.273,
+            "headingRad": -1.5708,
+            "provenance": "SET FROM EDITOR"
+          }
+        }
+      ],
+      "heading": {
+        "mode": "piecewise",
+        "ranges": [
+          {
+            "startT": 0,
+            "endT": 0.2765893511168672,
+            "heading": {
+              "mode": "linear",
+              "fromRad": -1.5708,
+              "toRad": 1.1345
+            }
+          },
+          {
+            "startT": 0.2765893511168672,
+            "endT": 0.6382946755584336,
+            "heading": {
+              "mode": "tangent"
+            }
+          },
+          {
+            "startT": 0.6382946755584336,
+            "endT": 1,
+            "heading": {
+              "mode": "linear",
+              "fromRad": 1.4545,
+              "toRad": 0.8029
+            }
+          }
+        ]
+      },
+      "notes": "Pedro Visualizer path \"Push-Hive2\"."
+    },
+    {
+      "id": "hive2Flower2",
+      "kind": "path",
+      "segments": [
+        {
+          "kind": "bezier",
+          "from": "current",
+          "control": [
+            {
+              "xIn": -32.5,
+              "yIn": 47,
+              "provenance": "SET FROM EDITOR"
+            }
+          ],
+          "to": {
+            "xIn": -24.5,
+            "yIn": 47.5,
+            "headingRad": 0.8029,
+            "provenance": "SET FROM EDITOR"
+          }
+        }
+      ],
+      "heading": {
+        "mode": "piecewise",
+        "ranges": [
+          {
+            "startT": 0,
+            "endT": 1,
+            "heading": {
+              "mode": "facePoint",
+              "xIn": -22.75,
+              "yIn": 70.75
+            }
+          }
+        ]
+      },
+      "notes": "Pedro Visualizer path \"Hive2-Flower2\"."
+    },
+    {
+      "id": "flower2Flower1",
+      "kind": "path",
+      "segments": [
+        {
+          "kind": "bezier",
+          "from": "current",
+          "control": [
+            {
+              "xIn": -41.758,
+              "yIn": 44.117,
+              "provenance": "CARRIED OVER (Pedro Visualizer import)"
+            },
+            {
+              "xIn": -30.3,
+              "yIn": -24.126,
+              "provenance": "SET FROM EDITOR"
+            }
+          ],
+          "to": {
+            "xIn": -49,
+            "yIn": -24,
+            "headingRad": 1.49,
+            "provenance": "SET FROM EDITOR"
+          }
+        }
+      ],
+      "heading": {
+        "mode": "piecewise",
+        "ranges": [
+          {
+            "startT": 0,
+            "endT": 0.11319073083778966,
+            "heading": {
+              "mode": "linear",
+              "fromRad": 1.5708,
+              "toRad": 1.1345
+            }
+          },
+          {
+            "startT": 0.11319073083778966,
+            "endT": 0.6605762066900623,
+            "heading": {
+              "mode": "tangentReversed"
+            }
+          },
+          {
+            "startT": 0.6605762066900623,
+            "endT": 0.943289224952741,
+            "heading": {
+              "mode": "linear",
+              "fromRad": 1.367,
+              "toRad": 3.1416
+            }
+          },
+          {
+            "startT": 0.943289224952741,
+            "endT": 1,
+            "heading": {
+              "mode": "constant",
+              "headingRad": 3.1416
+            }
+          }
+        ]
+      },
+      "notes": "Pedro Visualizer path \"Flower2-Flower1\"."
+    },
+    {
+      "id": "flower1Hive2",
+      "kind": "path",
+      "segments": [
+        {
+          "kind": "bezier",
+          "from": "current",
+          "control": [
+            {
+              "xIn": -38,
+              "yIn": -24,
+              "provenance": "CARRIED OVER (Pedro Visualizer import)"
+            }
+          ],
+          "to": {
+            "xIn": -38,
+            "yIn": 51,
+            "headingRad": -3.1416,
+            "provenance": "SET FROM EDITOR"
+          }
+        }
+      ],
+      "heading": {
+        "mode": "piecewise",
+        "ranges": [
+          {
+            "startT": 0,
+            "endT": 1,
+            "heading": {
+              "mode": "tangentReversed"
+            }
+          }
+        ]
+      },
+      "notes": "Pedro Visualizer path \"Flower1-Hive2\"."
+    },
+    {
+      "id": "hive2Base",
+      "kind": "path",
+      "segments": [
+        {
+          "kind": "bezier",
+          "from": "current",
+          "control": [
+            {
+              "xIn": -60.377,
+              "yIn": 65.632,
+              "provenance": "CARRIED OVER (Pedro Visualizer import)"
+            }
+          ],
+          "to": {
+            "xIn": -60,
+            "yIn": 49,
+            "provenance": "CARRIED OVER (Pedro Visualizer import)"
+          }
+        }
+      ],
+      "heading": {
+        "mode": "piecewise",
+        "ranges": [
+          {
+            "startT": 0,
+            "endT": 0.7069943289224953,
+            "heading": {
+              "mode": "linear",
+              "fromRad": -1.5708,
+              "toRad": 0
+            }
+          },
+          {
+            "startT": 0.7069943289224953,
+            "endT": 1,
+            "heading": {
+              "mode": "constant",
+              "headingRad": 0
+            }
+          }
+        ]
+      },
+      "notes": "Pedro Visualizer path \"Hive2-Base\"."
+    }
+  ]
+}

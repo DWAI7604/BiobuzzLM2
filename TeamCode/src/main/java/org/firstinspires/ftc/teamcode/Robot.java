@@ -18,6 +18,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.Mechanisms.Light;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
 import org.firstinspires.ftc.teamcode.Tests.LM2Testing;
@@ -151,13 +152,10 @@ public class Robot {
         telemetry.update();
         follower.update();
     }
+
     private void taker() {
         if (gamepad2.startWasPressed()) {
             singlePlayer = !singlePlayer;
-        }
-        if (gamepad2.backWasPressed()) {
-            shooter.setMode(Shooter.Mode.FLUSH);
-            taker.outtake();
         }
         if (singlePlayer) {
             if (gamepad1.rightBumperWasPressed()) {
@@ -168,28 +166,18 @@ public class Robot {
                 taker.nulltake();
             }
         } else {
-            if (gamepad2.right_trigger_pressed) {
+            if (gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed) {
+                shooter.transfer().setMode(Transfer.Mode.FLUSH);
+                shooter.setMode(Shooter.Mode.FLUSH);
+                taker.outtake();
+            } else if (gamepad2.right_trigger_pressed) {
                 taker.intake();
             } else if (gamepad2.left_trigger_pressed) {
-                taker.outtake();
+                    taker.outtake();
             } else {
                 taker.nulltake();
             }
         }
-    }
-
-    private void driverTwoTaker() {
-
-
-
-        /*telemetry.addLine("--------------- Taker ---------------");
-        telemetry.addData("Taker Velocity: ", taker.getMotor().getVelocity());
-        telemetry.addData("Taker Power:", taker.getMotor().getPower());
-        telemetry.addData("Mode", taker.getMode());
-        telemetry.addData("Start Power", taker.getStartPower());
-        telemetry.addData("Lerp Time", taker.getLerpTime());
-        telemetry.addData("Target Power", taker.getTargetPower());
-        telemetry.addData("Start Mode", taker.getStartMode());*/
     }
 
     private void depollinatorControl() {
@@ -212,9 +200,11 @@ public class Robot {
 
     public void lightControl() {
         if (gamepad2.aWasPressed()) {
-            light.setMode(Light.Mode.FULL);
+            light.setMode(Light.Mode.SHOOTER_RESPONSE);
         } else if (gamepad2.xWasPressed()) {
             light.setMode(Light.Mode.ENDGAME);
+        } else if (gamepad2.bWasPressed()) {
+            light.setMode(Light.Mode.OFF);
         }
     }
 

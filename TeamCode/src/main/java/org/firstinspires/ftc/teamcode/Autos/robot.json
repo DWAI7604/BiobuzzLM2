@@ -1,0 +1,91 @@
+{
+  "$schema": "https://libraries.horizon36596.org/zenith/schema/v1/robot.json",
+  "formatVersion": 1,
+  "name": "teamcode",
+  "frame": {
+    "forward": "+x",
+    "left": "+y",
+    "headingZero": "+x",
+    "headingPositive": "ccw"
+  },
+  "footprint": {
+    "startIn": {
+      "lengthIn": 17.589,
+      "widthIn": 15.09,
+      "provenance": "MEASURED: written by the editor's Set up"
+    },
+    "expandedIn": {
+      "lengthIn": 17.6,
+      "widthIn": 15.1,
+      "provenance": "MEASURED: written by the editor's Set up"
+    },
+    "centreOfRotationIn": {
+      "xIn": -3,
+      "yIn": 0,
+      "provenance": "MEASURED: written by the editor's Set up"
+    },
+    "clearanceIn": {
+      "value": 1,
+      "provenance": "SET BY HAND: chosen in Settings, Robot"
+    }
+  },
+  "heightIn": {
+    "value": 14.96,
+    "provenance": "MEASURED: written by the editor's Set up"
+  },
+  "kinematics": {
+    "maxForwardVelInPerS": {
+      "value": 80.85,
+      "provenance": "MEASURED: written by the editor's Set up"
+    },
+    "maxStrafeVelInPerS": {
+      "value": 61.94,
+      "provenance": "MEASURED: written by the editor's Set up"
+    },
+    "forwardDecelInPerS2": {
+      "value": 44.633392094179825,
+      "provenance": "MEASURED: written by the editor's Set up"
+    },
+    "strafeDecelInPerS2": {
+      "value": 81.0881629585171,
+      "provenance": "MEASURED: written by the editor's Set up"
+    },
+    "accelInPerS2": {
+      "value": 50.4,
+      "provenance": "SET FROM EDITOR: written by the editor's Set up"
+    },
+    "maxAngularVelRadPerS": {
+      "value": 11.571532940722404,
+      "provenance": "SET FROM EDITOR: written by the editor's Set up"
+    },
+    "defaultPathSpeedFraction": {
+      "value": 0.86,
+      "provenance": "SET FROM EDITOR: written by the editor's Set up"
+    },
+    "settleS": {
+      "value": 0.5,
+      "provenance": "SET FROM EDITOR"
+    },
+    "follower": {
+      "library": "pedro",
+      "version": "3.0.0-20260828.185437-17",
+      "holdEnd": true
+    },
+    "drivetrain": {
+      "trackWidthIn": {
+        "value": 10.629,
+        "provenance": "MEASURED"
+      },
+      "wheelBaseIn": {
+        "value": 8.589,
+        "provenance": "MEASURED"
+      },
+      "wheelResponseRatePerS": {
+        "value": 0.2,
+        "provenance": "SET FROM EDITOR"
+      }
+    }
+  },
+  "commands": [],
+  "conditions": []
+}

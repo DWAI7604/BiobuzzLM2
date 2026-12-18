@@ -18,10 +18,9 @@ public class Transfer {
         FLUSH
     }
     HwMotor transfer;
-    VoltageSensor voltageSensor;
     private static double IDLE_POWER = 0.12;
     private static double ACTIVE_POWER = 0.55;
-    private static double FLUSH_POWER = -0.9;
+    private static double FLUSH_POWER = -1.0;
     public Command cmdStop;
     public Command cmdIdle;
     public Command cmdActive;
@@ -29,9 +28,6 @@ public class Transfer {
 
     public Transfer(HardwareMap hardwareMap){
         transfer = new HwMotor(hardwareMap.get(DcMotorEx.class, "transfer"));
-        voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
-        transfer.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        transfer.setMaxVelocity(2100.0);
     }
 
     public void update() {
@@ -45,11 +41,6 @@ public class Transfer {
     }
     public void setMode(Mode m) {mode = m;}
     public void toggle() {setMode(mode == Mode.IDLE ? Mode.ACTIVE : Mode.IDLE);}
-
-    private double voltageCorrection(double p) {
-        double adjust = 12 / voltageSensor.getVoltage();
-        return p * adjust;
-    }
 
     Runnable idle = () -> transfer.setPower(IDLE_POWER);
     Runnable active = () -> transfer.setPower(ACTIVE_POWER);

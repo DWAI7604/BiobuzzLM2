@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Light;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Blocker;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
+import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
 import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
@@ -39,6 +40,7 @@ public class LM2Testing {
     Hood hood;
     Depollinator depollinator;
     Light light;
+    Shooter shooter;
 
     boolean TUNING_PIDF = false;
 
@@ -68,6 +70,7 @@ public class LM2Testing {
         depollinator.setMode(Depollinator.Mode.CONTROL);
         depollinator.servo().setPosition(0);
         hood.setPosition(0.58);
+        shooter = new Shooter(follower, hardwareMap, tlm);
 
         taker.nulltake();
     }
@@ -154,13 +157,16 @@ public class LM2Testing {
 
     //transfer
     public void transfer() {
-        if (gamepad1.right_trigger_pressed) {
-            transfer.setMode(Transfer.Mode.IDLE);
+        if (gamepad1.left_trigger_pressed && gamepad1.right_trigger_pressed) {
+            shooter.setMode(Shooter.Mode.FLUSH);
         } else if (gamepad1.left_trigger_pressed) {
             transfer.setMode(Transfer.Mode.ACTIVE);
+        } else if (gamepad1.right_trigger_pressed) {
+            transfer.setMode(Transfer.Mode.IDLE);
         } else {
             transfer.setMode(Transfer.Mode.STOPPED);
         }
+
         if (gamepad1.dpadUpWasPressed()) transfer.setIdlePower(transfer.idlePower() + 0.02);
         else if (gamepad1.dpadDownWasPressed()) transfer.setIdlePower(transfer.idlePower() - 0.02);
         else if (gamepad1.dpadRightWasPressed()) transfer.setActivePower(transfer.activePower() + 0.02);
@@ -170,6 +176,7 @@ public class LM2Testing {
 
         flywheel.update();
         transfer.update();
+        shooter.update();
 
         telemetry.addLine("--------------- Transfer ---------------");
         telemetry.addData("Transfer Velocity: ", transfer.motor().getVelocity());
@@ -188,8 +195,13 @@ public class LM2Testing {
             taker.outtake();
         } else if (gamepad1.yWasPressed()) {
             taker.nulltake();
+        } else if (gamepad1.xWasPressed()) {
+            transfer.setMode(Transfer.Mode.FLUSH);
+        } else if (gamepad1.bWasPressed()) {
+            transfer.setMode(Transfer.Mode.IDLE);
         }
         taker.update();
+        transfer.update();
 
         telemetry.addLine("--------------- Taker ---------------");
         telemetry.addData("Taker Velocity: ", taker.getMotor().getVelocity());
@@ -205,7 +217,7 @@ public class LM2Testing {
 
     //shooter
 
-    public void shooter() {
+    public void shooterTest() {
         if (gamepad1.startWasPressed()) TUNING_PIDF = !TUNING_PIDF;
 
         if (!TUNING_PIDF) {
@@ -340,7 +352,7 @@ public class LM2Testing {
 
             light.setColour(colour);
         }
-        if (gamepad1.aWasPressed()) {light.setMode(Light.Mode.JOYSTICK);}
+        if (gamepad1.aWasPressed()) {light.setMode(Light.Mode.SHOOTER_RESPONSE);}
         else if (gamepad1.bWasPressed()) {light.setMode(Light.Mode.AUTO);}
         else if (gamepad1.yWasPressed()) {light.setMode(Light.Mode.FULL);}
         else if (gamepad1.xWasPressed()) {light.setMode(Light.Mode.ENDGAME);}

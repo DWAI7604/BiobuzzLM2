@@ -25,7 +25,7 @@ public class Light {
     double RAINBOW_LOOP_TIME = 7.5; //seconds
     double ENDGAME_FLASH_TIME = 0.35; //seconds
     double READY_COLOR = 0.5;
-    double UNREADY_COLOR = 0.278;
+    double UNREADY_COLOR = 0.05;
     public boolean SHOOTER_READY;
 
     Mode mode = Mode.SHOOTER_RESPONSE;
