@@ -66,8 +66,6 @@ public class Robot {
     }
 
     public void start(){
-
-        follower.setPose(OpModeStorage.autonomousEndPose);
         runtime.reset();
 
         depollinator.setMode(Depollinator.Mode.RAISE);
@@ -81,8 +79,10 @@ public class Robot {
         shooter.blocker().lower();
 
         follower.update();
+        loadPose();
     }
-
+    public void savePose(){OpModeStorage.autonomousEndPose = follower.pose();}
+    public void loadPose(){follower.setPose(OpModeStorage.autonomousEndPose);}
     public void autoStart(){
         runtime.reset();
 
@@ -94,8 +94,6 @@ public class Robot {
 
         shooter.setMode(Shooter.Mode.IDLE);
         shooter.update();
-
-        follower.update();
     }
 
     public void stop(){
@@ -109,7 +107,6 @@ public class Robot {
         taker.update();
 
         follower.hold(follower.pose());
-        OpModeStorage.autonomousEndPose = follower.pose();
         follower.update();
     }
 
@@ -249,9 +246,9 @@ public class Robot {
 
         cmdShoot = sequential(
                 shooter.cmdActive,
-                waitMs(500),
+                waitMs(1000),
                 shooter.cmdShooting,
-                waitMs(500),
+                waitMs(1000),
                 shooter.cmdIdle
         );
 

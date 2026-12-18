@@ -30,11 +30,11 @@ public class LM2TestingTeleop extends LinearOpMode {
             //test.blocker();
             //test.turretPosition();
             //test.leftStickTurret();
-            test.autoTurret();
+            //test.autoTurret();
             //test.taker();
             //test.transfer();
             //test.shooter();
-            //test.depollinator();
+            test.depollinator();
             //test.light();
             //test.powerTransfer();
 

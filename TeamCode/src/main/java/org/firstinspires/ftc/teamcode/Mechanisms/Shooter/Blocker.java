@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -30,14 +32,16 @@ public class Blocker {
     public HwServo servo() {return blocker;}
 
     public void commands(){
-        cmdLower = Command.build()
+        cmdLower = instant(() -> blocker.setPosition(LOWERED_POSITION));
+                /*= Command.build()
                 .setStart(this::lower)
                 .setDone(() -> true)
-                .requiring(blocker);
+                .requiring(blocker);*/
 
-        cmdRaise = Command.build()
+        cmdRaise = instant(() -> blocker.setPosition(RAISED_POSITION));
+                /*Command.build()
                 .setStart(this::raise)
                 .setDone(() -> true)
-                .requiring(blocker);
+                .requiring(blocker);*/
     }
 }

@@ -14,6 +14,7 @@ public class Hood {
     double targetPosition = IDLE_POSITION;
     private final HwServo hood;
     public Command cmdIdleHood;
+    public Command cmdSetHood;
 
     public Hood(Servo h){
         //Passed Servo
@@ -27,6 +28,7 @@ public class Hood {
                 .setStart(this::idle)
                 .setDone(() -> true)
                 .requiring(hood);
+
     }
 
     public void setPosition(double position) {
@@ -44,13 +46,6 @@ public class Hood {
         } else {
             return false;
         }
-    }
-
-    public Command cmdSetHood(double p){
-        return Command.build()
-                .setStart(() -> setPosition(p))
-                .setDone(() -> true)
-                .requiring(hood);
     }
 
 

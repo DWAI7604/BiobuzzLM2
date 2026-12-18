@@ -47,6 +47,7 @@ public class Shooter {
         turret = new Turret(hardwareMap);
         blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
         voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
+        commands();
     }
 
     public void update() {
@@ -60,7 +61,7 @@ public class Shooter {
             case IDLE:
                 flywheel.setMode(Flywheel.Mode.IDLE);
                 transfer.setMode(Transfer.Mode.IDLE);
-                turret.setAngle(Utils.getHiveAngle());
+                turret.setAngle(0);
                 hood.idle();
                 isReady = false;
                 break;
@@ -104,7 +105,7 @@ public class Shooter {
     public Command cmdActive;
     public Command cmdShooting;
 
-    public void Commands() {
+    public void commands() {
         cmdStop = instant(() -> setMode(Mode.STOPPED));
                 /*Command.build()
                 .setStart(()-> setMode(Mode.STOPPED))

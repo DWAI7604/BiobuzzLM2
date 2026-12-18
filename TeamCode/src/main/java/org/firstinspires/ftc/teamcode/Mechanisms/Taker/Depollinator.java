@@ -19,8 +19,8 @@ public class Depollinator {
     private final static double LOWER_POSITION = 0.96;
     private final static double JIGGLE_TIME = 0.125; //seconds
     private final static double JIGGLE_OFFSET = 0.04;
-    private final static double MIN = 0.5;
-    private final static double MAX = 0.23;
+    private final static double MIN = 0.04;
+    private final static double MAX = 0.49;
 
     Mode mode = Mode.RAISE;
 
@@ -29,8 +29,10 @@ public class Depollinator {
 
     public Depollinator(Servo d) {
         depollinator = new HwServo(d);
-        depollinator.setRange(MAX,MIN);
+        depollinator.setRange(MIN,MAX);
         jiggleTimer = new Timer();
+        commands();
+        depollinator.setDirection(Servo.Direction.REVERSE);
     }
 
     public void update() {
@@ -43,7 +45,7 @@ public class Depollinator {
     }
 
     public void jiggle() {
-        if (depollinator.servo().getPosition() >= LOWER_POSITION - JIGGLE_OFFSET)
+        if (mode == Mode.LOWER)
             depollinator.setPosition(LOWER_POSITION + (jiggleTimer.seconds() % JIGGLE_TIME > JIGGLE_TIME / 2? JIGGLE_OFFSET : -JIGGLE_OFFSET));
     }
 

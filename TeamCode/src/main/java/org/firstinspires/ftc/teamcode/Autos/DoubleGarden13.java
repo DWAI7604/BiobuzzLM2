@@ -12,6 +12,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -29,48 +30,48 @@ public class DoubleGarden13 extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(41.25, 10.3952, -90);
-    private final Pose startBase = poseFactory.of(7.3125, 10.395, -90);
-    private final Pose startBaseControl1 = poseFactory.of(6.75, 22.75, 0);
-    private final Pose startBaseSegment1Heading = poseFactory.of(7.3125, 10.395, -90);
-    private final Pose startBaseSegment2Start = poseFactory.of(7.3125, 10.395, -90);
-    private final Pose startBaseSegment2End = poseFactory.of(7.3125, 10.395, -70);
-    private final Pose startBaseSegment3Start = poseFactory.of(7.3125, 10.395, -70);
-    private final Pose startBaseSegment3End = poseFactory.of(7.3125, 10.395, -90);
-    private final Pose startBaseSegment4Heading = poseFactory.of(7.3125, 10.395, -90);
-    private final Pose gardenPush = poseFactory.of(12.75, 88.75, -90);
-    private final Pose gardenPushControl1 = poseFactory.of(24.75, 69.75, 0);
-    private final Pose gardenPushControl2 = poseFactory.of(3.75, 57.75, 0);
-    private final Pose gardenPushControl3 = poseFactory.of(5.75, 58.75, 0);
-    private final Pose gardenPushSegment1Heading = poseFactory.of(12.75, 88.75, -90);
-    private final Pose gardenPushSegment2Start = poseFactory.of(12.75, 88.75, -90);
-    private final Pose gardenPushSegment2End = poseFactory.of(12.75, 88.75, -100);
-    private final Pose gardenPushSegment4Start = poseFactory.of(12.75, 88.75, -79.969);
-    private final Pose gardenPushSegment4End = poseFactory.of(12.75, 88.75, -90);
-    private final Pose gardenPushSegment5Heading = poseFactory.of(12.75, 88.75, -90);
-    private final Pose pushHive2 = poseFactory.of(32.75, 126.4899, 46);
+    private final Pose startBase = poseFactory.of(9, 10.6127, -90);
+    private final Pose startBaseControl1 = poseFactory.of(5.8792, 22.5323, 0);
+    private final Pose startBaseSegment1Heading = poseFactory.of(9, 10.6127, -90);
+    private final Pose startBaseSegment2Start = poseFactory.of(9, 10.6127, -90);
+    private final Pose startBaseSegment2End = poseFactory.of(9, 10.6127, -70);
+    private final Pose startBaseSegment3Start = poseFactory.of(9, 10.6127, -70);
+    private final Pose startBaseSegment3End = poseFactory.of(9, 10.6127, -90);
+    private final Pose startBaseSegment4Heading = poseFactory.of(9, 10.6127, -90);
+    private final Pose gardenPush = poseFactory.of(15.7977, 88.5323, -90);
+    private final Pose gardenPushControl1 = poseFactory.of(25.8385, 68.8792, 0);
+    private final Pose gardenPushControl2 = poseFactory.of(11.5869, 56.8792, 0);
+    private final Pose gardenPushControl3 = poseFactory.of(6.1854, 60.4915, 0);
+    private final Pose gardenPushSegment1Heading = poseFactory.of(15.7977, 88.5323, -90);
+    private final Pose gardenPushSegment2Start = poseFactory.of(15.7977, 88.5323, -90);
+    private final Pose gardenPushSegment2End = poseFactory.of(15.7977, 88.5323, -100);
+    private final Pose gardenPushSegment4Start = poseFactory.of(15.7977, 88.5323, -84.3149);
+    private final Pose gardenPushSegment4End = poseFactory.of(15.7977, 88.5323, -90);
+    private final Pose gardenPushSegment5Heading = poseFactory.of(15.7977, 88.5323, -90);
+    private final Pose pushHive2 = poseFactory.of(32.75, 121.2653, 46);
     private final Pose pushHive2Control1 = poseFactory.of(32.75, 74.75, 0);
-    private final Pose pushHive2Segment1Start = poseFactory.of(32.75, 126.4899, -90);
-    private final Pose pushHive2Segment1End = poseFactory.of(32.75, 126.4899, 65);
-    private final Pose pushHive2Segment3Start = poseFactory.of(32.75, 126.4899, 83.337);
-    private final Pose pushHive2Segment3End = poseFactory.of(32.75, 126.4899, 46);
-    private final Pose hive2Flower2 = poseFactory.of(46.75, 126.06, 85.3715);
-    private final Pose hive2Flower2Control1 = poseFactory.of(46.75, 122.984, 0);
+    private final Pose pushHive2Segment1Start = poseFactory.of(32.75, 121.2653, -90);
+    private final Pose pushHive2Segment1End = poseFactory.of(32.75, 121.2653, 65);
+    private final Pose pushHive2Segment3Start = poseFactory.of(32.75, 121.2653, 83.8553);
+    private final Pose pushHive2Segment3End = poseFactory.of(32.75, 121.2653, 46);
+    private final Pose hive2Flower2 = poseFactory.of(46.75, 125.32, 85.5823);
+    private final Pose hive2Flower2Control1 = poseFactory.of(40.8723, 118.6302, 0);
     private final Pose hive2Flower2Segment1Target = poseFactory.of(48, 141.5, 0);
-    private final Pose flower2Flower1 = poseFactory.of(15.44, 46.75, 180);
+    private final Pose flower2Flower1 = poseFactory.of(16.3108, 46.9677, 180);
     private final Pose flower2Flower1Control1 = poseFactory.of(28.9922, 114.8666, 0);
     private final Pose flower2Flower1Control2 = poseFactory.of(34.1401, 46.6244, 0);
-    private final Pose flower2Flower1Segment1Start = poseFactory.of(15.44, 46.75, 90);
-    private final Pose flower2Flower1Segment1End = poseFactory.of(15.44, 46.75, 65);
-    private final Pose flower2Flower1Segment3Start = poseFactory.of(15.44, 46.75, 78.3267);
-    private final Pose flower2Flower1Segment3End = poseFactory.of(15.44, 46.75, 180);
-    private final Pose flower2Flower1Segment4Heading = poseFactory.of(15.44, 46.75, 180);
-    private final Pose flower1Hive2 = poseFactory.of(32.75, 126.4899, -90);
+    private final Pose flower2Flower1Segment1Start = poseFactory.of(16.3108, 46.9677, 90);
+    private final Pose flower2Flower1Segment1End = poseFactory.of(16.3108, 46.9677, 65);
+    private final Pose flower2Flower1Segment3Start = poseFactory.of(16.3108, 46.9677, 78.8031);
+    private final Pose flower2Flower1Segment3End = poseFactory.of(16.3108, 46.9677, 180);
+    private final Pose flower2Flower1Segment4Heading = poseFactory.of(16.3108, 46.9677, 180);
+    private final Pose flower1Hive2 = poseFactory.of(32.75, 121.483, -90);
     private final Pose flower1Hive2Control1 = poseFactory.of(32.75, 46.75, 0);
-    private final Pose hive2Base = poseFactory.of(10.75, 119.75, 0);
-    private final Pose hive2BaseControl1 = poseFactory.of(10.3733, 136.3823, 0);
-    private final Pose hive2BaseSegment1Start = poseFactory.of(10.75, 119.75, -90);
-    private final Pose hive2BaseSegment1End = poseFactory.of(10.75, 119.75, 0);
-    private final Pose hive2BaseSegment2Heading = poseFactory.of(10.75, 119.75, 0);
+    private final Pose hive2Base = poseFactory.of(13.1897, 117.3103, 0);
+    private final Pose hive2BaseControl1 = poseFactory.of(13.7889, 135.8943, 0);
+    private final Pose hive2BaseSegment1Start = poseFactory.of(13.1897, 117.3103, -90);
+    private final Pose hive2BaseSegment1End = poseFactory.of(13.1897, 117.3103, 0);
+    private final Pose hive2BaseSegment2Heading = poseFactory.of(13.1897, 117.3103, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -78,9 +79,8 @@ public class DoubleGarden13 extends LinearOpMode {
                 bot.cmdStart,
                 bot.cmdShoot,
                 bot.cmdIntake,
-                deadline(waitMs(2100),follow(f, startBase())),
-                bot.cmdNulltake,
-                deadline(waitMs(5000),follow(f, gardenPush())),
+                deadline(waitMs(3000),follow(f, startBase())),
+                race(waitMs(5000),follow(f, gardenPush())),
                 parallel(
                         follow(f, pushHive2()),
                         sequential(
@@ -94,12 +94,12 @@ public class DoubleGarden13 extends LinearOpMode {
                 bot.cmdNulltake,
                 parallel(
                         deadline(waitMs(6000),follow(f, flower2Flower1())),
-                        sequential(waitMs(250), bot.cmdRaiseDepollinator),
-                        sequential(waitMs(1000), bot.cmdLowerDepollinator),
-                        sequential(waitMs(1250), bot.cmdIntake)),
+                        sequential(waitMs(500), bot.cmdRaiseDepollinator),
+                        sequential(waitMs(1350), bot.cmdLowerDepollinator),
+                        sequential(waitMs(1350), bot.cmdIntake)),
                 parallel(
                         follow(f, flower1Hive2()),
-                        sequential(waitMs(250), bot.cmdRaiseDepollinator)),
+                        sequential(waitMs(500), bot.cmdRaiseDepollinator)),
                 bot.cmdShoot,
                 bot.cmdStop,
                 follow(f, hive2Base())
@@ -112,11 +112,11 @@ public class DoubleGarden13 extends LinearOpMode {
         bot.commands();
         Scheduler.reset();
         f = bot.follower;
-        f.setPose(start);
         f.update();
 
         waitForStart();
-        bot.start();
+        bot.follower.setPose(start);
+        bot.autoStart();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {

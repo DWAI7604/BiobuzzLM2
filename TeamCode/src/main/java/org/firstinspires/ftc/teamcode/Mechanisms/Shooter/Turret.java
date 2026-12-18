@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -66,10 +68,11 @@ public class Turret {
     }
 
     public Command cmdAim(double a){
-        return Command.build()
+        return instant(() -> setAngle(a));
+                /*Command.build()
                 .setStart(() -> setAngle(a))
                 .setDone(() -> true)
-                .requiring(turret);
+                .requiring(turret);*/
     }
 
     public Servo[] getServos(){return new Servo[] {turretLeft.servo(),turretRight.servo()};}

@@ -20,7 +20,7 @@ public class Flywheel{
     Telemetry telemetry;
 
     private final static double OUTTAKE_VELOCITY = 1000.0;
-    private final static double IDLE_VELOCITY = 2080;
+    private final static double IDLE_VELOCITY = 2020;
     private static double kP;
     private static double kI;
     private static double kD;
@@ -55,7 +55,7 @@ public class Flywheel{
         flywheel.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheel.reset();
 
-        flywheel.setPIDF(0.6, 1, 0.1, 14.4);
+        //flywheel.setPIDF(0.6, 1, 0.1, 14.4);
 
         controller = new FlywheelController();
     }

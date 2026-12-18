@@ -67,7 +67,6 @@ public class LM2Testing {
         transfer.setMode(Transfer.Mode.IDLE);
         depollinator.setMode(Depollinator.Mode.CONTROL);
         depollinator.servo().setPosition(0);
-        flywheel.setVelocity(2010);
         hood.setPosition(0.58);
 
         taker.nulltake();

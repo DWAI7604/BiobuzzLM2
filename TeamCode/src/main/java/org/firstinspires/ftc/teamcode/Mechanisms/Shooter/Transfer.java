@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -62,19 +64,22 @@ public class Transfer {
     public double activePower() {return ACTIVE_POWER;}
 
     public void commands(){
-        cmdIdle = Command.build()
+        cmdIdle = instant(() -> setMode(Mode.IDLE));
+                /*Command.build()
                 .setExecute(idle)
                 .setDone(() -> true)
-                .requiring(transfer);
+                .requiring(transfer);*/
 
-        cmdActive = Command.build()
+        cmdActive = instant(() -> setMode(Mode.ACTIVE));
+                /*Command.build()
                 .setStart(active)
                 .setDone(() -> true)
-                .requiring(transfer);
+                .requiring(transfer);*/
 
-        cmdStop = Command.build()
+        cmdStop = instant(() -> setMode(Mode.STOPPED));
+                /*Command.build()
                 .setStart(stop)
                 .setDone(() -> true)
-                .requiring(transfer);
+                .requiring(transfer);*/
     }
 }

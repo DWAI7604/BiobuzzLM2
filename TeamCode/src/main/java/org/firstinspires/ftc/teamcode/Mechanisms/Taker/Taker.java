@@ -41,6 +41,7 @@ public class Taker {
         taker.setDirection(DcMotorSimple.Direction.REVERSE);
         timer = new Timer();
         timer.reset();
+        commands();
     }
 
     private double getModePower(Mode m) {
@@ -108,9 +109,9 @@ public class Taker {
     public Command cmdNulltake;
     public Command cmdStop;
     private void commands(){
-        cmdIntake = instant(() -> setMode(Mode.IN));
-        cmdOuttake = instant(() -> setMode(Mode.OUT));
-        cmdNulltake = instant(() -> setMode(Mode.NULL));
-        cmdStop = instant(() -> setMode(Mode.STOPPED));
+        cmdIntake = instant(() -> taker.motor().setPower(INTAKE_POWER));
+        cmdOuttake = instant(() -> taker.motor().setPower(OUTTAKE_POWER));
+        cmdNulltake = instant(() -> taker.motor().setPower(NULLTAKE_POWER));
+        cmdStop = instant(() -> taker.motor().setPower(0));
     }
 }
