@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -22,7 +23,7 @@ public class Teleop extends OpMode {
 
     @Override
     public void start() {
-        bot.start();
+        bot.start();bot.depollinator.setMode(Depollinator.Mode.RAISE);
     }
 
     @Override

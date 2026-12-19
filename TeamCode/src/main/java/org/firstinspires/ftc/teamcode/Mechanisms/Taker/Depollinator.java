@@ -31,6 +31,7 @@ public class Depollinator {
         depollinator = new HwServo(d);
         depollinator.setRange(MIN,MAX);
         jiggleTimer = new Timer();
+        jiggleTimer.reset();
         commands();
         depollinator.setDirection(Servo.Direction.REVERSE);
     }

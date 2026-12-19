@@ -69,7 +69,7 @@ public class Robot {
     public void start(){
         runtime.reset();
 
-        depollinator.setMode(Depollinator.Mode.RAISE);
+        depollinator.setMode(Depollinator.Mode.LOWER);
         depollinator.update();
 
         taker.setMode(Taker.Mode.IN);
@@ -77,7 +77,7 @@ public class Robot {
 
         shooter.setMode(Shooter.Mode.IDLE);
         shooter.update();
-        shooter.blocker().lower();
+
         loadPose();
         follower.update();
 
@@ -173,7 +173,7 @@ public class Robot {
             } else if (gamepad2.right_trigger_pressed) {
                 taker.intake();
             } else if (gamepad2.left_trigger_pressed) {
-                    taker.outtake();
+                taker.outtake();
             } else {
                 taker.nulltake();
             }
@@ -187,8 +187,10 @@ public class Robot {
     }
 
     private void shooterControl(){
-        if (!gamepad2.right_trigger_pressed || !gamepad2.left_trigger_pressed) {
-            if (gamepad1.right_trigger < 0.12) {
+        if (!(gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed)) {
+            if (runtime.seconds() < 0.1) {
+                shooter.setMode(Shooter.Mode.SHOOTING);
+            } else if (gamepad1.right_trigger < 0.12) {
                 if (gamepad1.left_trigger > 0.12) {
                     shooter.setMode(Shooter.Mode.ACTIVE);
                 } else if (gamepad1.left_trigger < 0.12) {
@@ -197,6 +199,7 @@ public class Robot {
             } else {
                 shooter.setMode(Shooter.Mode.SHOOTING);
             }
+
         }
     }
 
