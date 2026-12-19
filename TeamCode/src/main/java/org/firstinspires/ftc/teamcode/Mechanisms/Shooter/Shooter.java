@@ -65,14 +65,27 @@ public class Shooter {
                 turret.setAngle(0);
                 hood.idle();
                 isReady = false;
+                blocker.lower();
                 break;
 
-            case ACTIVE, SHOOTING:
+            case ACTIVE:
                 Utils.updateAimpoint();
                 flywheel.setMode(Flywheel.Mode.TRACKING);
                 hood.setTargetPosition(Utils.getHoodTarget());
                 hood.setPosition(Utils.getHoodTarget());
                 turret.setAngle(Utils.getHiveAngle());
+                transfer.setMode(Transfer.Mode.INTERMEDIARY);
+                blocker.lower();
+                break;
+
+            case SHOOTING:
+                Utils.updateAimpoint();
+                flywheel.setMode(Flywheel.Mode.TRACKING);
+                hood.setTargetPosition(Utils.getHoodTarget());
+                hood.setPosition(Utils.getHoodTarget());
+                turret.setAngle(Utils.getHiveAngle());
+                transfer.setMode(Transfer.Mode.ACTIVE);
+                blocker.raise();
                 break;
 
             case FLUSH:
@@ -81,21 +94,14 @@ public class Shooter {
                 blocker.raise();
                 break;
         }
-        switch (mode) {
-            case SHOOTING -> {
-                if (true) {
-                    blocker.raise();
-                    transfer.setMode(Transfer.Mode.ACTIVE);
-                }
-            }
-            case IDLE, ACTIVE -> blocker.lower();
-        }
         flywheel.update();
         transfer.update();
     }
     public void setMode(Mode m) {mode = m;}
     public Blocker blocker() {return blocker;}
     public Transfer transfer() {return transfer;}
+
+    public Shooter.Mode getMode() {return mode;}
 
 
     Runnable stop = () -> setMode(Mode.STOPPED);

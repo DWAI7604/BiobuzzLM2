@@ -33,9 +33,9 @@ public class Drivetrain{
         double ly = gamepad1.left_stick_y;
         double rx = gamepad1.right_stick_x;
         DrivePowers powers = ManualDrive.fieldCentric(
-                -Math.pow(Math.abs(ly),1.5)*Math.signum(ly),
-                -Math.pow(Math.abs(lx),1.5)*Math.signum(lx),
-                -Math.pow(Math.abs(rx),1.5)*Math.signum(rx),
+                -ly,
+                -lx,
+                -rx,
                 heading
         );
         ManualDrive.driveOrHold(follower, powers);

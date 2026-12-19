@@ -78,9 +78,9 @@ public class Robot {
         shooter.setMode(Shooter.Mode.IDLE);
         shooter.update();
         shooter.blocker().lower();
-
-        follower.update();
         loadPose();
+        follower.update();
+
     }
     public void savePose(){OpModeStorage.autonomousEndPose = follower.pose();}
     public void loadPose(){follower.setPose(OpModeStorage.autonomousEndPose);}
@@ -108,6 +108,7 @@ public class Robot {
         taker.update();
 
         follower.hold(follower.pose());
+        savePose();
         follower.update();
     }
 
@@ -167,7 +168,6 @@ public class Robot {
             }
         } else {
             if (gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed) {
-                shooter.transfer().setMode(Transfer.Mode.FLUSH);
                 shooter.setMode(Shooter.Mode.FLUSH);
                 taker.outtake();
             } else if (gamepad2.right_trigger_pressed) {
@@ -187,14 +187,16 @@ public class Robot {
     }
 
     private void shooterControl(){
-        if (gamepad1.right_trigger < 0.12) {
-            if (gamepad1.left_trigger > 0.12) {
-                shooter.setMode(Shooter.Mode.ACTIVE);
-            } else if (gamepad1.left_trigger < 0.12) {
-                shooter.setMode(Shooter.Mode.IDLE);
+        if (!gamepad2.right_trigger_pressed || !gamepad2.left_trigger_pressed) {
+            if (gamepad1.right_trigger < 0.12) {
+                if (gamepad1.left_trigger > 0.12) {
+                    shooter.setMode(Shooter.Mode.ACTIVE);
+                } else if (gamepad1.left_trigger < 0.12) {
+                    shooter.setMode(Shooter.Mode.IDLE);
+                }
+            } else {
+                shooter.setMode(Shooter.Mode.SHOOTING);
             }
-        } else {
-            shooter.setMode(Shooter.Mode.SHOOTING);
         }
     }
 

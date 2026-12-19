@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Tests;
 
+import static org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain.l;
+
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -71,17 +73,16 @@ public class LM2Testing {
         depollinator.servo().setPosition(0);
         hood.setPosition(0.58);
         shooter = new Shooter(follower, hardwareMap, tlm);
+        flywheel.setTargetVelocity(2010);
 
         taker.nulltake();
     }
 
     // Drive
-    public double l = 7.75;
-    public double w = 7.75;
     double x;
     double y;
     double heading;
-    public Pose odometryResetPose = new Pose(24 + l,w,0);
+    public Pose odometryResetPose = new Pose(48-l,72,0);
 
     public void positionUpdate() {
         x = follower.pose().x();
@@ -221,8 +222,8 @@ public class LM2Testing {
         if (gamepad1.startWasPressed()) TUNING_PIDF = !TUNING_PIDF;
 
         if (!TUNING_PIDF) {
-            if (gamepad1.dpadUpWasPressed()) flywheel.setVelocity(flywheel.getTargetVelocity() + 10);
-            else if (gamepad1.dpadDownWasPressed()) flywheel.setVelocity(flywheel.getTargetVelocity() - 10);
+            if (gamepad1.dpadUpWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() + 10);
+            else if (gamepad1.dpadDownWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() - 10);
 
             if (gamepad1.dpadRightWasPressed()) hood.servo().increment(1);
             else if (gamepad1.dpadLeftWasPressed()) hood.servo().increment(-1);

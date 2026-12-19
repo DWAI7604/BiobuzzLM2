@@ -15,12 +15,14 @@ public class Transfer {
         IDLE,
         ACTIVE,
         STOPPED,
-        FLUSH
+        FLUSH,
+        INTERMEDIARY
     }
     HwMotor transfer;
-    private static double IDLE_POWER = 0.12;
-    private static double ACTIVE_POWER = 0.55;
+    private static double IDLE_POWER = 0.55;
+    private static double ACTIVE_POWER = 0.8;
     private static double FLUSH_POWER = -1.0;
+    private static double INTERMEDIARY_POWER = 0.65;
     public Command cmdStop;
     public Command cmdIdle;
     public Command cmdActive;
@@ -35,6 +37,7 @@ public class Transfer {
         switch (mode) {
             case IDLE -> transfer.setPower(IDLE_POWER);
             case ACTIVE -> transfer.setPower(ACTIVE_POWER);
+            case INTERMEDIARY -> transfer.setPower(INTERMEDIARY_POWER);
             case STOPPED -> transfer.deenergise();
             case FLUSH -> transfer.setPower(FLUSH_POWER);
         }

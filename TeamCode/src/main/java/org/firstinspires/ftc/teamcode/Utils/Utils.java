@@ -77,11 +77,11 @@ public class Utils {
         return Math.hypot(dy, dx);
     }
     public static double getFlywheelTarget() {
-        return ((-343.2 * d(4)) + (1413 * d(3)) + (-1887 * d(2)) + (1073 * d(1)) + 1735);
+        return ((-82.64 * d(4)) + (536.5 * d(3)) + (-1214 * d(2)) + (1395 * d(1)) + 1347);
     }
 
     public static double getHoodTarget() {
-        return ((0.5177 * d(4)) + (-2.251 * d(3)) + (3.635 * d(2)) + (-3.107 * d(1)) + 2.007);
+        return ((-0.001595 * d(4)) + (-0.05679 * d(3)) + (0.3383 * d(2)) + (-0.8969 * d(1)) + 1.451);
     }
 
     public static void tuneHivePoint(Gamepad gamepad2){
